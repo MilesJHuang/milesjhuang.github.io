@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="cover" aria-labelledby="blog-title">
+  <div class="intro">
+    <h1 id="blog-title"><span lang="en">Miles</span> 的手记</h1>
+    <p>{{ site.description }}</p>
+  </div>
+  <div class="still-life" aria-hidden="true">
+    <div class="notebook"><span class="elastic"></span><span class="ribbon"></span></div>
+    <div class="pencil"></div>
+  </div>
+</section>
+<section id="articles" class="archive" aria-labelledby="archive-title">
+  <h2 id="archive-title">文章</h2>
+  <ul class="entries">
+    {% for post in site.posts %}
+    <li><a class="entry" href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <div><h3>{{ post.title | escape }}</h3>{% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}</div>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>

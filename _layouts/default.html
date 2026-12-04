@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="mast wrap">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="book-mark" aria-hidden="true"></span>{{ site.title }}</a>
+    <nav aria-label="主导航">
+      <a href="{{ '/#articles' | relative_url }}">文章</a>
+      <a href="https://github.com/MilesJHuang" lang="en">GitHub</a>
+    </nav>
+  </header>
+  <main id="content" class="wrap">{{ content }}</main>
+  <footer class="wrap"><span>{{ site.title }}</span><span>© {{ site.time | date: "%Y" }} {{ site.author }}</span></footer>
+</body>
+</html>

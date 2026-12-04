@@ -1,0 +1,9 @@
+title: Miles 的手记
+author: Miles
+description: 文章、随笔，以及值得记下的小事。
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /posts/:title/
+markdown: kramdown
+exclude:
+  - README.md
