@@ -35,7 +35,9 @@
   toggle.hidden = false;
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
   matchMedia("(max-width: 760px)").addEventListener("change", () => setMenu(false));
-  document.querySelector(".read-down")?.addEventListener("click", () => openDestination("#bottle"));
+  document.querySelector(".read-down")?.addEventListener("click", () => {
+    if (!document.querySelector(".letter-desk")?.showModal) openDestination("#bottle");
+  });
   openDestination(location.hash);
   markLocation();
   addEventListener("scroll", raiseHeader, { passive: true });

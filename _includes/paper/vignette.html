@@ -1,0 +1,53 @@
+{% case page.slug %}
+{% when 'five-rolls' %}
+<svg class="vignette" viewBox="0 0 392 112" role="img" aria-label="五卷月白，五卷藏青">
+  {% for color in (0..1) %}
+  <g color="{% if color == 0 %}#a4c8d5{% else %}#203a56{% endif %}" transform="translate({{ color | times: 202 }} 2)">
+    <use href="#roll" x="34" y="1" width="84" height="64"/>
+    <use href="#roll" x="95" y="1" width="84" height="64"/>
+    <use href="#roll" x="4" y="41" width="84" height="64"/>
+    <use href="#roll" x="62" y="41" width="84" height="64"/>
+    <use href="#roll" x="120" y="41" width="84" height="64"/>
+  </g>
+  {% endfor %}
+</svg>
+{% when 'backspace' %}
+<svg class="vignette" viewBox="0 0 392 120" role="img" aria-label="铅笔在纸上圈出的三十六公斤，旁边摆着退格键">
+  <g transform="translate(77 16) rotate(-6 73 46)">
+    <path fill="#dac6a0" d="M0 4H151V93H0Z"/>
+    <path fill="#fff6e4" d="M0 0H151V89H0Z"/>
+    <path stroke="#638797" opacity=".6" d="M11 17h129M11 29h129M11 59h129M11 75h129M62 17v58M108 17v58"/>
+    <text x="69" y="51" fill="#17374b" font-family="Georgia,serif" font-size="26" font-style="italic">36</text>
+    <path stroke="#bb442e" stroke-width="2" fill="none" d="M95 29Q57 23 61 49C63 68 113 62 107 40Q104 29 86 27"/>
+  </g>
+  <g transform="rotate(-29 202 53)">
+    <path fill="#d19b58" d="M161 53 182 46H308V60H182Z"/>
+    <path fill="#bd452c" d="M182 46H297V60H182Z"/>
+    <path fill="#f88148" d="M182 46H297V51H182Z"/>
+    <path fill="#273644" d="M161 53 169 50V56ZM291 46h7v14h-7Z"/>
+  </g>
+  <g transform="translate(257 64) rotate(6)">
+    <rect width="87" height="41" rx="6" fill="#0c2437"/>
+    <rect width="87" height="35" rx="5" fill="#28516b"/>
+    <path fill="none" stroke="#fff3d8" stroke-width="2" d="M28 18 38 8H60V28H38ZM44 13l10 10m0-10-10 10"/>
+  </g>
+</svg>
+{% when 'which-copy' %}
+<svg class="vignette" viewBox="0 0 392 120" role="img" aria-label="从信封里抽出的两张不同箱数的单据">
+  <path fill="#23465f" d="M108 45 192 4 281 45V113H108Z"/>
+  <g transform="rotate(-10 183 53)">
+    <rect x="126" y="10" width="100" height="92" fill="#f0d7a9"/>
+    <path stroke="#ad9167" d="M136 21h80M136 58h80M136 67h80"/>
+    <text x="143" y="50" font-family="Georgia,serif" font-size="26" fill="#1c4054">12</text>
+  </g>
+  <g transform="rotate(9 224 63)">
+    <rect x="185" y="14" width="84" height="92" fill="#fffaf1" stroke="#ccbaa1"/>
+    <path stroke="#beb5a1" d="M194 23h64M194 55h64M194 64h64"/>
+    <text x="211" y="47" font-family="Georgia,serif" font-size="26" fill="#b43f26">15</text>
+  </g>
+  <path fill="#6491a2" d="M108 45 196 85 281 45V113H108Z"/>
+  <path fill="#32617a" d="M108 113 187 75 201 75 281 113Z"/>
+  <circle cx="194" cy="82" r="12" fill="#b34025"/>
+  <circle cx="194" cy="82" r="8" fill="none" stroke="#f3b975"/>
+</svg>
+{% endcase %}

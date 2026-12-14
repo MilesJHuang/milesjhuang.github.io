@@ -6,7 +6,8 @@ layout: default
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
     <h1>{{ page.title | escape }}</h1>
   </header>
+  {% if page.field_notes %}{% include paper/vignette.html %}{% endif %}
   <div class="prose">{{ content }}</div>
   <a class="back" href="{{ '/#articles' | relative_url }}"><span aria-hidden="true">←</span> 返回文章列表</a>
 </article>
-<div class="endpaper" aria-hidden="true"></div>
+<div class="endpaper" aria-hidden="true">{% include paper/waves.html %}</div>

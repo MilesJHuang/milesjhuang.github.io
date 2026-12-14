@@ -1,182 +1,261 @@
 (() => {
   const scene = document.querySelector(".seascape");
-  const print = scene.querySelector(".sea-print");
-  const boat = scene.querySelector(".sailboat");
-  const ship = boat.querySelector("img");
-  const canvas = scene.querySelector("canvas");
-  const context = canvas.getContext("2d");
+  const grip = scene.querySelector(".sun-grip");
+  const rail = scene.querySelector(".sun-slot");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const control = document.querySelector(".sea-control");
-  const motionLabel = control.querySelector(".motion-label");
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const portrait = matchMedia("(max-aspect-ratio: 9/10)");
-  let width, height, horizon, sunlight, shipSize, shipX, shipY;
-  let time = 0;
-  let lastFrame = 0;
-  let frame;
-  let inView = true;
-  let paused = false;
+  const label = control.querySelector(".motion-label");
+  const page = document.body;
+  const sky = scene.querySelector(".constellation");
+  const key = "journal.daylight";
+  let value, drag = null, override = false, transition = 0, meteor;
+  let paused = false, visible = true;
+  const limit = n => Math.max(0, Math.min(n, 1));
 
-  // Project the light path and horizon from the cropped print into the viewport.
-  function measure() {
-    width = scene.clientWidth;
-    height = scene.clientHeight;
-    const style = getComputedStyle(scene);
-    const anchorX = parseFloat(style.getPropertyValue("--anchor-x")) / 100;
-    const anchorY = parseFloat(style.getPropertyValue("--anchor-y")) / 100;
-    const scale = Math.max(width / print.naturalWidth, height / print.naturalHeight);
-    const printWidth = print.naturalWidth * scale;
-    const printHeight = print.naturalHeight * scale;
-    const sunX = portrait.matches ? .742 : .775;
-    const seaY = portrait.matches ? .688 : .61;
-    sunlight = width * anchorX + printWidth * (sunX - anchorX);
-    horizon = height * anchorY + printHeight * (seaY - anchorY);
-    shipSize = boat.offsetWidth;
-    shipX = boat.offsetLeft + shipSize / 2;
-    shipY = boat.offsetTop + shipSize * .95;
-    if (context) {
-      const density = Math.min(devicePixelRatio, 1.75, 2600 / width);
-      canvas.width = Math.round(width * density);
-      canvas.height = Math.round((height - horizon) * density);
-      canvas.style.top = horizon + "px";
-      canvas.style.height = height - horizon + "px";
-      context.setTransform(density, 0, 0, density, 0, -horizon * density);
+  // A clock-based illustration. It never asks for a location.
+  function localLight() {
+    const now = new Date();
+    const hour = now.getHours() + now.getMinutes() / 60;
+    const stops = [[0,0],[5,0],[6,24],[7,40],[9,68],[12,94],[15,78],[17,55],[18,30],[19,0],[24,0]];
+    const i = stops.findIndex(([h]) => h > hour);
+    const [start, low] = stops[i-1], [end, high] = stops[i];
+    scene.style.setProperty("--mist", limit(1 - Math.abs(hour - 6.75) / 2.25) * (override ? 0 : 1));
+    return low + (high-low) * (hour-start)/(end-start);
+  }
+  // Fixed holes in the cardstock. Keep the lettering quiet.
+  for (let i = 1; i <= 102; i++) {
+    const star = document.createElement("i");
+    const x = (i * 61.803) % 100, y = (i * i * 14.1421) % 100;
+    star.style.left = x + "%";
+    star.style.top = y + "%";
+    star.style.opacity = (y < 19 || (x < 47 && y < 78)) ? .17 : .4 + (i % 7) / 11;
+    star.style.setProperty("--star", (1 + i % 4 * .54) + "px");
+    sky.append(star);
+  }
+
+  function placeSun(next) {
+    value = Math.max(0, Math.min(next, 100));
+    const lift = value / 100;
+    const night = limit((.22 - lift) / .185);
+    const twilight = limit((.70 - lift) / .47);
+    const moon = value <= 12 && !drag;
+    const state = moon ? "夜晚" : value < 35 ? "晨昏" : "白天";
+    scene.style.setProperty("--sun-y", "calc(var(--sun-bottom) - (var(--sun-bottom) - var(--sun-top)) * " + lift + ")");
+    scene.style.setProperty("--dusk", twilight);
+    scene.style.setProperty("--light", limit((lift - .7) / .3));
+    scene.style.setProperty("--night", night);
+    scene.style.setProperty("--shadow", (5 + 8 * lift) + "px");
+    if (night > .57 && !page.hasAttribute("data-dark") && meteor) meteor.currentTime = 0;
+    page.toggleAttribute("data-dark", night > .57);
+    grip.toggleAttribute("data-moon", moon);
+    const hint = grip.querySelector("span");
+    const note = moon ? "轻点月亮" : "上下拖动";
+    if (hint.textContent !== note) hint.textContent = note;
+    grip.setAttribute("aria-valuenow", Math.round(value));
+    grip.setAttribute("aria-valuetext", state + "，太阳高度 " + Math.round(value) + "%");
+  }
+  function saveSun() {
+    override = true;
+    try { sessionStorage.setItem(key, String(value)); } catch { /* storage is optional */ }
+  }
+  function synchronize() {
+    try {
+      const saved = sessionStorage.getItem(key);
+      if (saved !== null && Number.isFinite(Number(saved))) {
+        override = true;
+        placeSun(Number(saved));
+      }
+    } catch { /* private browsing */ }
+    if (!override) placeSun(localLight());
+  }
+  synchronize();
+  window.addEventListener("pageshow", synchronize);
+  setInterval(() => {
+    if (!override && !drag && !document.hidden) placeSun(localLight());
+  }, 60000);
+  grip.hidden = false;
+
+  function takeControl() {
+    cancelAnimationFrame(transition);
+    override = true;
+    scene.style.setProperty("--mist", 0);
+  }
+  function moveTo(target) {
+    takeControl();
+    const start = performance.now(), initial = value;
+    function slide(now) {
+      const t = motion.matches ? 1 : limit((now-start) / 930);
+      placeSun(initial + (target-initial) * t*t*(3-2*t));
+      if (t < 1) transition = requestAnimationFrame(slide);
+      else saveSun();
     }
-    draw();
+    slide(start);
   }
-
-  // Two swells cross at different angles. The bow and stern sample the same surface.
-  function swell(x, y) {
-    const near = Math.max(0, (y - horizon) / (height - horizon));
-    const along = x / shipSize;
-    return Math.sqrt(near) * shipSize * (
-      .045 * Math.sin(along * 1.63 - near * 13 + time * 1.18) +
-      .019 * Math.sin(along * 2.54 + near * 18 - time * 1.82)
-    );
+  function pickUp(event) {
+    if (event.button !== 0 || !event.isPrimary || drag) return;
+    takeControl();
+    const track = rail.getBoundingClientRect();
+    const atMoon = event.currentTarget === grip && grip.hasAttribute("data-moon");
+    const atTrack = event.currentTarget === rail;
+    const atCursor = (track.bottom - event.clientY) * 100 / track.height;
+    grip.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, y: event.clientY, start: (atTrack || atMoon) ? atCursor : value,
+             height: track.height, moved: atTrack, atMoon };
+    if (atTrack) placeSun(atCursor);
   }
-
-  // Short broken highlights follow the ridges, with closer marks spaced further apart.
-  const flecks = Array.from({ length: 270 }, (_, index) => {
-    const depth = Math.random() ** 1.7;
-    const lit = index % 3 === 0;
-    return {
-      depth,
-      lit,
-      offset: lit ? (Math.random() + Math.random() - 1) * (.065 + depth * .13) : Math.random(),
-      phase: Math.random() * Math.PI * 2,
-      length: .025 + Math.random() * .095
-    };
+  grip.addEventListener("pointerdown", pickUp);
+  rail.addEventListener("pointerdown", pickUp);
+  grip.addEventListener("pointermove", event => {
+    if (drag?.id !== event.pointerId) return;
+    const distance = drag.y - event.clientY;
+    if (!drag.moved && Math.abs(distance) < 4) return;
+    drag.moved = true;
+    placeSun(drag.start + 100 * distance / drag.height);
   });
-
-  function drawGlints() {
-    for (const fleck of flecks) {
-      const y = horizon + (height - horizon) * fleck.depth;
-      const x = (fleck.lit ? sunlight : 0) + width * fleck.offset;
-      const rise = swell(x, y);
-      const gleam = Math.cos(fleck.phase + time * 1.9 + rise * .26);
-      if (gleam < .15) continue;
-      const length = shipSize * fleck.length * (.38 + fleck.depth) * gleam;
-      const drift = Math.sin(fleck.phase + time * .84) * shipSize * .045;
-      const left = x + drift - length / 2;
-      context.globalAlpha = (gleam - .15) * (fleck.lit ? .69 : .4);
-      context.fillStyle = fleck.lit ? "#ffdda5" : "#fff5d7";
-      const right = left + length;
-      const tip = y + swell(right, y) + Math.sin(fleck.phase) * .85;
-      context.beginPath();
-      context.moveTo(left, y + rise);
-      context.lineTo(left + length * .48, (y + rise + tip) * .5 - .55 - fleck.depth);
-      context.lineTo(right, tip);
-      context.lineTo(left + length * .31, (y + rise + tip) * .5 + .46);
-      context.fill();
+  function release(event) {
+    if (drag?.id !== event.pointerId) return;
+    const tap = event.type === "pointerup" && !drag.moved;
+    const target = drag.atMoon ? 70 : 0;
+    drag = null;
+    if (tap) moveTo(target);
+    else { placeSun(value); saveSun(); }
+  }
+  for (const type of ["pointerup","pointercancel","lostpointercapture"]) grip.addEventListener(type, release);
+  grip.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (!event.repeat) moveTo(value <= 12 ? 70 : 0);
+      return;
     }
+    const values = { ArrowUp: value + 5, ArrowDown: value - 5, ArrowRight: value + 5, ArrowLeft: value - 5,
+      Home: 0, End: 100, PageUp: value + 20, PageDown: value - 20 };
+    if (!Object.hasOwn(values, event.key)) return;
+    event.preventDefault();
+    takeControl();
+    placeSun(values[event.key]);
+    saveSun();
+  });
+  function roll(event) {
+    if (event.ctrlKey || !event.deltaY) return;
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1);
+    const next = value - Math.sign(pixels) * Math.min(12, Math.abs(pixels) * .23);
+    if ((value === 0 && next < 0) || (value === 100 && next > 100)) return;
+    event.preventDefault();
+    takeControl();
+    placeSun(next);
+    saveSun();
+  }
+  grip.addEventListener("wheel", roll, { passive: false });
+  rail.addEventListener("wheel", roll, { passive: false });
+
+  // Borrow the archive while the letter is open, so links and case descriptions
+  // are identical to the ones below the cover, even with scripts disabled.
+  const bottle = scene.querySelector(".sea-bottle");
+  const desk = document.querySelector(".letter-desk");
+  const paper = desk.querySelector(".writing-paper");
+  const letter = document.querySelector(".bottle-letter");
+  const home = letter.parentElement;
+  if (desk.showModal) {
+    function openLetter(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      bottle.classList.add("uncork");
+      paper.append(letter);
+      desk.showModal();
+      desk.scrollTop = 0;
+    }
+    for (const entry of [bottle, document.querySelector(".read-down")]) entry.addEventListener("click", openLetter);
+    desk.addEventListener("click", event => {
+      if (event.target === desk) desk.close();
+    });
+    desk.addEventListener("close", () => {
+      home.append(letter);
+      bottle.classList.remove("uncork");
+    });
+    window.addEventListener("pagehide", () => {
+      if (desk.open) desk.close();
+    });
   }
 
-  function drawReflection(x, y, angle) {
-    if (!ship.naturalWidth) return;
-    context.save();
-    context.translate(x, y);
-    context.rotate(angle);
-    context.scale(shipSize, shipSize);
-    // A broken reflection gets shorter and dimmer as the water gets rougher.
-    for (let row = 0; row < 32; row++) {
-      const depth = row / 32;
-      const ripple = Math.sin(row * 2.4 + time * 2.1) * (.025 + .06 * depth);
-      const sourceY = ship.naturalHeight * (.96 - depth * .9);
-      context.globalAlpha = .36 * (1 - depth);
-      context.drawImage(ship, 0, sourceY, ship.naturalWidth, ship.naturalHeight * .026,
-        -.5 + ripple, row * .011, 1, .007);
-    }
-    context.fillStyle = "#0d3554";
-    context.globalAlpha = .65;
-    context.beginPath();
-    context.ellipse(0, .012, .395, .019, 0, 0, Math.PI * 2);
-    context.fill();
-    context.fillStyle = "#fff1ce";
-    for (let i = 0; i < 34; i++) {
-      const phase = time * 2.5 + i * 1.7;
-      const length = .016 + .021 * (1 + Math.sin(phase));
-      const left = -.43 + i * .028 + .03 * Math.cos(phase * .5);
-      context.globalAlpha = .45 + .35 * Math.sin(phase);
-      context.fillRect(left, .014 * Math.sin(i * .45 + time * 2) + .016, length, .006);
-    }
-    context.restore();
+  const vessel = scene.querySelector(".paper-boat");
+  let pull = null, drift;
+  vessel.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || motion.matches) return;
+    vessel.setPointerCapture(event.pointerId);
+    drift?.cancel();
+    pull = { x: event.clientX, dx: 0, id: event.pointerId };
+  });
+  vessel.addEventListener("pointermove", event => {
+    if (pull?.id !== event.pointerId) return;
+    pull.dx = Math.tanh((event.clientX - pull.x) / vessel.offsetWidth) * vessel.offsetWidth * .54;
+    vessel.style.translate = pull.dx + "px 0";
+  });
+  function nudge(offset) {
+    if (motion.matches || !vessel.animate) return;
+    drift?.cancel();
+    const impulse = Math.abs(offset) > 4 ? offset : -vessel.offsetWidth * .15;
+    drift = vessel.animate([
+      { translate: offset + "px 0", rotate: "0deg" },
+      { translate: impulse * 1.24 + "px 0", rotate: Math.sign(impulse) * 4 + "deg", offset: .2 },
+      { translate: -impulse * .18 + "px 0", rotate: -Math.sign(impulse) * 1.5 + "deg", offset: .68 },
+      { translate: "0px 0", rotate: "0deg" }
+    ], { duration: 1800, easing: "ease-out" });
   }
+  vessel.addEventListener("lostpointercapture", event => {
+    if (pull?.id !== event.pointerId) return;
+    vessel.style.removeProperty("translate");
+    nudge(pull.dx);
+    pull = null;
+  });
+  vessel.addEventListener("click", event => { if (event.detail === 0) nudge(0); });
 
-  function draw() {
-    const drift = shipSize * (.063 * Math.sin(time * .23) + .017 * Math.sin(time * 1.18));
-    const x = shipX + drift;
-    const halfHull = shipSize * .36;
-    const bow = swell(x - halfHull, shipY);
-    const stern = swell(x + halfHull, shipY);
-    const lift = (bow + stern) / 2;
-    const angle = Math.atan2(stern - bow, halfHull * 2);
-    boat.style.transform = `translate(${drift}px, ${lift}px) rotate(${angle}rad)`;
-    if (!context) return;
-    context.clearRect(0, horizon, width, height - horizon);
-    context.save();
-    drawGlints();
-    drawReflection(x, shipY + lift, angle);
-    context.restore();
+  // Each wave moves as a single sheet. The hull is tucked behind the fourth sheet.
+  const movements = [];
+  function rock(layer, dx, dy, angle, duration) {
+    const pose = t => "translate(" + dx * t + "%," + dy * t + "%) rotate(" + angle * t + "deg)";
+    const movement = layer.animate([{ transform: pose(-1) }, { transform: pose(1) }],
+      { duration: duration * 1000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+    movements.push(movement);
   }
-
-  function animate(now) {
-    if (now - lastFrame >= 32) {
-      if (lastFrame) time += Math.min(now - lastFrame, 90) / 1000;
-      lastFrame = now;
-      draw();
-    }
-    frame = requestAnimationFrame(animate);
+  if (scene.animate) {
+    scene.querySelectorAll(".slice").forEach((sheet, i) => {
+      const sign = i % 2 ? 1 : -1;
+      rock(sheet, sign * (1.1 + i * .18), sign * (i === 3 ? 1.3 : .8), 0, 3.4 + (i * 1.3) % 3);
+    });
+    rock(vessel, 4.5, 2.6, -2.8, 4.3);
+    rock(scene.querySelector(".clouds"), 1.2, 0, 0, 15);
+    rock(scene.querySelector(".gulls"), -5, 3.2, 2, 7.8);
+    rock(scene.querySelector(".sun-path"), 2.5, 0, 0, 3.3);
+    rock(bottle.querySelector("svg"), 5, -4, 4, 3.7);
+    rock(scene.querySelector(".lantern-beam"), 0, 0, 6, 5.4);
+    meteor = scene.querySelector(".meteor").animate([
+      { opacity: 0, translate: "0 0" },
+      { opacity: .9, translate: "-4vw 2vw", offset: .013 },
+      { opacity: 0, translate: "-21vw 11vw", offset: .065 },
+      { opacity: 0, translate: "-21vw 11vw" }
+    ], { duration: 19200, delay: 2200, iterations: Infinity });
+    movements.push(meteor);
   }
-
   function playback() {
-    cancelAnimationFrame(frame);
-    lastFrame = 0;
-    control.hidden = reduceMotion.matches;
-    if (!paused && !document.hidden && inView && !reduceMotion.matches) {
-      frame = requestAnimationFrame(animate);
+    control.hidden = motion.matches || !movements.length;
+    for (const animation of movements) {
+      if (paused || motion.matches || !visible || document.hidden) animation.pause();
+      else animation.play();
     }
   }
-
   control.addEventListener("click", () => {
     paused = !paused;
     control.toggleAttribute("data-paused", paused);
-    motionLabel.textContent = paused ? "恢复海浪" : "暂停海浪";
+    label.textContent = paused ? "恢复海浪" : "暂停海浪";
     playback();
   });
-
-  function start() {
-    measure();
-    playback();
-    new ResizeObserver(measure).observe(scene);
-    print.addEventListener("load", measure);
-    ship.addEventListener("load", draw);
-    reduceMotion.addEventListener("change", playback);
-    document.addEventListener("visibilitychange", playback);
+  document.addEventListener("visibilitychange", playback);
+  motion.addEventListener("change", playback);
+  if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
+      visible = entry.isIntersecting;
       playback();
     }).observe(scene);
   }
-
-  if (print.complete && print.naturalWidth) start();
-  else print.addEventListener("load", start, { once: true });
+  playback();
 })();

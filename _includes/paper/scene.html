@@ -1,0 +1,71 @@
+<div class="seascape">
+  <div class="twilight" aria-hidden="true"></div>
+  <div class="night-sky" aria-hidden="true">
+    <div class="constellation"></div>
+    <i class="meteor"></i>
+  </div>
+  <div class="sun-slot" aria-hidden="true"></div>
+  <div class="paper-sun" aria-hidden="true"></div>
+  <div class="paper-moon" aria-hidden="true"></div>
+  <div class="sun-grip" role="slider" aria-label="太阳高度" aria-orientation="vertical"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" tabindex="0" hidden>
+    <span aria-hidden="true">上下拖动</span>
+  </div>
+  <svg class="clouds" viewBox="0 0 1440 300" aria-hidden="true" preserveAspectRatio="none">
+    <g class="wisps">
+      <path d="M1216 114c32-14 55-5 79-18 15-8 22-22 52-21 19-6 24-29 59-31 29-2 34 7 89 8v56l-117 2-42 7-100 1z"/>
+      <path d="M1309 161q11-6 48-8c19-14 36-18 60-13l62-10 8 26-105 1-20 6z"/>
+      <path d="M672 146c40-9 49-1 72-14 14-9 26-11 41-9 10 0 32-30 65-29 25 1 42 12 56 28 12-2 36-1 47 12 18 3 51-3 64 8l-103 2-52 8-167-2z"/>
+    </g>
+    <g class="wisps lower-cloud">
+      <path d="M1197 125c57-3 49-16 87-14 21-18 33-27 73-21 27-26 70-21 130 0v33l-128 1-36 6-123-1z"/>
+      <path d="M806 156c14-6 37-8 58-8 30-13 42-16 61-12 23-9 56-8 70 8 32 1 46 1 60 8l-89 3-48 4-108 1z"/>
+    </g>
+  </svg>
+  <svg class="gulls" viewBox="0 0 250 130" aria-hidden="true">
+    <defs>
+      <g id="paper-gull">
+        <path fill="#1e4055" d="M0 3Q21 3 31 17L29 23Z"/>
+        <path fill="#486779" d="M29 23 31 13Q42 1 64 0L37 17Z"/>
+        <path fill="#112d44" d="m29 23 8-6L64 0 38 20Z"/>
+      </g>
+    </defs>
+    <use href="#paper-gull" transform="translate(18 40) rotate(-13) scale(.84)"/>
+    <use href="#paper-gull" transform="translate(121 7) rotate(11) scale(.53)"/>
+    <use href="#paper-gull" transform="translate(150 72) rotate(-8) scale(1.05)"/>
+  </svg>
+  <svg class="headlands" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <g class="ridge">
+      <path fill="#dec09a" d="M-20 158 87 201 139 221 168 211 270 243 301 237 362 259 459 271 519 265 579 272 642 268 683 245 730 233 790 209 835 224 861 221 924 251 952 249 1004 269 1057 265 1109 274 1162 256 1213 211 1252 197 1321 130 1348 132 1402 86 1460 66V321H-20Z"/>
+    </g>
+    <g class="ridge">
+      <path fill="#99b4b7" d="M-20 177 68 181 128 213 163 222 192 218 245 240 276 238 337 265 431 281 474 274 534 282 587 273 635 289 682 280 715 261 766 253 793 264 837 269 880 247 899 245 934 219 975 231 1011 258 1063 284 1116 281 1149 270 1210 233 1241 224 1279 182 1314 167 1355 106 1379 104 1428 54 1460 32V321H-20Z"/>
+      <path fill="#799eaa" stroke="none" d="M1428 54 1370 143 1341 153 1302 202 1314 167 1355 106 1379 104Z"/>
+    </g>
+    <g class="ridge">
+      <path fill="#568599" d="M-20 110 27 145 49 163 91 181 141 224 193 237 232 262 332 267 408 285 475 287 533 304 675 307 710 300 805 290 855 276 912 269 966 274 1031 292 1116 293 1174 281 1225 273 1260 256 1312 215 1347 202 1386 160 1404 156 1460 109V323H-20Z"/>
+    </g>
+    <g class="ridge">
+      <path fill="#285470" d="M-20 196 50 210 105 246 153 258 203 281 290 291 322 302 1122 302 1210 293 1265 282 1308 260 1352 257 1397 218 1460 197V328H-20Z"/>
+    </g>
+  </svg>
+  <div class="sea-mist" aria-hidden="true"></div>
+  {% include paper/beacon.html %}
+  <div class="paper-ocean">
+    <svg class="shoals" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <path class="slice" fill="#64a4b7" d="M-70 18Q94 2 170 19T378 23Q477 13 569 31C661 48 776 3 891 19S1044 27 1149 21 1354 2 1510 15V380H-70Z"/>
+      <path class="slice" fill="#428ba3" d="M-70 29Q49 71 218 46T467 52Q589 81 753 41T1012 51Q1102 67 1222 43T1510 51V380H-70Z"/>
+      <path class="slice" fill="#276c89" d="M-70 87Q62 39 173 68T347 94C456 87 552 49 694 66S904 126 1087 83 1285 65 1337 79 1434 93 1510 58V380H-70Z"/>
+    </svg>
+    <svg class="sun-path" viewBox="0 0 200 130" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#ffefbc" d="M29 3Q55 0 141 3L167 6 112 8 49 7ZM61 13 145 12 161 15 107 18 40 16ZM30 24 129 24 141 27 90 30 14 27ZM75 36 178 33 161 38 98 41 69 40ZM9 47 77 45 96 49 40 51ZM72 53 162 50 196 54 164 56 123 55 98 58ZM27 65 97 61 141 65 126 68 78 67 18 70ZM86 77 172 74 194 81 118 79 67 83ZM8 91 55 88 81 93 29 95ZM92 96 156 93 186 96 157 101Z"/>
+      <path fill="#f8b264" d="M44 10 63 8 116 10 86 12ZM65 20 123 19 151 21 78 23ZM53 32 91 29 103 32 66 34ZM91 44 143 41 156 44 130 47ZM135 60 168 59 149 63ZM49 74 81 70 129 73 82 76Z"/>
+    </svg>
+    <button class="paper-boat" type="button" aria-label="轻推帆船" title="轻推帆船">
+      {% include paper/junk.html %}
+    </button>
+    {% include paper/waves.html %}
+    {% include paper/message.html %}
+  </div>
+  <div class="paper-grain" aria-hidden="true"></div>
+</div>

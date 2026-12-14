@@ -4,22 +4,22 @@ home: true
 description: 关于如何用 AI 改变国际贸易物流行业，我有许多的思考……
 ---
 <header class="notebook">
-  <div class="seascape" aria-hidden="true">
-    <picture>
-      <source media="(max-aspect-ratio: 9/10)" srcset="{{ '/assets/dawn-portrait.webp' | relative_url }}">
-      <img class="sea-print" src="{{ '/assets/dawn.webp' | relative_url }}" fetchpriority="high" alt="">
-    </picture>
-    <div class="sailboat"><img src="{{ '/assets/junk.webp' | relative_url }}" alt="" width="560" height="560"></div>
-    <canvas class="sea-water"></canvas>
-  </div>
+  {% include paper/scene.html %}
   <div class="cover-text wrap">
-    <h1 class="thought"><span>关于如何用 <i lang="en">AI</i> 改变</span><span>国际贸易物流行业，</span><span>我有许多的<em>思考</em><span class="dots">……</span></span></h1>
+    <h1 class="thought"><span>关于如何用 <i lang="en">AI</i> 改变</span><span>国际贸易物流行业，</span><span>我有许多的<span class="ink-ending"><em>思考</em><span class="dots">……</span><span class="baseline" aria-hidden="true"></span></span></span></h1>
   </div>
   <div class="cover-actions wrap">
     <a class="read-down" href="#bottle"><span class="down-arrow" aria-hidden="true"></span>打开漂流瓶</a>
     <button class="sea-control" type="button" hidden><span aria-hidden="true"></span><span class="motion-label">暂停海浪</span></button>
   </div>
 </header>
+
+<dialog class="letter-desk" aria-label="瓶中手记">
+  <div class="writing-paper">
+    <form method="dialog"><button aria-label="收起信纸" autofocus>×</button></form>
+    <div class="letter-title">瓶中手记</div>
+  </div>
+</dialog>
 
 <section id="bottle" class="bottle-cove wrap" aria-label="漂流瓶">
   <details class="bottle-notes">
