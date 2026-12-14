@@ -1,0 +1,85 @@
+<figure class="sketch" id="sources">
+  <figcaption><span>图 01</span>两封邮件，几个「十二」</figcaption>
+  <div class="experiments" role="group" aria-label="替换下午收到的附件" hidden>
+    <button type="button" aria-pressed="false">原件重发</button>
+    <button type="button" aria-pressed="true">补来丙单</button>
+    <button type="button" aria-pressed="false">甲单改字</button>
+  </div>
+  <div class="archive">
+    <small>手上的原件</small><small>去重后</small>
+    <div class="slips">
+      <div class="slip"><span>甲单<small>合计</small></span><b>12 箱</b></div>
+      <div class="slip"><span>乙单<small>合计</small></span><b>15 箱</b></div>
+      <div class="slip amended"><span>丙单<small>第一批</small></span><b>12 箱</b></div>
+    </div>
+    <svg class="wires" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 20C60 20 60 30 120 30"/>
+      <path d="M0 60C60 60 60 90 120 90"/>
+      <path class="ink" d="M0 100C60 100 60 30 120 30"/>
+    </svg>
+    <div class="counts"><b>12 箱</b><b>15 箱</b></div>
+  </div>
+  <output aria-live="polite">比上午多了丙单的「第一批 12 箱」。选项没变，需要重看这份新凭据。</output>
+</figure>
+
+<script type="module">
+  const archive = document.getElementById("sources");
+  const options = archive.querySelectorAll("button");
+  const slips = archive.querySelector(".slips");
+  const wires = archive.querySelector(".wires");
+  const counts = archive.querySelector(".counts");
+  const a = { id: "甲单", scope: "合计", boxes: 12 };
+  const b = { id: "乙单", scope: "合计", boxes: 15 };
+  const morning = [a, b];
+  const scenarios = [
+    [b, a],
+    [a, b, { id: "丙单", scope: "第一批", boxes: 12 }],
+    [{ ...a, scope: "第一批" }, b]
+  ];
+  const excerpt = row => row.id + "「" + row.scope + " " + row.boxes + " 箱」";
+  const known = new Set(morning.map(excerpt));
+
+  function receive(index) {
+    const rows = scenarios[index];
+    const values = [...new Set(rows.map(r => r.boxes))].sort((x, y) => x - y);
+    const after = new Set(rows.map(excerpt));
+    const added = [...after].filter(key => !known.has(key));
+    const removed = [...known].filter(key => !after.has(key));
+    counts.replaceChildren();
+    slips.replaceChildren();
+    wires.replaceChildren();
+    for (const value of values) {
+      const label = document.createElement("b");
+      label.textContent = value + " 箱";
+      counts.append(label);
+    }
+    rows.forEach((row, i) => {
+      const changed = !known.has(excerpt(row));
+      const paper = document.createElement("div");
+      paper.className = changed ? "slip amended" : "slip";
+      const name = document.createElement("span");
+      const scope = document.createElement("small");
+      const count = document.createElement("b");
+      name.textContent = row.id;
+      scope.textContent = row.scope;
+      count.textContent = row.boxes + " 箱";
+      name.append(scope);
+      paper.append(name, count);
+      slips.append(paper);
+      const start = 120 * (i + .5) / rows.length;
+      const end = 120 * (values.indexOf(row.boxes) + .5) / values.length;
+      const link = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      link.setAttribute("d", "M0 " + start + "C60 " + start + " 60 " + end + " 120 " + end);
+      if (changed) link.setAttribute("class", "ink");
+      wires.append(link);
+    });
+    let change = "两份原件只是换了次序。上午核过的箱数可以沿用。";
+    if (added.length) change = "比上午多了" + added.join("、") + "。选项没变，这份新凭据还没看过。";
+    if (removed.length) change = removed.join("、") + " 换成了 " + added.join("、") + "。要核对的是这三个字。";
+    archive.querySelector("output").textContent = change;
+    options.forEach((button, i) => button.setAttribute("aria-pressed", String(index === i)));
+  }
+  options.forEach((button, i) => button.onclick = () => receive(i));
+  receive(1);
+  archive.querySelector(".experiments").hidden = false;
+</script>

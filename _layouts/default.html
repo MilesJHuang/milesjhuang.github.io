@@ -10,6 +10,7 @@
   <link rel="preload" href="{{ '/assets/journal-song.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   {% assign asset_version = site.time | date: '%s' %}
   <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}?v={{ asset_version }}">
+  {% if page.field_notes %}<style>{% include diagrams/notes.css %}</style>{% endif %}
   <script src="{{ '/assets/masthead.js' | relative_url }}?v={{ asset_version }}" defer></script>
   {% if page.home %}<script src="{{ '/assets/seascape.js' | relative_url }}?v={{ asset_version }}" defer></script>{% endif %}
 </head>
