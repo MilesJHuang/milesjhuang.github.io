@@ -1,7 +1,8 @@
 (() => {
   const header = document.querySelector(".masthead");
-  const menu = header.querySelector(".contents-menu");
-  const links = [...menu.querySelectorAll("nav a")];
+  const menu = header.querySelector(".menu-links");
+  const toggle = header.querySelector(".menu-toggle");
+  const links = [...menu.querySelectorAll("a")];
   const bottle = document.querySelector(".bottle-notes");
   const music = header.querySelector(".mini-player");
   const audio = music.querySelector("audio");
@@ -12,12 +13,16 @@
   function raiseHeader() {
     header.toggleAttribute("data-raised", scrollY > 16);
   }
+  function setMenu(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) music.open = false;
+  }
   function closeOutside(target) {
-    if (menu.open && !menu.contains(target)) menu.open = false;
+    if (!menu.contains(target) && !toggle.contains(target)) setMenu(false);
     if (music.open && !music.contains(target)) music.open = false;
   }
   function openDestination(hash) {
-    if (bottle && (hash === "#work" || hash === "#articles")) bottle.open = true;
+    if (bottle && ["#bottle", "#work", "#articles"].includes(hash)) bottle.open = true;
   }
   function markLocation() {
     for (const link of links) {
@@ -27,6 +32,10 @@
     }
   }
   raiseHeader();
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  matchMedia("(max-width: 760px)").addEventListener("change", () => setMenu(false));
+  document.querySelector(".read-down")?.addEventListener("click", () => openDestination("#bottle"));
   openDestination(location.hash);
   markLocation();
   addEventListener("scroll", raiseHeader, { passive: true });
@@ -37,16 +46,19 @@
   document.addEventListener("pointerdown", event => closeOutside(event.target));
   document.addEventListener("focusin", event => closeOutside(event.target));
   document.addEventListener("keydown", event => {
-    const panel = music.open ? music : menu;
-    if (event.key === "Escape" && panel.open) {
-      panel.open = false;
-      panel.querySelector("summary").focus();
+    if (event.key !== "Escape") return;
+    if (music.open) {
+      music.open = false;
+      play.focus();
+    } else if (toggle.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
     }
   });
   menu.addEventListener("click", event => {
     const link = event.target.closest("a");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    menu.open = false;
+    setMenu(false);
     if (link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
     openDestination(link.hash);
     const target = document.getElementById(link.hash.slice(1));
@@ -74,11 +86,14 @@
     play.setAttribute("aria-label", play.title);
   }
   const pauseKey = "journal.music.paused";
-  function rememberPause(paused) {
-    try {
-      if (paused) sessionStorage.setItem(pauseKey, "1");
-      else sessionStorage.removeItem(pauseKey);
-    } catch { /* Playback also works without session storage. */ }
+  const positionKey = "journal.music.position";
+  function readSetting(key) {
+    try { return sessionStorage.getItem(key); }
+    catch { return null; }
+  }
+  function saveSetting(key, value) {
+    try { sessionStorage.setItem(key, value); }
+    catch { /* Browsing and playback work with storage disabled. */ }
   }
   async function startMusic() {
     error.hidden = true;
@@ -88,9 +103,11 @@
       if (reason.name !== "AbortError" && reason.name !== "NotAllowedError") error.hidden = false;
     }
   }
-  play.addEventListener("click", () => {
+  play.addEventListener("click", event => {
+    event.preventDefault();
+    music.open = true;
     const wasPlaying = !audio.paused && !audio.ended;
-    rememberPause(wasPlaying);
+    saveSetting(pauseKey, wasPlaying ? "1" : "0");
     if (wasPlaying) audio.pause();
     else startMusic();
   });
@@ -106,7 +123,20 @@
   seek.hidden = false;
   updatePlayButton();
   updateProgress();
-  let manuallyPaused = false;
-  try { manuallyPaused = sessionStorage.getItem(pauseKey) === "1"; } catch {}
-  if (!manuallyPaused) startMusic();
+  function restorePosition() {
+    const seconds = Number(readSetting(positionKey));
+    if (seconds > 0 && seconds < audio.duration - 1) audio.currentTime = seconds;
+  }
+  if (audio.readyState >= 1) restorePosition();
+  else audio.addEventListener("loadedmetadata", restorePosition, { once: true });
+  window.addEventListener("pagehide", () => {
+    if (audio.readyState) saveSetting(positionKey, audio.ended ? 0 : audio.currentTime);
+  });
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    restorePosition();
+    if (readSetting(pauseKey) === "1") audio.pause();
+    else startMusic();
+  });
+  if (readSetting(pauseKey) !== "1") startMusic();
 })();

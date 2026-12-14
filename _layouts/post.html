@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
-<article class="post">
+<article class="post wrap">
   <header>
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
     <h1>{{ page.title | escape }}</h1>
   </header>
   <div class="prose">{{ content }}</div>
-  <a class="back" href="{{ '/#articles' | relative_url }}">返回文章列表</a>
+  <a class="back" href="{{ '/#articles' | relative_url }}"><span aria-hidden="true">←</span> 返回文章列表</a>
 </article>
+<div class="endpaper" aria-hidden="true"></div>

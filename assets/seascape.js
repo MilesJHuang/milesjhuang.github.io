@@ -1,185 +1,182 @@
 (() => {
   const scene = document.querySelector(".seascape");
-  const photo = scene.querySelector(".sea-photo");
-  const canvas = scene.querySelector("canvas");
+  const print = scene.querySelector(".sea-print");
   const boat = scene.querySelector(".sailboat");
+  const ship = boat.querySelector("img");
+  const canvas = scene.querySelector("canvas");
+  const context = canvas.getContext("2d");
   const control = document.querySelector(".sea-control");
-  const cove = document.querySelector(".bottle-cove");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-  // Texture coordinates run from the top of the photograph to its bottom.
-  const horizon = 0.433;
-  let visibleWidth = 1;
-  let visibleHeight = 1;
-  let boatX = 0;
-  let boatY = 0;
-  let heave = 0;
-  let water = null;
-  let elapsed = 0;
-  let previousFrame = null;
-  let request = 0;
-  let paused = false;
+  const motionLabel = control.querySelector(".motion-label");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const portrait = matchMedia("(max-aspect-ratio: 9/10)");
+  let width, height, horizon, sunlight, shipSize, shipX, shipY;
+  let time = 0;
+  let lastFrame = 0;
+  let frame;
   let inView = true;
-  let bottleInView = false;
+  let paused = false;
 
-  function createWater() {
-    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
-    if (!gl || gl.isContextLost()) return null;
-
-    const program = gl.createProgram();
-    const vertex = `
-      attribute vec2 corner;
-      varying vec2 screen;
-      void main() {
-        screen = vec2(corner.x, -corner.y) * 0.5 + 0.5;
-        gl_Position = vec4(corner, 0.0, 1.0);
-      }`;
-    const fragment = `
-      precision mediump float;
-      uniform sampler2D plate;
-      uniform vec2 visible;
-      uniform vec2 waterline;
-      uniform vec2 phase;
-      varying vec2 screen;
-      void main() {
-        vec2 anchor = vec2(0.5, ${horizon});
-        vec2 uv = (screen - anchor) * visible + anchor;
-        float depth = clamp((uv.y - anchor.y) / (1.0 - anchor.y), 0.0, 1.0);
-        vec2 distance = uv - waterline;
-        float roll = sin(phase.x + dot(distance, vec2(17.0, 15.0)));
-        float crossSea = sin(phase.y + dot(distance, vec2(-10.0, 25.0)));
-        float strength = (0.0018 + 0.0082 * depth) * smoothstep(0.0, 0.06, depth);
-        uv.y += strength * (roll + 0.4 * crossSea);
-        uv.x += strength * (0.85 * crossSea - 0.35 * roll);
-        gl_FragColor = texture2D(plate, uv);
-      }`;
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-      gl.deleteShader(shader);
+  // Project the light path and horizon from the cropped print into the viewport.
+  function measure() {
+    width = scene.clientWidth;
+    height = scene.clientHeight;
+    const style = getComputedStyle(scene);
+    const anchorX = parseFloat(style.getPropertyValue("--anchor-x")) / 100;
+    const anchorY = parseFloat(style.getPropertyValue("--anchor-y")) / 100;
+    const scale = Math.max(width / print.naturalWidth, height / print.naturalHeight);
+    const printWidth = print.naturalWidth * scale;
+    const printHeight = print.naturalHeight * scale;
+    const sunX = portrait.matches ? .742 : .775;
+    const seaY = portrait.matches ? .688 : .61;
+    sunlight = width * anchorX + printWidth * (sunX - anchorX);
+    horizon = height * anchorY + printHeight * (seaY - anchorY);
+    shipSize = boat.offsetWidth;
+    shipX = boat.offsetLeft + shipSize / 2;
+    shipY = boat.offsetTop + shipSize * .95;
+    if (context) {
+      const density = Math.min(devicePixelRatio, 1.75, 2600 / width);
+      canvas.width = Math.round(width * density);
+      canvas.height = Math.round((height - horizon) * density);
+      canvas.style.top = horizon + "px";
+      canvas.style.height = height - horizon + "px";
+      context.setTransform(density, 0, 0, density, 0, -horizon * density);
     }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      gl.deleteProgram(program);
-      return null;
-    }
-    gl.useProgram(program);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const corner = gl.getAttribLocation(program, "corner");
-    gl.enableVertexAttribArray(corner);
-    gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-    const texture = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, photo);
-    const visible = gl.getUniformLocation(program, "visible");
-    const waterline = gl.getUniformLocation(program, "waterline");
-    const phase = gl.getUniformLocation(program, "phase");
-    return (first, second) => {
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(visible, visibleWidth, visibleHeight);
-      gl.uniform2f(waterline, boatX, boatY);
-      gl.uniform2f(phase, first, second);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-  }
-
-  function draw() {
-    const first = (elapsed * 0.85) % (Math.PI * 2);
-    const second = (elapsed * 1.42 + 0.6) % (Math.PI * 2);
-    const lift = -heave * (Math.sin(first) + 0.4 * Math.sin(second));
-    const heel = 2.6 * Math.cos(first) - 0.9 * Math.cos(second);
-    const drift = 7 * Math.sin(elapsed * 0.21) + 1.5 * Math.sin(second);
-    boat.style.transform = `translate(${drift}px, ${lift}px) rotate(${heel}deg)`;
-    if (water) water(first, second);
-  }
-
-  function resize() {
-    const { width, height } = scene.getBoundingClientRect();
-    const cover = Math.max(width / photo.naturalWidth, height / photo.naturalHeight);
-    visibleWidth = width / (photo.naturalWidth * cover);
-    visibleHeight = height / (photo.naturalHeight * cover);
-    boatX = (boat.offsetLeft / width - 0.5 + boat.offsetWidth / (2 * width)) * visibleWidth + 0.5;
-    boatY = ((boat.offsetTop + boat.offsetHeight) / height - horizon) * visibleHeight + horizon;
-    const depth = Math.max(0, (boatY - horizon) / (1 - horizon));
-    heave = (0.0018 + 0.0082 * depth) * photo.naturalHeight * cover;
-    const density = Math.min(devicePixelRatio, 1.5, 1920 / Math.max(width, height));
-    canvas.width = Math.max(1, Math.round(width * density));
-    canvas.height = Math.max(1, Math.round(height * density));
     draw();
   }
 
-  function frame(now) {
-    if (previousFrame === null) previousFrame = now;
-    const delta = now - previousFrame;
-    if (delta >= 1000 / 30 - 1) {
-      elapsed += Math.min(delta, 100) / 1000;
-      previousFrame = now;
+  // Two swells cross at different angles. The bow and stern sample the same surface.
+  function swell(x, y) {
+    const near = Math.max(0, (y - horizon) / (height - horizon));
+    const along = x / shipSize;
+    return Math.sqrt(near) * shipSize * (
+      .045 * Math.sin(along * 1.63 - near * 13 + time * 1.18) +
+      .019 * Math.sin(along * 2.54 + near * 18 - time * 1.82)
+    );
+  }
+
+  // Short broken highlights follow the ridges, with closer marks spaced further apart.
+  const flecks = Array.from({ length: 270 }, (_, index) => {
+    const depth = Math.random() ** 1.7;
+    const lit = index % 3 === 0;
+    return {
+      depth,
+      lit,
+      offset: lit ? (Math.random() + Math.random() - 1) * (.065 + depth * .13) : Math.random(),
+      phase: Math.random() * Math.PI * 2,
+      length: .025 + Math.random() * .095
+    };
+  });
+
+  function drawGlints() {
+    for (const fleck of flecks) {
+      const y = horizon + (height - horizon) * fleck.depth;
+      const x = (fleck.lit ? sunlight : 0) + width * fleck.offset;
+      const rise = swell(x, y);
+      const gleam = Math.cos(fleck.phase + time * 1.9 + rise * .26);
+      if (gleam < .15) continue;
+      const length = shipSize * fleck.length * (.38 + fleck.depth) * gleam;
+      const drift = Math.sin(fleck.phase + time * .84) * shipSize * .045;
+      const left = x + drift - length / 2;
+      context.globalAlpha = (gleam - .15) * (fleck.lit ? .69 : .4);
+      context.fillStyle = fleck.lit ? "#ffdda5" : "#fff5d7";
+      const right = left + length;
+      const tip = y + swell(right, y) + Math.sin(fleck.phase) * .85;
+      context.beginPath();
+      context.moveTo(left, y + rise);
+      context.lineTo(left + length * .48, (y + rise + tip) * .5 - .55 - fleck.depth);
+      context.lineTo(right, tip);
+      context.lineTo(left + length * .31, (y + rise + tip) * .5 + .46);
+      context.fill();
+    }
+  }
+
+  function drawReflection(x, y, angle) {
+    if (!ship.naturalWidth) return;
+    context.save();
+    context.translate(x, y);
+    context.rotate(angle);
+    context.scale(shipSize, shipSize);
+    // A broken reflection gets shorter and dimmer as the water gets rougher.
+    for (let row = 0; row < 32; row++) {
+      const depth = row / 32;
+      const ripple = Math.sin(row * 2.4 + time * 2.1) * (.025 + .06 * depth);
+      const sourceY = ship.naturalHeight * (.96 - depth * .9);
+      context.globalAlpha = .36 * (1 - depth);
+      context.drawImage(ship, 0, sourceY, ship.naturalWidth, ship.naturalHeight * .026,
+        -.5 + ripple, row * .011, 1, .007);
+    }
+    context.fillStyle = "#0d3554";
+    context.globalAlpha = .65;
+    context.beginPath();
+    context.ellipse(0, .012, .395, .019, 0, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = "#fff1ce";
+    for (let i = 0; i < 34; i++) {
+      const phase = time * 2.5 + i * 1.7;
+      const length = .016 + .021 * (1 + Math.sin(phase));
+      const left = -.43 + i * .028 + .03 * Math.cos(phase * .5);
+      context.globalAlpha = .45 + .35 * Math.sin(phase);
+      context.fillRect(left, .014 * Math.sin(i * .45 + time * 2) + .016, length, .006);
+    }
+    context.restore();
+  }
+
+  function draw() {
+    const drift = shipSize * (.063 * Math.sin(time * .23) + .017 * Math.sin(time * 1.18));
+    const x = shipX + drift;
+    const halfHull = shipSize * .36;
+    const bow = swell(x - halfHull, shipY);
+    const stern = swell(x + halfHull, shipY);
+    const lift = (bow + stern) / 2;
+    const angle = Math.atan2(stern - bow, halfHull * 2);
+    boat.style.transform = `translate(${drift}px, ${lift}px) rotate(${angle}rad)`;
+    if (!context) return;
+    context.clearRect(0, horizon, width, height - horizon);
+    context.save();
+    drawGlints();
+    drawReflection(x, shipY + lift, angle);
+    context.restore();
+  }
+
+  function animate(now) {
+    if (now - lastFrame >= 32) {
+      if (lastFrame) time += Math.min(now - lastFrame, 90) / 1000;
+      lastFrame = now;
       draw();
     }
-    request = requestAnimationFrame(frame);
+    frame = requestAnimationFrame(animate);
   }
 
-  function syncPlayback() {
-    cancelAnimationFrame(request);
-    previousFrame = null;
-    control.hidden = reducedMotion.matches || !(inView || bottleInView);
-    cove?.toggleAttribute("data-still", paused || document.hidden || !bottleInView);
-    if (!paused && !reducedMotion.matches && !document.hidden && inView) {
-      request = requestAnimationFrame(frame);
+  function playback() {
+    cancelAnimationFrame(frame);
+    lastFrame = 0;
+    control.hidden = reduceMotion.matches;
+    if (!paused && !document.hidden && inView && !reduceMotion.matches) {
+      frame = requestAnimationFrame(animate);
     }
   }
 
-  function prepareWater() {
-    if (!reducedMotion.matches && !water) {
-      try { water = createWater(); } catch { water = null; }
-    }
-    canvas.hidden = !water;
-    resize();
-    syncPlayback();
-  }
+  control.addEventListener("click", () => {
+    paused = !paused;
+    control.toggleAttribute("data-paused", paused);
+    motionLabel.textContent = paused ? "恢复海浪" : "暂停海浪";
+    playback();
+  });
 
   function start() {
-    if (!photo.naturalWidth) return;
-    scene.dataset.driven = "";
-    prepareWater();
-    new ResizeObserver(resize).observe(scene);
-    reducedMotion.addEventListener("change", prepareWater);
-    document.addEventListener("visibilitychange", syncPlayback);
-    canvas.addEventListener("webglcontextlost", event => {
-      event.preventDefault();
-      water = null;
-      canvas.hidden = true;
-    });
-    canvas.addEventListener("webglcontextrestored", prepareWater);
-    control.addEventListener("click", () => {
-      paused = !paused;
-      control.toggleAttribute("data-paused", paused);
-      control.title = paused ? "播放海面动画" : "暂停海面动画";
-      control.setAttribute("aria-label", control.title);
-      syncPlayback();
-    });
-    const hero = document.querySelector(".notebook");
-    if (hero && cove) {
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.target === hero) inView = entry.isIntersecting;
-          if (entry.target === cove) bottleInView = entry.isIntersecting;
-        }
-        syncPlayback();
-      });
-      observer.observe(hero);
-      observer.observe(cove);
-    }
+    measure();
+    playback();
+    new ResizeObserver(measure).observe(scene);
+    print.addEventListener("load", measure);
+    ship.addEventListener("load", draw);
+    reduceMotion.addEventListener("change", playback);
+    document.addEventListener("visibilitychange", playback);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      playback();
+    }).observe(scene);
   }
 
-  if (photo.complete) start();
-  else photo.addEventListener("load", start, { once: true });
+  if (print.complete && print.naturalWidth) start();
+  else print.addEventListener("load", start, { once: true });
 })();

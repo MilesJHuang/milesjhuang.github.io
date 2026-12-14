@@ -3,33 +3,34 @@ layout: default
 home: true
 description: 关于如何用 AI 改变国际贸易物流行业，我有许多的思考……
 ---
-<header class="notebook wrap">
-  {% assign thought = page.description | split: '，' %}
-  <h1 class="thought"><span class="thought-intro">{{ thought.first | escape | replace: 'AI', '<i lang="en">AI</i>' }}，</span><span class="thought-signature">{{ thought.last | escape | replace: '……', '<span class="ink-trail">……</span>' }}</span></h1>
-  <a class="read-down" href="#bottle" aria-label="向下看漂流瓶"></a>
+<header class="notebook">
+  <div class="seascape" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 9/10)" srcset="{{ '/assets/dawn-portrait.webp' | relative_url }}">
+      <img class="sea-print" src="{{ '/assets/dawn.webp' | relative_url }}" fetchpriority="high" alt="">
+    </picture>
+    <div class="sailboat"><img src="{{ '/assets/junk.webp' | relative_url }}" alt="" width="560" height="560"></div>
+    <canvas class="sea-water"></canvas>
+  </div>
+  <div class="cover-text wrap">
+    <h1 class="thought"><span>关于如何用 <i lang="en">AI</i> 改变</span><span>国际贸易物流行业，</span><span>我有许多的<em>思考</em><span class="dots">……</span></span></h1>
+  </div>
+  <div class="cover-actions wrap">
+    <a class="read-down" href="#bottle"><span class="down-arrow" aria-hidden="true"></span>打开漂流瓶</a>
+    <button class="sea-control" type="button" hidden><span aria-hidden="true"></span><span class="motion-label">暂停海浪</span></button>
+  </div>
 </header>
 
-<section id="bottle" class="bottle-cove" aria-label="漂流瓶">
-  <div class="bottle-water" aria-hidden="true"></div>
-  <details class="bottle-notes wrap">
+<section id="bottle" class="bottle-cove wrap" aria-label="漂流瓶">
+  <details class="bottle-notes">
     <summary class="bottle-cover">
-      <span class="bottle-name">漂流瓶</span>
-      <span class="bottle-action"><span class="when-closed">打开瓶中手记</span><span class="when-open">收起手记</span><i aria-hidden="true"></i></span>
+      <img class="bottle-print" src="{{ '/assets/bottle-print.webp' | relative_url }}" loading="lazy" width="1200" height="600" alt="">
+      <span class="bottle-heading">
+        <span class="bottle-name">漂流瓶</span>
+        <span class="bottle-action"><span class="when-closed">打开瓶中手记</span><span class="when-open">收起手记</span><i aria-hidden="true"></i></span>
+      </span>
     </summary>
     <div class="bottle-letter">
-      <section id="work" class="home-section" aria-labelledby="work-title">
-        <h2 class="section-title" id="work-title">近期工作</h2>
-        <div class="cases">
-          <details class="case">
-            <summary>关教练<span class="toggle-sign" aria-hidden="true"></span></summary>
-            <p>把发票、装箱单逐项匹配到报关草单，标出缺失或不一致的信息，供关务人员复核。</p>
-          </details>
-          <details class="case">
-            <summary>海关编码智能归类<span class="toggle-sign" aria-hidden="true"></span></summary>
-            <p>根据商品特征筛选候选海关编码，方便归类人员复核易混淆的商品。</p>
-          </details>
-        </div>
-      </section>
       <section id="articles" class="home-section" aria-labelledby="archive-title">
         <h2 class="section-title" id="archive-title">文章</h2>
         <ul class="entries">
@@ -41,6 +42,17 @@ description: 关于如何用 AI 改变国际贸易物流行业，我有许多的
           </a></li>
           {% endfor %}
         </ul>
+      </section>
+      <section id="work" class="home-section" aria-labelledby="work-title">
+        <h2 class="section-title" id="work-title">近期工作</h2>
+        <details class="case">
+          <summary>关教练<span class="toggle-sign" aria-hidden="true"></span></summary>
+          <p>把发票、装箱单逐项匹配到报关草单，标出缺失或不一致的信息，供关务人员复核。</p>
+        </details>
+        <details class="case">
+          <summary>海关编码智能归类<span class="toggle-sign" aria-hidden="true"></span></summary>
+          <p>根据商品特征筛选候选海关编码，方便归类人员复核易混淆的商品。</p>
+        </details>
       </section>
     </div>
   </details>
