@@ -25,6 +25,6 @@ python _harbor/test.py
 python _harbor/preview.py
 ```
 
-打开 http://127.0.0.1:4173/ 。此地址固定连接本机 8787 端口。预览脚本用当前首页场景替换已有构建的首页头部，不会更新文章列表。港口日志可预览全部阶段，预览期间禁止投喂。
+打开 http://127.0.0.1:4173/ 。此地址固定连接本机 8787 端口。预览脚本用当前首页场景替换已有构建的首页头部，不会更新文章列表。港口只展示当前已解锁的建筑。
 
 正式启用共享计数时，在 `_harbor` 目录创建 Cloudflare D1 数据库 `miles-harbor`，将 `wrangler.toml` 的占位 ID 替换为实际 ID。首次用 `wrangler d1 execute miles-harbor --remote --file schema.sql` 初始化后运行 `wrangler deploy`。在 `_config.yml` 中将 `harbor_api` 设为部署返回的 HTTPS 地址，再发布博客。服务端允许的线上来源为 `https://mileshuang.me`。本地试玩数据不会自动迁移。

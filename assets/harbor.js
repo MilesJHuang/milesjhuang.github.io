@@ -2,7 +2,7 @@
   const $ = selector => document.querySelector(selector);
   const api = location.origin === "http://127.0.0.1:4173" ? "http://127.0.0.1:8787/" : document.currentScript.dataset.api;
   const scene = $(".seascape"), food = $(".feed-gull"), hint = food.firstElementChild;
-  const log = $(".port-log"), tour = $(".port-tour"), note = $(".feed-note");
+  const log = $(".port-log"), note = $(".feed-note");
   const layer = $(".flight"), bird = $(".gulls use:last-child");
   const levels = [0,1,3,5,10,20];
   const names = ["无名海湾","木桩","栈桥","小屋","码头","灯塔"];
@@ -19,15 +19,13 @@
   const visitor = read("visitor", crypto.randomUUID());
   save("visitor",visitor);
   const key = api ? "shared."+api : "solo";
-  let state = null, preview = null, busy = false, revision = 0, timeout;
+  let state = null, busy = false, revision = 0, timeout;
   function paint() {
-    const index = preview ?? stage(state?.total || 0);
+    const index = stage(state?.total || 0);
     scene.dataset.port = index;
     document.querySelectorAll(".harbor [data-step]").forEach(g => g.classList.toggle("built", +g.dataset.step <= index));
     $(".keeper").classList.toggle("built", index === 5);
-    tour.hidden = preview === null;
-    tour.querySelector("span").textContent = index + " / 5　" + names[index];
-    hint.hidden = busy || !tour.hidden || !!read(key+".mine",0);
+    hint.hidden = busy || !!read(key+".mine",0);
     $(".port-source").textContent = !state ? "计数暂不可用" : !api ? "单机模式 · 仅此浏览器" :
       location.hostname === "127.0.0.1" ? "本地试玩 · 各浏览器共享" : "全站共同建设";
     const stats = [state?.total,state?.today,read(key+".mine",0)];
@@ -105,7 +103,7 @@
     ],2840,0,'<svg width="80" height="44" viewBox="0 -4 64 35" style="overflow:visible"><path fill="#ffb64b" d="m29 20 3 7 2-7Z"/><path fill="#fff7df" d="M24 13h14l-6 10Z"/><g class="wing"><path fill="#fff6db" d="M0 3Q21 3 31 17Q42 1 64 0L37 20 29 23Z"/><path fill="#567a8e" d="M0 3 29 23 31 17ZM31 17 37 20 64 0Z"/></g></svg>');
   }
   food.onclick = async event => {
-    if (busy || preview !== null) return;
+    if (busy) return;
     busy = true;
     revision++;
     clearTimeout(timeout);
@@ -126,27 +124,14 @@
       milestone > 0 ? events[milestone]+" · 第 "+data.total+" 次投喂" :
       "第 "+data.total+" 次投喂"+(data.total<20 ? " · 距"+names[stage(data.total)+1]+"还差 "+(levels[stage(data.total)+1]-data.total)+" 次" : "　♡");
     paint();
-    timeout = setTimeout(()=>{ note.textContent = ""; hint.hidden = !tour.hidden || !!read(key+".mine",0); },3000);
+    timeout = setTimeout(()=>{ note.textContent = ""; hint.hidden = !!read(key+".mine",0); },3000);
     await wait(still ? 2500 : 160);
     busy = false;
-    $(".tour-start").disabled = false;
   };
   $(".port-open").onclick = () => {
-    $(".tour-start").disabled = busy;
     log.showModal();
     refresh();
   };
-  function show(index) {
-    preview = index;
-    note.textContent = "";
-    food.disabled = index !== null;
-    paint();
-  }
-  $(".tour-start").onclick = () => { log.close(); show(1); tour.querySelector("button").focus(); };
-  const buttons = tour.querySelectorAll("button");
-  buttons[0].onclick = () => show(preview === 1 ? 5 : preview-1);
-  buttons[1].onclick = () => show(preview%5+1);
-  buttons[2].onclick = () => { show(null); $(".port-open").focus(); };
   window.addEventListener("focus",refresh);
   food.hidden = $(".port-open").hidden = false;
   paint();
