@@ -123,6 +123,39 @@ html:has(.letter-desk[open]) { overflow: hidden; }
 .letter-desk .entry, .letter-desk .case summary { padding-block: .82rem; font-size: 1.13rem; }
 .letter-desk .home-section + .home-section { margin-top: 2rem; }
 .letter-desk .section-title { margin-bottom: .32rem; }
+.case summary { gap: .55rem; }
+.film-length {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--muted);
+  font: .82rem/1.5 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.case video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.4rem;
+  border-radius: .35rem;
+  background: #142f42;
+}
+.film-chapters:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.2rem), 1fr));
+  margin: -.8rem 0 1rem;
+}
+.film-chapters button {
+  min-height: 2.75rem;
+  text-align: left;
+  font-size: .91rem;
+}
+.film-chapters span {
+  margin-right: .6rem;
+  font: .86rem Georgia, serif;
+  color: var(--muted);
+}
+.film-chapters button:is(:hover, [aria-current]) { color: var(--red); }
 @media (prefers-reduced-motion:no-preference) {
   .sea-bottle svg { transition: filter .22s ease; }
   .uncork .stopper { animation: pop-cork .54s ease-out forwards; }

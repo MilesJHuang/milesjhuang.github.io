@@ -155,6 +155,44 @@
   const paper = desk.querySelector(".writing-paper");
   const letter = document.querySelector(".bottle-letter");
   const home = letter.parentElement;
+  const films = letter.querySelectorAll(".case video");
+  const soundtrack = document.querySelector(".mini-player audio");
+  function pauseFilms(except) {
+    for (const film of films) if (film !== except) film.pause();
+  }
+  for (const film of films) {
+    film.addEventListener("play", () => {
+      soundtrack?.pause();
+      pauseFilms(film);
+    });
+    const project = film.closest("details");
+    const chapters = project.querySelector(".film-chapters");
+    if (chapters) {
+      const buttons = [...chapters.querySelectorAll("button[data-start]")];
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          film.currentTime = Number(button.dataset.start);
+          film.scrollIntoView({ block: "nearest" });
+          film.play().catch(() => film.focus());
+        });
+      }
+      film.addEventListener("timeupdate", () => {
+        const current = buttons.filter(button => Number(button.dataset.start) <= film.currentTime).pop();
+        for (const button of buttons) {
+          if (button === current && !film.ended) button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+        }
+      });
+      chapters.hidden = false;
+    }
+    project.addEventListener("toggle", () => {
+      if (!project.open) film.pause();
+    });
+  }
+  soundtrack?.addEventListener("play", () => pauseFilms());
+  home.addEventListener("toggle", () => {
+    if (!home.open && home.contains(letter)) pauseFilms();
+  });
   if (desk.showModal) {
     function openLetter(event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -169,6 +207,7 @@
       if (event.target === desk) desk.close();
     });
     desk.addEventListener("close", () => {
+      pauseFilms();
       home.append(letter);
       bottle.classList.remove("uncork");
     });
