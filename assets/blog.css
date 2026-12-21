@@ -284,6 +284,7 @@ footer {
 }
 footer a { letter-spacing: .1em; }
 footer a span { margin-left: .5rem; }
+footer .contact-email { font-family: Georgia, serif; letter-spacing: normal; overflow-wrap: anywhere; }
 
 .reading { display: flex; flex-direction: column; }
 .reading main { flex: 1; display: flex; flex-direction: column; }
@@ -376,7 +377,8 @@ footer a span { margin-left: .5rem; }
   .bottle-letter { margin: 3rem 0 0; min-height: 0; }
   .home-section + .home-section { margin-top: 2.2rem; }
   .entry { gap: .7rem; }
-  footer { padding-block: 1.7rem; font-size: .84rem; }
+  footer { flex-wrap: wrap; row-gap: .75rem; padding-block: 1.7rem; font-size: .84rem; }
+  footer .contact-email { order: -1; flex-basis: 100%; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   :root { --bar: 4.15rem; }
