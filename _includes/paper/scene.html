@@ -7,9 +7,9 @@
   <div class="sun-slot" aria-hidden="true"></div>
   <div class="paper-sun" aria-hidden="true"></div>
   <div class="paper-moon" aria-hidden="true"></div>
-  <div class="sun-grip" role="slider" aria-label="太阳高度" aria-orientation="vertical"
+  <div class="sun-grip" role="slider" aria-label="{% if page.lang == 'en' %}Sun height{% else %}太阳高度{% endif %}" aria-orientation="vertical"
        aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" tabindex="0" hidden>
-    <span aria-hidden="true">上下拖动</span>
+    <span aria-hidden="true">{% if page.lang == 'en' %}Drag up or down{% else %}上下拖动{% endif %}</span>
   </div>
   <svg class="clouds" viewBox="0 0 1440 300" aria-hidden="true" preserveAspectRatio="none">
     <g class="wisps">
@@ -53,7 +53,7 @@
   {% include paper/harbor.html %}
   {% include paper/beacon.html %}
   <div class="paper-ocean">
-    <button class="feed-gull" type="button" aria-label="在海面撒面包喂海鸥" hidden><span>轻点海面，喂喂海鸥</span></button>
+    <button class="feed-gull" type="button" aria-label="{% if page.lang == 'en' %}Scatter crumbs on the water{% else %}在海面撒面包喂海鸥{% endif %}" hidden><span>{% if page.lang == 'en' %}Tap the sea to feed the gulls{% else %}轻点海面，喂喂海鸥{% endif %}</span></button>
     <svg class="shoals" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
       <path class="slice" fill="#64a4b7" d="M-70 18Q94 2 170 19T378 23Q477 13 569 31C661 48 776 3 891 19S1044 27 1149 21 1354 2 1510 15V380H-70Z"/>
       <path class="slice" fill="#428ba3" d="M-70 29Q49 71 218 46T467 52Q589 81 753 41T1012 51Q1102 67 1222 43T1510 51V380H-70Z"/>
@@ -63,7 +63,7 @@
       <path fill="#ffefbc" d="M29 3Q55 0 141 3L167 6 112 8 49 7ZM61 13 145 12 161 15 107 18 40 16ZM30 24 129 24 141 27 90 30 14 27ZM75 36 178 33 161 38 98 41 69 40ZM9 47 77 45 96 49 40 51ZM72 53 162 50 196 54 164 56 123 55 98 58ZM27 65 97 61 141 65 126 68 78 67 18 70ZM86 77 172 74 194 81 118 79 67 83ZM8 91 55 88 81 93 29 95ZM92 96 156 93 186 96 157 101Z"/>
       <path fill="#f8b264" d="M44 10 63 8 116 10 86 12ZM65 20 123 19 151 21 78 23ZM53 32 91 29 103 32 66 34ZM91 44 143 41 156 44 130 47ZM135 60 168 59 149 63ZM49 74 81 70 129 73 82 76Z"/>
     </svg>
-    <button class="paper-boat" type="button" aria-label="轻推帆船" title="轻推帆船">
+    <button class="paper-boat" type="button" aria-label="{% if page.lang == 'en' %}Nudge the boat{% else %}轻推帆船{% endif %}" title="{% if page.lang == 'en' %}Nudge the boat{% else %}轻推帆船{% endif %}">
       {% include paper/junk.html %}
     </button>
     {% include paper/waves.html %}

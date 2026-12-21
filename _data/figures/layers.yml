@@ -1,0 +1,114 @@
+number:
+  zh: "图 01"
+  en: "Fig. 1"
+title:
+  zh: "关教练的三层试点"
+  en: "Three layers in Customs Coach"
+subtitle:
+  zh: "示例单据"
+  en: "Example"
+controls:
+  zh: "换一张发票"
+  en: "Change the invoice"
+weight:
+  zh: "按重量计价"
+  en: "By weight"
+piece:
+  zh: "按件计价"
+  en: "By item"
+missing:
+  zh: "缺少发票"
+  en: "No invoice"
+read:
+  zh: "AI 理解层"
+  en: "AI reads"
+extract:
+  zh: "提取候选值"
+  en: "Candidates"
+trace:
+  zh: "保留出处"
+  en: "Sources"
+packing:
+  zh: "装箱单"
+  en: "Packing list"
+facts:
+  zh: "数量 100 件　净重 25 千克"
+  en: "100 items · 25 kg net"
+invoice:
+  zh: "发票"
+  en: "Invoice"
+byWeight:
+  zh: "8 元／千克　合计 200 元"
+  en: "¥8/kg · ¥200 total"
+logic:
+  zh: "业务判定层"
+  en: "Rules"
+pricing:
+  zh: "核对计价依据"
+  en: "Check price"
+rules:
+  zh: "程序规则"
+  en: "Code"
+calculation:
+  zh: "25 千克 × 8 元／千克"
+  en: "25 kg × ¥8/kg"
+total:
+  zh: "＝ 200 元"
+  en: "= ¥200"
+matched:
+  zh: "发票按千克计价，金额吻合。"
+  en: "The invoice prices by weight. The total matches."
+decision:
+  zh: "校验与交互层"
+  en: "Review"
+draft:
+  zh: "生成草单"
+  en: "Draft"
+unit:
+  zh: "成交数量及单位"
+  en: "Sales unit & qty"
+kg:
+  zh: "25 千克"
+  en: "25 kg"
+fill:
+  zh: "可填入"
+  en: "Fill"
+result:
+  zh: "这批货有 100 件，买卖双方按重量结算。"
+  en: "There are 100 items, sold by weight."
+byPiece:
+  zh: "2 元／件　合计 200 元"
+  en: "¥2/item · ¥200 total"
+pieces:
+  zh: "100 件 × 2 元／件"
+  en: "100 × ¥2/item"
+matchedPiece:
+  zh: "发票按件计价，金额吻合。"
+  en: "The invoice prices by item. The total matches."
+count:
+  zh: "100 件"
+  en: "100 items"
+changed:
+  zh: "同一张装箱单，换了计价单位，草单就跟着变了。"
+  en: "Same packing list, different pricing unit. The draft changes too."
+absent:
+  zh: "未提供"
+  en: "Missing"
+alternatives:
+  zh: "100 件　或　25 千克"
+  en: "100 items or 25 kg"
+unknown:
+  zh: "依据不足"
+  en: "Unclear"
+incomplete:
+  zh: "仅凭装箱单，无法确定按什么结算。"
+  en: "The packing list alone cannot tell us how the goods were sold."
+blank:
+  zh: "留空"
+  en: "Blank"
+review:
+  zh: "待核对"
+  en: "Check"
+ask:
+  zh: "把两处原文留给报关员，确认这票货按件卖，还是按重量卖。"
+  en: "Show both entries to the broker. Were the goods sold by count or weight?"

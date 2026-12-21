@@ -1,0 +1,104 @@
+---
+layout: default
+---
+<header class="notebook">
+  {% include paper/scene.html %}
+  <div class="cover-text wrap">
+    {% if page.lang == 'en' %}<h1 class="thought"><span>How might <i>AI</i> change</span><span>the way we move goods</span><span>across <span class="ink-ending"><em>borders</em><span class="dots">?</span><span class="baseline" aria-hidden="true"></span></span></span></h1>{% else %}<h1 class="thought"><span>关于如何用 <i lang="en">AI</i> 改变</span><span>国际贸易物流行业，</span><span>我有许多的<span class="ink-ending"><em>思考</em><span class="dots">……</span><span class="baseline" aria-hidden="true"></span></span></span></h1>{% endif %}
+  </div>
+  <div class="flight" aria-hidden="true"></div>
+  <div class="feed-note" role="status"></div>
+  <div class="cover-actions wrap">
+    <a class="read-down" href="#bottle"><span class="down-arrow" aria-hidden="true"></span>{% if page.lang == 'en' %}Open bottle{% else %}打开漂流瓶{% endif %}</a>
+    <button class="port-open" type="button" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M7 10h10M3 14q1 5 9 7 8-2 9-7M2 17l1-4 4 2m10 0 4-2 1 4"/></svg>{% if page.lang == 'en' %}Harbor log{% else %}港口日志{% endif %}</button>
+    <button class="sea-control" type="button" hidden><span aria-hidden="true"></span><span class="motion-label">{% if page.lang == 'en' %}Pause waves{% else %}暂停海浪{% endif %}</span></button>
+  </div>
+</header>
+<dialog class="port-log" aria-label="{% if page.lang == 'en' %}Seagull Harbor log{% else %}海鸥港日志{% endif %}">
+  <form method="dialog"><button aria-label="{% if page.lang == 'en' %}Close log{% else %}关闭日志{% endif %}">×</button></form>
+  <small>{% if page.lang == 'en' %}HARBOR LOG{% else %}SEAGULL HARBOR　/　港口日志{% endif %}</small>
+  <h2>{% if page.lang == 'en' %}Seagull Harbor{% else %}海鸥港{% endif %}</h2>
+  <p class="port-source"></p>
+  <div class="port-stats"><span>{% if page.lang == 'en' %}All feeds{% else %}累计投喂{% endif %}<b>—</b></span><span>{% if page.lang == 'en' %}Today{% else %}今日投喂{% endif %}<b>—</b></span><span>{% if page.lang == 'en' %}Mine{% else %}我的贡献{% endif %}<b>—</b></span></div>
+  <p class="port-next"></p><progress max="1" value="0" aria-label="{% if page.lang == 'en' %}Harbor progress{% else %}建设进度{% endif %}"></progress>
+  <h3>{% if page.lang == 'en' %}Milestones{% else %}港口大事记{% endif %}</h3><ol></ol>
+  <p>{% if page.lang == 'en' %}Tap the sea to feed the gulls. Your first 10 feeds each day count toward the harbor. The day resets at midnight in Beijing. Your own tally stays in this browser.{% else %}轻点海面撒面包。每天前 10 次计入建设，按北京时间更新。我的贡献仅记录在此浏览器。{% endif %}</p>
+</dialog>
+
+<dialog class="letter-desk" aria-label="{% if page.lang == 'en' %}Notes in a Bottle{% else %}瓶中手记{% endif %}">
+  <div class="writing-paper">
+    <form method="dialog"><button aria-label="{% if page.lang == 'en' %}Close notes{% else %}收起信纸{% endif %}" autofocus>×</button></form>
+    <div class="letter-title">{% if page.lang == 'en' %}Notes in a Bottle{% else %}瓶中手记{% endif %}</div>
+  </div>
+</dialog>
+
+<section id="bottle" class="bottle-cove wrap" aria-label="{% if page.lang == 'en' %}Message in a Bottle{% else %}漂流瓶{% endif %}">
+  <details class="bottle-notes">
+    <summary class="bottle-cover">
+      <img class="bottle-print" src="{{ '/assets/bottle-print.webp' | relative_url }}" loading="lazy" width="1200" height="600" alt="">
+      <span class="bottle-heading">
+        <span class="bottle-name">{% if page.lang == 'en' %}Message in a Bottle{% else %}漂流瓶{% endif %}</span>
+        <span class="bottle-action"><span class="when-closed">{% if page.lang == 'en' %}Read the notes{% else %}打开瓶中手记{% endif %}</span><span class="when-open">{% if page.lang == 'en' %}Fold the notes{% else %}收起手记{% endif %}</span><i aria-hidden="true"></i></span>
+      </span>
+    </summary>
+    <div class="bottle-letter">
+      <section id="articles" class="home-section" aria-labelledby="archive-title">
+        <h2 class="section-title" id="archive-title">{% if page.lang == 'en' %}Articles{% else %}文章{% endif %}</h2>
+        <ul class="entries">
+          {% assign entries = site.posts %}
+          {% if page.lang == 'en' %}{% assign entries = site.pages | where: 'english_post', true | sort: 'date' | reverse %}{% endif %}
+          {% for post in entries %}
+          <li><a class="entry" href="{{ post.url | relative_url }}">
+            <h3>{{ post.title | escape }}</h3>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <span class="entry-arrow" aria-hidden="true">↗</span>
+          </a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section id="work" class="home-section" aria-labelledby="work-title">
+        <h2 class="section-title" id="work-title">{% if page.lang == 'en' %}Recent projects{% else %}近期工作{% endif %}</h2>
+        <details class="case">
+          <summary>{% if page.lang == 'en' %}Customs Coach{% else %}关教练{% endif %}<span class="film-length">{% if page.lang == 'en' %}Video · {% else %}视频 {% endif %}4:06</span><span class="toggle-sign" aria-hidden="true"></span></summary>
+          <p>{% if page.lang == 'en' %}The contract says 1,000 meters. The invoice says 900. Which quantity goes on the declaration? Follow a broker comparing documents, filling out forms in batches and checking company credit, trade restrictions, dual-use controls and permits. Chinese audio with English subtitles.{% else %}合同写了 1,000 米，发票只有 900 米，这票货怎么报？跟着报关员核对单证、批量填报，再看关教练如何核验收发货人信用、检查商品禁限条件，协助处理两用物项和监管证件。{% endif %}</p>
+          <video controls playsinline preload="none" width="1920" height="1080" aria-label="{% if page.lang == 'en' %}Customs Coach demo, 4 minutes 6 seconds{% else %}关教练完整介绍，4 分 06 秒，含中文字幕{% endif %}"
+            poster="{{ '/assets/films/coach.webp' | relative_url }}?v=3" src="{{ '/assets/films/coach.mp4' | relative_url }}?v=3">
+            <track kind="subtitles" srclang="en" label="English" src="{{ '/assets/films/coach.en.vtt' | relative_url }}"{% if page.lang == 'en' %} default{% endif %}>
+            <a href="{{ '/assets/films/coach.mp4' | relative_url }}?v=3">{% if page.lang == 'en' %}Watch Customs Coach{% else %}观看关教练完整介绍{% endif %}</a>
+          </video>
+          <div class="film-chapters" role="group" aria-label="{% if page.lang == 'en' %}Customs Coach chapters{% else %}按章节播放关教练介绍{% endif %}" hidden>
+            <button type="button" data-start="0"><span>0:00</span>{% if page.lang == 'en' %}The shipment{% else %}作业场景{% endif %}</button>
+            <button type="button" data-start="18.125"><span>0:18</span>{% if page.lang == 'en' %}How it works{% else %}处理原理{% endif %}</button>
+            <button type="button" data-start="45.083"><span>0:45</span>{% if page.lang == 'en' %}Document checks{% else %}单证初审{% endif %}</button>
+            <button type="button" data-start="69.75"><span>1:10</span>{% if page.lang == 'en' %}Drafting{% else %}智能制单{% endif %}</button>
+            <button type="button" data-start="115.083"><span>1:55</span>{% if page.lang == 'en' %}Company credit{% else %}企业信用{% endif %}</button>
+            <button type="button" data-start="140.667"><span>2:21</span>{% if page.lang == 'en' %}Trade restrictions{% else %}商品禁限{% endif %}</button>
+            <button type="button" data-start="167.625"><span>2:48</span>{% if page.lang == 'en' %}Dual-use goods{% else %}两用物项{% endif %}</button>
+            <button type="button" data-start="188.708"><span>3:09</span>{% if page.lang == 'en' %}Final review{% else %}复核申报{% endif %}</button>
+            <button type="button" data-start="217.833"><span>3:38</span>{% if page.lang == 'en' %}Workspace{% else %}工作台{% endif %}</button>
+          </div>
+        </details>
+        <details class="case">
+          <summary>{% if page.lang == 'en' %}HS Code Classification{% else %}HSCode 智能归类{% endif %}<span class="film-length">{% if page.lang == 'en' %}Video · {% else %}视频 {% endif %}3:50</span><span class="toggle-sign" aria-hidden="true"></span></summary>
+          <p>{% if page.lang == 'en' %}Can a ballpoint pen and a refill share a customs code? Follow a purchase order as HS Code checks product details against the rules, asks for missing facts and sends its recommendation and sources for independent review. Chinese audio with English subtitles.{% else %}一支圆珠笔和一根替换笔芯，能用同一个海关编码吗？跟着一张采购清单，看 HSCode 如何比对商品事实和规则、追问缺失信息，再把建议和原文依据交给独立复核员。{% endif %}</p>
+          <video controls playsinline preload="none" width="1920" height="1080" aria-label="{% if page.lang == 'en' %}HS Code demo, 3 minutes 50 seconds{% else %}HSCode 智能归类完整介绍，3 分 50 秒，含中文字幕{% endif %}"
+            poster="{{ '/assets/films/hscode.webp' | relative_url }}?v=4" src="{{ '/assets/films/hscode.mp4' | relative_url }}?v=4">
+            <track kind="subtitles" srclang="en" label="English" src="{{ '/assets/films/hscode.en.vtt' | relative_url }}"{% if page.lang == 'en' %} default{% endif %}>
+            <a href="{{ '/assets/films/hscode.mp4' | relative_url }}?v=4">{% if page.lang == 'en' %}Watch HS Code Classification{% else %}观看 HSCode 智能归类完整介绍{% endif %}</a>
+          </video>
+          <div class="film-chapters" role="group" aria-label="{% if page.lang == 'en' %}HS Code chapters{% else %}按章节播放 HSCode 介绍{% endif %}" hidden>
+            <button type="button" data-start="0"><span>0:00</span>{% if page.lang == 'en' %}The order{% else %}业务场景{% endif %}</button>
+            <button type="button" data-start="17.667"><span>0:18</span>{% if page.lang == 'en' %}How it works{% else %}处理原理{% endif %}</button>
+            <button type="button" data-start="30.417"><span>0:30</span>{% if page.lang == 'en' %}Code lookup{% else %}编码查询{% endif %}</button>
+            <button type="button" data-start="61.042"><span>1:01</span>{% if page.lang == 'en' %}Product details{% else %}商品事实{% endif %}</button>
+            <button type="button" data-start="82.583"><span>1:23</span>{% if page.lang == 'en' %}Candidates{% else %}候选审核{% endif %}</button>
+            <button type="button" data-start="106.375"><span>1:46</span>{% if page.lang == 'en' %}Evidence{% else %}证据研究{% endif %}</button>
+            <button type="button" data-start="141"><span>2:21</span>{% if page.lang == 'en' %}Declaration checks{% else %}申报核验{% endif %}</button>
+            <button type="button" data-start="165.958"><span>2:46</span>{% if page.lang == 'en' %}Second review{% else %}独立复核{% endif %}</button>
+            <button type="button" data-start="186.958"><span>3:07</span>{% if page.lang == 'en' %}Batch processing{% else %}批量作业{% endif %}</button>
+          </div>
+        </details>
+      </section>
+    </div>
+  </details>
+</section>

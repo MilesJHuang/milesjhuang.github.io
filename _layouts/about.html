@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="post wrap shore-letter">
+  <header>
+    <div class="shore-meta">
+      <span>{% if page.lang == 'en' %}About me{% else %}关于我{% endif %}</span>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% include paper/desk.html %}
+  <div class="prose">{{ content }}</div>
+  <img class="shore-sign" src="{{ '/assets/miles.webp' | relative_url }}" alt="Miles" width="540" height="180">
+  <aside class="shore-count" hidden>
+    {% if page.lang == 'en' %}
+    This harbor began as a stretch of open water.<br>So far, visitors have fed the gulls <strong></strong> <span>times</span>.
+    {% else %}
+    起初，这里只有一片海。<br>路过的人已经喂了海鸥 <strong></strong> 次。
+    {% endif %}
+  </aside>
+  <div class="shore-links">
+    <a href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">←　{% if page.lang == 'en' %}Back to the sea{% else %}回到海边{% endif %}</a>
+    <a href="mailto:miles.j.huang@gmail.com">{% if page.lang == 'en' %}Email{% else %}写信给我{% endif %}</a>
+    <a href="https://github.com/MilesJHuang">GitHub ↗</a>
+  </div>
+</article>
+<div class="endpaper" aria-hidden="true">{% include paper/waves.html %}</div>

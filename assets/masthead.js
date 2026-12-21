@@ -31,6 +31,12 @@
       else link.removeAttribute("aria-current");
     }
   }
+  const language = header.querySelector(".switch-lang");
+  function keepSection() {
+    if (language && (language.hash || location.hash)) language.hash = ["#work", "#articles", "#bottle"].includes(location.hash) ? location.hash : "";
+  }
+  keepSection();
+  addEventListener("hashchange", keepSection);
   raiseHeader();
   toggle.hidden = false;
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
@@ -84,7 +90,7 @@
   function updatePlayButton() {
     const playing = !audio.paused && !audio.ended;
     music.toggleAttribute("data-playing", playing);
-    play.title = playing ? "暂停音乐" : "播放音乐";
+    play.title = document.documentElement.lang === "en" ? (playing ? "Pause music" : "Play music") : playing ? "暂停音乐" : "播放音乐";
     play.setAttribute("aria-label", play.title);
   }
   const pauseKey = "journal.music.paused";

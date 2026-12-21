@@ -1,25 +1,26 @@
+{% assign language = page.lang | default: 'zh' | slice: 0, 2 %}{% assign words = site.data.figures.sources %}
 <figure class="sketch" id="sources">
-  <figcaption><span>图 01</span>两封邮件，几个「十二」</figcaption>
-  <div class="experiments" role="group" aria-label="替换下午收到的附件" hidden>
-    <button type="button" aria-pressed="false">原件重发</button>
-    <button type="button" aria-pressed="true">补来丙单</button>
-    <button type="button" aria-pressed="false">甲单改字</button>
+  <figcaption><span>{{ words.number[language] }}</span>{{ words.title[language] }}</figcaption>
+  <div class="experiments" role="group" aria-label="{{ words.controls[language] }}" hidden>
+    <button type="button" aria-pressed="false">{{ words.resend[language] }}</button>
+    <button type="button" aria-pressed="true">{{ words.add[language] }}</button>
+    <button type="button" aria-pressed="false">{{ words.edit[language] }}</button>
   </div>
   <div class="archive">
-    <small>手上的原件</small><small>去重后</small>
+    <small>{{ words.originals[language] }}</small><small>{{ words.distinct[language] }}</small>
     <div class="slips">
-      <div class="slip"><span>甲单<small>合计</small></span><b>12 箱</b></div>
-      <div class="slip"><span>乙单<small>合计</small></span><b>15 箱</b></div>
-      <div class="slip amended"><span>丙单<small>第一批</small></span><b>12 箱</b></div>
+      <div class="slip"><span>{{ words.a[language] }}<small>{{ words.total[language] }}</small></span><b>{{ words.twelve[language] }}</b></div>
+      <div class="slip"><span>{{ words.b[language] }}<small>{{ words.total[language] }}</small></span><b>{{ words.fifteen[language] }}</b></div>
+      <div class="slip amended"><span>{{ words.c[language] }}<small>{{ words.batch[language] }}</small></span><b>{{ words.twelve[language] }}</b></div>
     </div>
     <svg class="wires" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 20C60 20 60 30 120 30"/>
       <path d="M0 60C60 60 60 90 120 90"/>
       <path class="ink" d="M0 100C60 100 60 30 120 30"/>
     </svg>
-    <div class="counts"><b>12 箱</b><b>15 箱</b></div>
+    <div class="counts"><b>{{ words.twelve[language] }}</b><b>{{ words.fifteen[language] }}</b></div>
   </div>
-  <output aria-live="polite">比上午多了丙单的「第一批 12 箱」。选项没变，需要重看这份新凭据。</output>
+  <output aria-live="polite">{{ words.initial[language] }}</output>
 </figure>
 
 <script type="module">
@@ -28,15 +29,15 @@
   const slips = archive.querySelector(".slips");
   const wires = archive.querySelector(".wires");
   const counts = archive.querySelector(".counts");
-  const a = { id: "甲单", scope: "合计", boxes: 12 };
-  const b = { id: "乙单", scope: "合计", boxes: 15 };
+  const a = { id: {{ words.a[language] | jsonify }}, scope: {{ words.total[language] | jsonify }}, boxes: 12 };
+  const b = { id: {{ words.b[language] | jsonify }}, scope: {{ words.total[language] | jsonify }}, boxes: 15 };
   const morning = [a, b];
   const scenarios = [
     [b, a],
-    [a, b, { id: "丙单", scope: "第一批", boxes: 12 }],
-    [{ ...a, scope: "第一批" }, b]
+    [a, b, { id: {{ words.c[language] | jsonify }}, scope: {{ words.batch[language] | jsonify }}, boxes: 12 }],
+    [{ ...a, scope: {{ words.batch[language] | jsonify }} }, b]
   ];
-  const excerpt = row => row.id + "「" + row.scope + " " + row.boxes + " 箱」";
+  const excerpt = row => row.id + {{ words.open[language] | jsonify }} + row.scope + " " + row.boxes + {{ words.close[language] | jsonify }};
   const known = new Set(morning.map(excerpt));
 
   function receive(index) {
@@ -50,7 +51,7 @@
     wires.replaceChildren();
     for (const value of values) {
       const label = document.createElement("b");
-      label.textContent = value + " 箱";
+      label.textContent = value + {{ words.cartons[language] | jsonify }};
       counts.append(label);
     }
     rows.forEach((row, i) => {
@@ -62,7 +63,7 @@
       const count = document.createElement("b");
       name.textContent = row.id;
       scope.textContent = row.scope;
-      count.textContent = row.boxes + " 箱";
+      count.textContent = row.boxes + {{ words.cartons[language] | jsonify }};
       name.append(scope);
       paper.append(name, count);
       slips.append(paper);
@@ -73,9 +74,9 @@
       if (changed) link.setAttribute("class", "ink");
       wires.append(link);
     });
-    let change = "两份原件只是换了次序。上午核过的箱数可以沿用。";
-    if (added.length) change = "比上午多了" + added.join("、") + "。选项没变，这份新凭据还没看过。";
-    if (removed.length) change = removed.join("、") + " 换成了 " + added.join("、") + "。要核对的是这三个字。";
+    let change = {{ words.unchanged[language] | jsonify }};
+    if (added.length) change = {{ words.added[language] | jsonify }} + added.join({{ words.join[language] | jsonify }}) + {{ words.unseen[language] | jsonify }};
+    if (removed.length) change = removed.join({{ words.join[language] | jsonify }}) + {{ words.replaced[language] | jsonify }} + added.join({{ words.join[language] | jsonify }}) + {{ words.check[language] | jsonify }};
     archive.querySelector("output").textContent = change;
     options.forEach((button, i) => button.setAttribute("aria-pressed", String(index === i)));
   }

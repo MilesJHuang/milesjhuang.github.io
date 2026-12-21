@@ -1,0 +1,50 @@
+.switch-lang { order:1; font: 1rem/1.5 Georgia,var(--serif); padding:.65rem .1rem; color:inherit }
+.switch-lang:hover { color:var(--red); text-decoration:underline; text-underline-offset:.35em }
+html:lang(en) { --display: Georgia,"Times New Roman",serif; --serif: Georgia,"Times New Roman",serif }
+html:lang(en) .thought { font-size:clamp(2rem,min(4.05vw,6.9vh),5rem); line-height:1.32; letter-spacing:-.025em }
+html:lang(en) .post h1 { letter-spacing:-.025em; line-height:1.14; text-wrap:balance }
+html:lang(en) .prose { line-height:1.8 }
+html:lang(en) .prose h2 { line-height:1.24; margin-top:1.8em; text-wrap:balance }
+html:lang(en) :is(.menu-links,.bottle-name,.section-title,.read-down,.sea-control,.port-open,.feed-note,.feed-gull span,.letter-title,.back,.entry,.case summary,.port-log,.bottle-action) { letter-spacing:normal }
+html:lang(en) .bottle-name { font-size:clamp(1.7rem,3.1vw,3rem) }
+html:lang(en) .sun-grip span { writing-mode:horizontal-tb; font:italic .9rem/1.2 Georgia,serif; width:6em; white-space:normal }
+html:lang(en) .sketch { overflow-wrap:normal }
+html:lang(en) .sketch :is(figcaption,small,button) { letter-spacing:normal }
+html:lang(en) .sketch button { white-space:normal }
+html:lang(en) #layers .flow aside { white-space:normal }
+html:lang(en) #dual .sheet { min-width:0; overflow-wrap:anywhere }
+html:lang(en) .port-log { line-height:1.5 }
+html:lang(en) .port-log h2 { letter-spacing:0 }
+html:lang(en) .port-log li { font-size:.87rem }
+@media(max-aspect-ratio:9/10) {
+  html:lang(en) .thought { font-size:min(8vw,5.5svh) }
+  html:lang(en) .sun-grip span { left:auto; right:100%; text-align:right }
+}
+@media(max-width:760px) {
+  .switch-lang { order:-1; font-size:.92rem }
+  html:lang(en) .post h1 { font-size:clamp(1.9rem,8.5vw,2.65rem) }
+  html:lang(en) .cover-actions { gap:.2rem; width:94% }
+  html:lang(en) .cover-actions :is(button,a) { font-size:clamp(.75rem,3.4vw,.95rem); gap:.22rem }
+  html:lang(en) .feed-gull span { font-size:clamp(.7rem,3.3vw,.94rem) }
+  html:lang(en) .feed-note { left:59%; font-size:.78rem }
+  html:lang(en) .case summary { flex-wrap:wrap }
+  html:lang(en) .case summary .film-length { font-size:.78rem }
+  html:lang(en) .sketch .experiments { flex-wrap:wrap }
+  html:lang(en) .sketch .chronicle > div { grid-template-columns:3.1rem .8rem 1fr 28% }
+  html:lang(en) .sketch .archive { grid-template-columns:51% 1fr 25% }
+  html:lang(en) .sketch .slips div { font-size:.82rem }
+  html:lang(en) #layers .flow header { flex-wrap:wrap; gap:.15rem }
+  html:lang(en) #dual .sources { grid-template-columns:45% 10% 45% }
+  html:lang(en) #dual .sources :is(span,small) { font-size:.8rem }
+}
+@media(max-width:370px) {
+  .mast-tools { gap:.4rem }
+  .mast.wrap { width:93% }
+  html:lang(en) .cover-actions svg { display:none }
+  html:lang(en) .shore-links { gap:.55rem; font-size:.8rem }
+}
+
+html:lang(en) .sketch figcaption > span { white-space:nowrap }
+html:lang(en) #dual .middle strong small { display:block; margin-left:0 }
+html:lang(en) .sketch figcaption small { text-align:right }
+html:lang(en) .case video::cue { font-family:Arial,sans-serif; background-color:rgba(9,26,41,.9); color:white }

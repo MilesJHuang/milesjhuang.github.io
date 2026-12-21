@@ -1,5 +1,6 @@
+{% assign language = page.lang | default: 'zh' | slice: 0, 2 %}{% assign words = site.data.figures.cloth %}
 <figure class="sketch" id="cloth">
-  <figcaption><span>图 01</span>五卷对五卷，线可以怎样连？</figcaption>
+  <figcaption><span>{{ words.number[language] }}</span>{{ words.title[language] }}</figcaption>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
       <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse">
@@ -17,7 +18,7 @@
     </defs>
   </svg>
   <div class="cloth-grid">
-    <small>发票</small><small>装箱单</small>
+    <small>{{ words.invoice[language] }}</small><small>{{ words.packing[language] }}</small>
     <svg class="wires" viewBox="0 0 180 160" preserveAspectRatio="none" aria-hidden="true">
       <path data-edge="11" d="M0 120H180"/>
       <path data-edge="10" class="other" d="M0 120C85 120 95 40 180 40"/>
@@ -26,18 +27,18 @@
       <path data-edge="01" class="other" d="M0 40C85 40 95 120 180 120"/>
       <g class="cancel"><path d="m122 100 10 12m0-12-10 12"/></g>
     </svg>
-    <div class="swatch"><svg viewBox="0 0 76 58" aria-hidden="true"><use href="#roll" color="#a4c8d5"/></svg><span>月白<small>5 卷</small></span></div>
-    <div class="bill"><small>5 卷</small><b><span>48</span> kg</b></div>
-    <div class="swatch"><svg viewBox="0 0 76 58" aria-hidden="true"><use href="#roll" color="#203a56"/></svg><span>藏青<small>5 卷</small></span></div>
-    <div class="bill"><small>5 卷</small><b><span>52</span> kg</b></div>
+    <div class="swatch"><svg viewBox="0 0 76 58" aria-hidden="true"><use href="#roll" color="#a4c8d5"/></svg><span>{{ words.blue[language] }}<small>{{ words.rolls[language] }}</small></span></div>
+    <div class="bill"><small>{{ words.rolls[language] }}</small><b><span>48</span> kg</b></div>
+    <div class="swatch"><svg viewBox="0 0 76 58" aria-hidden="true"><use href="#roll" color="#203a56"/></svg><span>{{ words.navy[language] }}<small>{{ words.rolls[language] }}</small></span></div>
+    <div class="bill"><small>{{ words.rolls[language] }}</small><b><span>52</span> kg</b></div>
   </div>
-  <small class="cloth-key">每色单列　·　每行只用一次　·　合计 100 kg</small>
-  <div class="experiments" role="group" aria-label="试着修改装箱单和连线" hidden>
-    <button type="button" data-swap>对调两行</button>
-    <button type="button" data-even>改成等重</button>
-    <button type="button" data-cut>划掉月白的 48 kg</button>
+  <small class="cloth-key">{{ words.caption[language] }}</small>
+  <div class="experiments" role="group" aria-label="{{ words.controls[language] }}" hidden>
+    <button type="button" data-swap>{{ words.swap[language] }}</button>
+    <button type="button" data-even>{{ words.equal[language] }}</button>
+    <button type="button" data-cut>{{ words.remove[language] }}</button>
   </div>
-  <output aria-live="polite">沿实线，月白重 48 kg。沿虚线，月白重 52 kg。两种配法都成立。</output>
+  <output aria-live="polite">{{ words.initial[language] }}</output>
 </figure>
 
 <script type="module">
@@ -61,14 +62,14 @@
       const picked = choices[0]?.[row] === column;
       path.setAttribute("class", removed ? "cut" : !picked ? "other" : row === 0 ? "ink" : "");
     }
-    even.textContent = equal ? "恢复原重" : "改成等重";
-    cut.textContent = excluded ? "恢复连线" : "划掉月白的 " + a + " kg";
+    even.textContent = equal ? {{ words.reset[language] | jsonify }} : {{ words.equal[language] | jsonify }};
+    cut.textContent = excluded ? {{ words.restore[language] | jsonify }} : {{ words.cut[language] | jsonify }} + a + " kg";
     swap.disabled = equal;
-    let result = "沿实线，月白重 " + a + " kg。沿虚线，月白重 " + b + " kg。两种配法都成立。";
-    if (equal) result = "沿实线或虚线，月白都是 50 kg。两行仍然无法区分。";
+    let result = {{ words.solid[language] | jsonify }} + a + {{ words.dashed[language] | jsonify }} + b + {{ words.valid[language] | jsonify }};
+    if (equal) result = {{ words.same[language] | jsonify }};
     if (excluded) result = choices.length
-      ? "还能配齐。沿实线，月白重 " + b + " kg，藏青重 " + a + " kg。"
-      : "月白的两根线都划掉了。找不到另一种重量，月白只能是 50 kg。";
+      ? {{ words.alternative[language] | jsonify }} + b + {{ words.navyWeight[language] | jsonify }} + a + "{% if language == 'en' %} kg.{% else %} kg。{% endif %}"
+      : {{ words.impossible[language] | jsonify }};
     sheet.querySelector("output").textContent = result;
   }
   swap.onclick = () => { weights.reverse(); excluded = false; connect(); };

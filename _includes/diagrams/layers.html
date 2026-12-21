@@ -1,30 +1,31 @@
+{% assign language = page.lang | default: 'zh' | slice: 0, 2 %}{% assign words = site.data.figures.layers %}
 <figure class="sketch" id="layers">
-<figcaption><span>图 01</span>关教练的三层试点<small>示例单据</small></figcaption>
-<div class="experiments" hidden role="group" aria-label="换一张发票"><button aria-pressed="true">按重量计价</button><button aria-pressed="false">按件计价</button><button aria-pressed="false">缺少发票</button></div>
+<figcaption><span>{{ words.number[language] }}</span>{{ words.title[language] }}<small>{{ words.subtitle[language] }}</small></figcaption>
+<div class="experiments" hidden role="group" aria-label="{{ words.controls[language] }}"><button aria-pressed="true">{{ words.weight[language] }}</button><button aria-pressed="false">{{ words.piece[language] }}</button><button aria-pressed="false">{{ words.missing[language] }}</button></div>
 <div class="flow">
 <aside><svg viewBox="0 0 120 80" aria-hidden="true">
 <g transform="rotate(-10 55 40)"><path fill="#edd3a4" stroke="#ceac77" d="M24 8H83V70H24Z"/><path stroke="#b99868" d="M31 17h43M31 25h43M31 33h43M31 41h43"/></g>
-<g transform="rotate(7 70 42)"><path fill="#fffbef" stroke="#bba88c" d="M42 9H88L99 20V72H42Z"/><path fill="#d9c6a3" d="M88 9V20H99Z"/><path stroke="#427287" d="M49 21h27M49 27h42M49 35h42M49 44h42M49 53h42M49 62h42M72 27v35"/><path stroke="#b73e26" d="M49 40h15M75 49h12" stroke-width="2"/></g></svg>AI 理解层</aside>
-<section><header>提取候选值<small>保留出处</small></header>
-<div class="row"><small>装箱单</small><span>数量 100 件　净重 25 千克</span></div>
-<div class="row"><small>发票</small><em data-v>8 元／千克　合计 200 元</em></div></section>
+<g transform="rotate(7 70 42)"><path fill="#fffbef" stroke="#bba88c" d="M42 9H88L99 20V72H42Z"/><path fill="#d9c6a3" d="M88 9V20H99Z"/><path stroke="#427287" d="M49 21h27M49 27h42M49 35h42M49 44h42M49 53h42M49 62h42M72 27v35"/><path stroke="#b73e26" d="M49 40h15M75 49h12" stroke-width="2"/></g></svg>{{ words.read[language] }}</aside>
+<section><header>{{ words.extract[language] }}<small>{{ words.trace[language] }}</small></header>
+<div class="row"><small>{{ words.packing[language] }}</small><span>{{ words.facts[language] }}</span></div>
+<div class="row"><small>{{ words.invoice[language] }}</small><em data-v>{{ words.byWeight[language] }}</em></div></section>
 <aside><svg viewBox="0 0 120 80" aria-hidden="true">
 <g transform="rotate(-5 54 40)"><rect x="11" y="19" width="77" height="48" fill="#f2dfba" stroke="#c3a575"/><path stroke="#b29d79" d="M17 28h64M17 38h64M17 48h64M17 58h64M42 28v30M63 28v30"/></g>
-<g transform="rotate(-7 62 36)"><path d="M77 52l20 21" stroke="#17394e" stroke-linecap="round" stroke-width="10"/><path d="M79 54l6 6" stroke="#bb8443" stroke-width="10"/><circle cx="62" cy="35" r="24" fill="#fff9e9" stroke="#254c64" stroke-width="5"/><circle cx="62" cy="35" r="20" stroke="#629097" fill="none"/><path d="M50 36l8 8 16-18" stroke="#ae3c23" stroke-width="3" fill="none"/></g></svg>业务判定层</aside>
-<section><header>核对计价依据<small>程序规则</small></header>
-<div class="row"><span data-v>25 千克 × 8 元／千克</span><em data-v>＝ 200 元</em></div><small data-v>发票按千克计价，金额吻合。</small></section>
+<g transform="rotate(-7 62 36)"><path d="M77 52l20 21" stroke="#17394e" stroke-linecap="round" stroke-width="10"/><path d="M79 54l6 6" stroke="#bb8443" stroke-width="10"/><circle cx="62" cy="35" r="24" fill="#fff9e9" stroke="#254c64" stroke-width="5"/><circle cx="62" cy="35" r="20" stroke="#629097" fill="none"/><path d="M50 36l8 8 16-18" stroke="#ae3c23" stroke-width="3" fill="none"/></g></svg>{{ words.logic[language] }}</aside>
+<section><header>{{ words.pricing[language] }}<small>{{ words.rules[language] }}</small></header>
+<div class="row"><span data-v>{{ words.calculation[language] }}</span><em data-v>{{ words.total[language] }}</em></div><small data-v>{{ words.matched[language] }}</small></section>
 <aside><svg viewBox="0 0 120 80" aria-hidden="true">
 <g transform="rotate(5 53 44)"><rect x="17" y="14" width="72" height="56" fill="#fffbec" stroke="#b59d7a"/><path stroke="#83a0a1" d="M24 24h56M24 33h56M24 45h56M24 57h56M48 24v33"/><ellipse cx="37" cy="39" rx="15" ry="9" stroke="#b43c24" stroke-width="1.8" fill="none"/></g>
-<g transform="rotate(-41 78 35)"><path fill="#d5a062" d="M39 35l17-6h56v12H56Z"/><path fill="#bd4429" d="M56 29h56v12H56Z"/><path fill="#ef7444" d="M56 29h56v4H56Z"/><path fill="#19394f" d="M39 35l7-3v6ZM103 29h5v12h-5Z"/></g></svg>校验与交互层</aside>
-<section><header>生成草单<small>成交数量及单位</small></header><div class="result"><span class="value"><span data-v>25 千克</span><svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path d="M85 5C43 -4 3 9 4 26S31 49 69 46 119 33 115 20Q109 3 66 3" fill="none" stroke="#b54226" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><span class="stamp" data-v>可填入</span></div></section>
+<g transform="rotate(-41 78 35)"><path fill="#d5a062" d="M39 35l17-6h56v12H56Z"/><path fill="#bd4429" d="M56 29h56v12H56Z"/><path fill="#ef7444" d="M56 29h56v4H56Z"/><path fill="#19394f" d="M39 35l7-3v6ZM103 29h5v12h-5Z"/></g></svg>{{ words.decision[language] }}</aside>
+<section><header>{{ words.draft[language] }}<small>{{ words.unit[language] }}</small></header><div class="result"><span class="value"><span data-v>{{ words.kg[language] }}</span><svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path d="M85 5C43 -4 3 9 4 26S31 49 69 46 119 33 115 20Q109 3 66 3" fill="none" stroke="#b54226" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><span class="stamp" data-v>{{ words.fill[language] }}</span></div></section>
 </div>
-<output aria-live="polite">这批货有 100 件，买卖双方按重量结算。</output></figure>
+<output aria-live="polite">{{ words.result[language] }}</output></figure>
 <script type="module">
 const root=document.querySelector('#layers'), btns=root.querySelectorAll('button');
 const rows=[
-['8 元／千克　合计 200 元','25 千克 × 8 元／千克','＝ 200 元','发票按千克计价，金额吻合。','25 千克','可填入','这批货有 100 件，买卖双方按重量结算。'],
-['2 元／件　合计 200 元','100 件 × 2 元／件','＝ 200 元','发票按件计价，金额吻合。','100 件','可填入','同一张装箱单，换了计价单位，草单就跟着变了。'],
-['未提供','100 件　或　25 千克','依据不足','仅凭装箱单，无法确定按什么结算。','留空','待核对','把两处原文留给报关员，确认这票货按件卖，还是按重量卖。']];
+[{{ words.byWeight[language] | jsonify }},{{ words.calculation[language] | jsonify }},{{ words.total[language] | jsonify }},{{ words.matched[language] | jsonify }},{{ words.kg[language] | jsonify }},{{ words.fill[language] | jsonify }},{{ words.result[language] | jsonify }}],
+[{{ words.byPiece[language] | jsonify }},{{ words.pieces[language] | jsonify }},{{ words.total[language] | jsonify }},{{ words.matchedPiece[language] | jsonify }},{{ words.count[language] | jsonify }},{{ words.fill[language] | jsonify }},{{ words.changed[language] | jsonify }}],
+[{{ words.absent[language] | jsonify }},{{ words.alternatives[language] | jsonify }},{{ words.unknown[language] | jsonify }},{{ words.incomplete[language] | jsonify }},{{ words.blank[language] | jsonify }},{{ words.review[language] | jsonify }},{{ words.ask[language] | jsonify }}]];
 function show(n){
 btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
 root.querySelectorAll('[data-v],output').forEach((el,i)=>el.textContent=rows[n][i]);

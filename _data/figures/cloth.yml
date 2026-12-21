@@ -1,0 +1,69 @@
+number:
+  zh: "图 01"
+  en: "Fig. 1"
+title:
+  zh: "五卷对五卷，线可以怎样连？"
+  en: "Five rolls each. Which lines match?"
+invoice:
+  zh: "发票"
+  en: "Invoice"
+packing:
+  zh: "装箱单"
+  en: "Packing list"
+blue:
+  zh: "月白"
+  en: "Pale blue"
+rolls:
+  zh: "5 卷"
+  en: "5 rolls"
+navy:
+  zh: "藏青"
+  en: "Navy"
+caption:
+  zh: "每色单列　·　每行只用一次　·　合计 100 kg"
+  en: "One color per row · Use each row once · 100 kg total"
+controls:
+  zh: "试着修改装箱单和连线"
+  en: "Change the weights and links"
+swap:
+  zh: "对调两行"
+  en: "Swap rows"
+equal:
+  zh: "改成等重"
+  en: "Equal weights"
+remove:
+  zh: "划掉月白的 48 kg"
+  en: "Rule out 48 kg for pale blue"
+initial:
+  zh: "沿实线，月白重 48 kg。沿虚线，月白重 52 kg。两种配法都成立。"
+  en: "Pale blue weighs 48 kg along the solid line or 52 along the dotted one. Both work."
+reset:
+  zh: "恢复原重"
+  en: "Reset weights"
+restore:
+  zh: "恢复连线"
+  en: "Restore links"
+cut:
+  zh: "划掉月白的 "
+  en: "Rule out "
+solid:
+  zh: "沿实线，月白重 "
+  en: "Solid lines give pale blue "
+dashed:
+  zh: " kg。沿虚线，月白重 "
+  en: " kg. Dotted lines give it "
+valid:
+  zh: " kg。两种配法都成立。"
+  en: " kg. Both work."
+same:
+  zh: "沿实线或虚线，月白都是 50 kg。两行仍然无法区分。"
+  en: "Either way, pale blue weighs 50 kg. The rows are still indistinguishable."
+alternative:
+  zh: "还能配齐。沿实线，月白重 "
+  en: "A match still exists. Pale blue weighs "
+navyWeight:
+  zh: " kg，藏青重 "
+  en: " kg and navy "
+impossible:
+  zh: "月白的两根线都划掉了。找不到另一种重量，月白只能是 50 kg。"
+  en: "Both links from pale blue are gone. No other weight is possible. It must be 50 kg."

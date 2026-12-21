@@ -5,8 +5,9 @@
   const log = $(".port-log"), note = $(".feed-note");
   const layer = $(".flight"), bird = $(".gulls use:last-child");
   const levels = [0,10,50,100,300,1500];
-  const names = ["无名海湾","木桩","栈桥","小屋","码头","灯塔"];
-  const events = ["","第一根木桩入海","木栈桥铺好啦","海边小屋落成","码头开港","灯塔首次点亮"];
+  const en = document.documentElement.lang === "en";
+  const names = en ? ["Bay","Pilings","Pier","Cottage","Dock","Lighthouse"] : ["无名海湾","木桩","栈桥","小屋","码头","灯塔"];
+  const events = en ? ["","First piling driven","Pier completed","Cottage built","Dock opened","First light"] : ["","第一根木桩入海","木栈桥铺好啦","海边小屋落成","码头开港","灯塔首次点亮"];
   const stage = total => levels.filter(n => n <= total).length - 1;
   const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
   const day = () => new Date(Date.now()+28800000).toISOString().slice(0,10);
@@ -45,11 +46,18 @@
     if (api && !connected) $(".port-source").textContent = state ? "暂未连接 · 上次同步进度" : "暂未连接 · 仍可投喂";
     const waiting = pending().length;
     if (waiting) $(".port-source").textContent += " · "+waiting+" 次待同步（当日有效）";
+    if (en) {
+      const source = !api ? "Only in this browser" : !connected ? (state ? "Offline · Last known count" : "Offline · You can still feed the gulls") :
+        location.hostname === "127.0.0.1" ? "Local trial" : "Built by everyone";
+      $(".port-source").textContent = source + (waiting ? " · " + waiting + " pending today" : "");
+    }
     const stats = [state?.total,state?.day === day() ? state.today : null,read(key+".mine",0)];
     log.querySelectorAll("b").forEach((b,i) => b.textContent = stats[i] ?? "—");
     const i = stage(state?.total || 0);
     $(".port-next").textContent = !state ? "等待连接" : i === 5 ? "灯塔已点亮 · 谢谢你来建港" :
       "下一步 · " + names[i+1] + "　还差 " + (levels[i+1]-state.total) + " 次";
+    if (en) $(".port-next").textContent = !state ? "Waiting for a connection" : i === 5 ? "The lighthouse is lit. Thank you!" :
+      names[i+1] + " · " + (levels[i+1]-state.total) + " more to go";
     $(".port-log progress").value = i === 5 ? 1 : ((state?.total || 0)-levels[i])/(levels[i+1]-levels[i]);
     const list = log.querySelector("ol");
     list.replaceChildren();
@@ -59,7 +67,7 @@
       li.textContent = item.day + "　" + events[levels.indexOf(item.level)];
       list.append(li);
     }
-    if (!list.children.length) list.textContent = state ? "等第一位访客撒下面包……" : "暂时无法读取";
+    if (!list.children.length) list.textContent = en ? (state ? "Waiting for the first piling…" : "History unavailable") : state ? "等第一位访客撒下面包……" : "暂时无法读取";
   }
   async function count(item) {
     if (api) {
@@ -155,7 +163,7 @@
     hint.hidden = true;
     const still = matchMedia("(prefers-reduced-motion:reduce)").matches || $(".sea-control").hasAttribute("data-paused") || !layer.animate;
     if (!still) fly(event);
-    else note.textContent = "海鸥叼走了面包 ♡";
+    else note.textContent = en ? "A gull caught it ♡" : "海鸥叼走了面包 ♡";
     const item = {id:crypto.randomUUID(),day:day()};
     const queue = pending();
     const saved = api && queue.length < 10 && save(pendingKey,[...queue,item]);
@@ -171,6 +179,11 @@
     note.textContent = !request ? "待同步已满，本次未计入" : !data || data.retry ? (saved ? "已暂存，稍后自动重试" : "暂时无法确认计数") : !data.accepted ? "海鸥吃饱啦，本次未计入建设" :
       milestone > 0 ? events[milestone]+" · 第 "+data.total+" 次投喂" :
       "第 "+data.total+" 次投喂"+(data.total<levels.at(-1) ? " · 距"+names[stage(data.total)+1]+"还差 "+(levels[stage(data.total)+1]-data.total)+" 次" : "　♡");
+    if (en) {
+      note.textContent = !request ? "Queue full" : !data || data.retry ? (saved ? "Saved for retry" : "Count unavailable") :
+        !data.accepted ? "Full for today ♡" : milestone > 0 ? events[milestone] + " · #" + data.total :
+        "Feed #" + data.total + (data.total < levels.at(-1) ? " · " + (levels[stage(data.total)+1]-data.total) + " to go" : " ♡");
+    }
     paint();
     timeout = setTimeout(()=>{ note.textContent = ""; hint.hidden = !!read(key+".mine",0); },3000);
     await wait(still ? 2500 : 160);

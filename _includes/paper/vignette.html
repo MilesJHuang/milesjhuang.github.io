@@ -1,6 +1,6 @@
 {% case page.slug %}
 {% when 'five-rolls' %}
-<svg class="vignette" viewBox="0 0 392 112" role="img" aria-label="五卷月白，五卷藏青">
+<svg class="vignette" viewBox="0 0 392 112" role="img" aria-label="{% if page.lang == 'en' %}Five pale blue rolls and five navy rolls{% else %}五卷月白，五卷藏青{% endif %}">
   {% for color in (0..1) %}
   <g color="{% if color == 0 %}#a4c8d5{% else %}#203a56{% endif %}" transform="translate({{ color | times: 202 }} 2)">
     <use href="#roll" x="34" y="1" width="84" height="64"/>
@@ -12,7 +12,7 @@
   {% endfor %}
 </svg>
 {% when 'backspace' %}
-<svg class="vignette" viewBox="0 0 392 120" role="img" aria-label="铅笔在纸上圈出的三十六公斤，旁边摆着退格键">
+<svg class="vignette" viewBox="0 0 392 120" role="img" aria-label="{% if page.lang == 'en' %}36 kg circled in pencil beside a backspace key{% else %}铅笔在纸上圈出的三十六公斤，旁边摆着退格键{% endif %}">
   <g transform="translate(77 16) rotate(-6 73 46)">
     <path fill="#dac6a0" d="M0 4H151V93H0Z"/>
     <path fill="#fff6e4" d="M0 0H151V89H0Z"/>
@@ -33,7 +33,7 @@
   </g>
 </svg>
 {% when 'which-copy' %}
-<svg class="vignette" viewBox="0 0 392 120" role="img" aria-label="从信封里抽出的两张不同箱数的单据">
+<svg class="vignette" viewBox="0 0 392 120" role="img" aria-label="{% if page.lang == 'en' %}Two documents showing different carton counts{% else %}从信封里抽出的两张不同箱数的单据{% endif %}">
   <path fill="#23465f" d="M108 45 192 4 281 45V113H108Z"/>
   <g transform="rotate(-10 183 53)">
     <rect x="126" y="10" width="100" height="92" fill="#f0d7a9"/>

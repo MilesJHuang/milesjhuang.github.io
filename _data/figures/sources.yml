@@ -1,0 +1,75 @@
+number:
+  zh: "图 01"
+  en: "Fig. 1"
+title:
+  zh: "两封邮件，几个「十二」"
+  en: "Two emails, how many twelves?"
+controls:
+  zh: "替换下午收到的附件"
+  en: "Change the afternoon attachments"
+resend:
+  zh: "原件重发"
+  en: "Resend"
+add:
+  zh: "补来丙单"
+  en: "Add C"
+edit:
+  zh: "甲单改字"
+  en: "Edit A"
+originals:
+  zh: "手上的原件"
+  en: "Documents"
+distinct:
+  zh: "去重后"
+  en: "Unique"
+a:
+  zh: "甲单"
+  en: "A"
+total:
+  zh: "合计"
+  en: "Total"
+twelve:
+  zh: "12 箱"
+  en: "12 ctns"
+b:
+  zh: "乙单"
+  en: "B"
+fifteen:
+  zh: "15 箱"
+  en: "15 ctns"
+c:
+  zh: "丙单"
+  en: "C"
+batch:
+  zh: "第一批"
+  en: "Batch 1"
+initial:
+  zh: "比上午多了丙单的「第一批 12 箱」。选项没变，需要重看这份新凭据。"
+  en: "C adds “Batch 1, 12 cartons.” The options are unchanged, but the new evidence needs review."
+open:
+  zh: "「"
+  en: " “"
+close:
+  zh: " 箱」"
+  en: " cartons”"
+cartons:
+  zh: " 箱"
+  en: " ctns"
+unchanged:
+  zh: "两份原件只是换了次序。上午核过的箱数可以沿用。"
+  en: "Only the order changed. The morning check still holds."
+added:
+  zh: "比上午多了"
+  en: "New evidence from "
+join:
+  zh: "、"
+  en: ", "
+unseen:
+  zh: "。选项没变，这份新凭据还没看过。"
+  en: ". Same choices, new evidence to check."
+replaced:
+  zh: " 换成了 "
+  en: " became "
+check:
+  zh: "。要核对的是这三个字。"
+  en: ". Check the new heading."

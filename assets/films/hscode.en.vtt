@@ -1,0 +1,129 @@
+WEBVTT
+
+00:00:00.780 --> 00:00:06.896 line:8%
+A ballpoint pen and a refill appear on one
+purchase order. Can they share a customs code?
+
+00:00:07.223 --> 00:00:12.828 line:8%
+The classifier must identify the difference
+and explain the choice to a reviewer.
+
+00:00:13.360 --> 00:00:17.496 line:8%
+HS Code is a classification workspace
+for imports and exports.
+
+00:00:18.027 --> 00:00:23.708 line:8%
+The system turns a product description
+into facts a reviewer can check.
+
+00:00:24.015 --> 00:00:30.249 line:8%
+Code compares facts with rules and checks the
+evidence for and against each candidate.
+
+00:00:30.777 --> 00:00:37.870 line:8%
+Start with a lookup. Choose import or export and a
+date. Enter keywords or part of a code.
+
+00:00:38.182 --> 00:00:45.179 line:8%
+Pens and refills have different entries. Open
+the details to see more specific codes.
+
+00:00:45.515 --> 00:00:53.444 line:8%
+Check statutory units, controls and declaration details.
+Note the source and verification status of each.
+
+00:00:53.765 --> 00:01:00.858 line:8%
+Finding a code confirms it exists. Whether
+it fits depends on the goods.
+
+00:01:01.402 --> 00:01:09.347 line:8%
+For assisted classification, enter a name and description.
+Add known materials, uses and specifications.
+
+00:01:09.682 --> 00:01:15.494 line:8%
+This pen dispenses ink through a rolling
+ball. It ships complete with a barrel.
+
+00:01:15.807 --> 00:01:22.424 line:8%
+The rolling ball rules out a felt tip. The barrel
+rules out a refill shipped on its own.
+
+00:01:22.943 --> 00:01:30.711 line:8%
+Each candidate faces six checks, including existence,
+validity and support from facts and rules.
+
+00:01:31.015 --> 00:01:38.712 line:8%
+Compare alternatives and assess the evidence. Only
+candidates that pass go to the model.
+
+00:01:39.015 --> 00:01:46.205 line:8%
+The program checks that the facts, rules and
+passages the model cites support its choice.
+
+00:01:46.735 --> 00:01:53.451 line:8%
+Suppose the customer mentions a rolling ball but
+leaves out whether this is a pen or a refill.
+
+00:01:53.765 --> 00:02:00.204 line:8%
+Evidence research can consult the catalog, notes,
+classification decisions and confirmed past cases.
+
+00:02:00.515 --> 00:02:07.660 line:8%
+When a missing fact could change the choice, the
+system selects a key question from a vetted set.
+
+00:02:07.973 --> 00:02:14.011 line:8%
+Check the item or specification sheet. If you
+are unsure, choose “Unable to confirm.”
+
+00:02:14.307 --> 00:02:20.810 line:8%
+If unsure, wait for more information. Once the form is
+confirmed, resume with the evidence already collected.
+
+00:02:21.360 --> 00:02:29.065 line:8%
+Back to the first item. Expand the eight-digit
+recommendation to see sources and reasons for exclusions.
+
+00:02:29.390 --> 00:02:38.230 line:8%
+To reach ten digits, check the subcodes. Autofill requires
+exactly one subcode verified for the data collection date.
+
+00:02:38.557 --> 00:02:45.795 line:8%
+A ten-digit code can still leave fields open. Brand
+type, for example, depends on this transaction.
+
+00:02:46.318 --> 00:02:52.454 line:8%
+The person supplying the information must pass
+the result to a different reviewer.
+
+00:02:52.765 --> 00:02:59.618 line:8%
+Reviewers can accept, request more details or
+change the code with reasons and evidence.
+
+00:02:59.932 --> 00:03:06.795 line:8%
+After an update, reprocess just this item. Approval
+expires, but earlier versions remain available.
+
+00:03:07.318 --> 00:03:14.302 line:8%
+For bulk lookup or classification, download a template.
+Preview the format after uploading your list.
+
+00:03:14.598 --> 00:03:22.125 line:8%
+Correct errors and upload again, or explicitly choose
+valid rows only. Error records stay available.
+
+00:03:22.432 --> 00:03:29.120 line:8%
+View results by original row number. Add missing
+details and retry failed items individually.
+
+00:03:29.432 --> 00:03:35.974 line:8%
+The export separates model suggestions, final human
+decisions and review notes for handover.
+
+00:03:36.307 --> 00:03:42.714 line:8%
+From catalog lookup to independent review, the task
+history traces each product’s classification.
+
+00:03:43.235 --> 00:03:48.196 line:8%
+HS Code keeps evidence with each decision so
+reviewers can start with the facts.

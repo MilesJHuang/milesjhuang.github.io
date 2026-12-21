@@ -8,6 +8,6 @@ layout: default
   </header>
   {% if page.field_notes %}{% include paper/vignette.html %}{% endif %}
   <div class="prose">{{ content }}</div>
-  <a class="back" href="{{ '/#articles' | relative_url }}"><span aria-hidden="true">←</span> 返回文章列表</a>
+  <a class="back" href="{% if page.lang == 'en' %}{{ '/en/#articles' | relative_url }}{% else %}{{ '/#articles' | relative_url }}{% endif %}"><span aria-hidden="true">←</span> {% if page.lang == 'en' %}Back to articles{% else %}返回文章列表{% endif %}</a>
 </article>
 <div class="endpaper" aria-hidden="true">{% include paper/waves.html %}</div>

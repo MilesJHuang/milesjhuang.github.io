@@ -8,6 +8,10 @@
 
 博客名称和简介在 `_config.yml`，样式在 `assets/blog.css`。
 
+## 中英文页面
+
+中文首页在 `/`，英文首页在 `/en/`，共用 `_layouts/home.html`。中文文章保留在 `_posts`，对应英文稿放在 `en/posts/<slug>.md`，沿用相同的日期和 slug，并设置 `lang: en`、`english_post: true`、`permalink: /en/posts/<slug>/`。语言链接按路径配对。插图共用 `_includes/diagrams` 下的逻辑，文案在 `_data/figures`。中英文「关于我」分别由 `about.html` 和 `about-en.html` 生成。
+
 ## 海鸥港
 
 未配置 `harbor_api` 时，普通静态站点使用浏览器本地记录。共享模式按北京时间统计，每个匿名浏览器每天最多贡献 10 次。清除浏览器存储会重置匿名身份和个人记录。服务端保留累计数和里程碑日期，新一天首次成功投喂时清理旧的请求记录。匿名限频只能缓解刷量。
@@ -27,6 +31,6 @@ python _harbor/test.py
 python _harbor/preview.py
 ```
 
-打开 http://127.0.0.1:4173/ 。此地址固定连接本机 8787 端口。预览脚本用当前首页场景替换已有构建的首页头部，不会更新文章列表。港口只展示当前已解锁的建筑。
+打开 http://127.0.0.1:4173/ 。此地址固定连接本机 8787 端口。预览脚本直接提供已构建的站点，修改模板或文章后需重新运行 `jekyll build`。可用 `--site` 指定构建目录。使用其他端口单机试玩时，在本地构建配置里将 `harbor_api` 设为空字符串。
 
 正式站通过 `https://harbor.mileshuang.me/` 连接 Cloudflare Pages 的 `miles-harbor` 项目，CNAME 指向 `miles-harbor.pages.dev`。接口和旧 Worker 共用原 D1 数据库。在项目根目录执行 `./_harbor/deploy-pages.ps1` 发布接口，需要已登录且有 Pages 权限的 Wrangler。只推送 GitHub 不会更新接口。数据库阶段变化时在 `_harbor` 下复核并执行 `wrangler d1 execute miles-harbor --remote --file schema.sql`，该脚本重建 build 触发器并保留原累计数。服务端允许的线上来源为 `https://mileshuang.me`。

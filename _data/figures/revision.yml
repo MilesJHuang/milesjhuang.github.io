@@ -1,0 +1,84 @@
+number:
+  zh: "图 01"
+  en: "Fig. 1"
+title:
+  zh: "三次操作，一格净重"
+  en: "Three events, one weight"
+controls:
+  zh: "改变任务返回的时机"
+  en: "Change when the job returns"
+clearFirst:
+  zh: "先清空"
+  en: "Clear first"
+returnFirst:
+  zh: "先返回"
+  en: "Return first"
+reread:
+  zh: "清空后重读"
+  en: "Read again"
+time:
+  zh: "时间"
+  en: "Time"
+action:
+  zh: "发生的事"
+  en: "Event"
+weight:
+  zh: "草单净重"
+  en: "Weight"
+read:
+  zh: "开始识别"
+  en: "Read"
+sawSeven:
+  zh: "读到第 7 版"
+  en: "Saw rev. 7"
+seven:
+  zh: "第 7 版"
+  en: "Rev. 7"
+clear:
+  zh: "手动清空"
+  en: "Clear"
+hold:
+  zh: "留下「待复」"
+  en: "On hold"
+blank:
+  zh: "空白"
+  en: "Blank"
+eight:
+  zh: "第 8 版"
+  en: "Rev. 8"
+result:
+  zh: "返回 36 kg"
+  en: "Got 36 kg"
+old:
+  zh: "第 7 版已过期"
+  en: "Rev. 7 expired"
+initial:
+  zh: "第 7 版的任务，不能把第 8 版的空格填回去。"
+  en: "A job from revision 7 cannot fill the blank in revision 8."
+saw:
+  zh: "读到第 "
+  en: "Saw rev. "
+suffix:
+  zh: " 版"
+  en: ""
+rev:
+  zh: "第 "
+  en: "Rev. "
+expired:
+  zh: " 版已过期"
+  en: " expired"
+pending:
+  zh: "仍在等人复核"
+  en: "On hold"
+write:
+  zh: "版本相同，写入"
+  en: "Match. Saved."
+late:
+  zh: "旧任务晚到了一分钟。它拿着 7，草单已经是第 8 版，写入 0 行。"
+  en: "The job is a minute late. It brings revision 7 to a draft already at 8. Zero rows updated."
+early:
+  zh: "这回先写入 36 kg，随后人把它清空。版本走到了 9，格子同样空着。"
+  en: "First the program writes 36 kg. Then the broker clears it. At revision 9 the field is blank again."
+held:
+  zh: "两边都是第 8 版。若只比版本号，36 kg 就回来了。「待复」让这格继续空着。"
+  en: "Both revisions are 8. A version check alone would restore 36 kg. The hold keeps it blank."

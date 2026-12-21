@@ -1,17 +1,18 @@
+{% assign language = page.lang | default: 'zh' | slice: 0, 2 %}{% assign words = site.data.figures.revision %}
 <figure class="sketch" id="revision">
-  <figcaption><span>图 01</span>三次操作，一格净重</figcaption>
-  <div class="experiments" role="group" aria-label="改变任务返回的时机" hidden>
-    <button type="button" aria-pressed="true">先清空</button>
-    <button type="button" aria-pressed="false">先返回</button>
-    <button type="button" aria-pressed="false">清空后重读</button>
+  <figcaption><span>{{ words.number[language] }}</span>{{ words.title[language] }}</figcaption>
+  <div class="experiments" role="group" aria-label="{{ words.controls[language] }}" hidden>
+    <button type="button" aria-pressed="true">{{ words.clearFirst[language] }}</button>
+    <button type="button" aria-pressed="false">{{ words.returnFirst[language] }}</button>
+    <button type="button" aria-pressed="false">{{ words.reread[language] }}</button>
   </div>
   <div class="chronicle">
-    <div><small>时间</small><span></span><small>发生的事</small><small>草单净重</small></div>
-    <div><span class="hour">09:00</span><i></i><span>开始识别<small>读到第 7 版</small></span><span>36 kg<small>第 7 版</small></span></div>
-    <div class="write"><span class="hour">09:01</span><i></i><span>手动清空<small>留下「待复」</small></span><span>空白<small>第 8 版</small></span></div>
-    <div class="blocked"><span class="hour">09:02</span><i></i><span><b>返回 36 kg</b><small>第 7 版已过期</small></span><span>空白<small>第 8 版</small></span></div>
+    <div><small>{{ words.time[language] }}</small><span></span><small>{{ words.action[language] }}</small><small>{{ words.weight[language] }}</small></div>
+    <div><span class="hour">09:00</span><i></i><span>{{ words.read[language] }}<small>{{ words.sawSeven[language] }}</small></span><span>36 kg<small>{{ words.seven[language] }}</small></span></div>
+    <div class="write"><span class="hour">09:01</span><i></i><span>{{ words.clear[language] }}<small>{{ words.hold[language] }}</small></span><span>{{ words.blank[language] }}<small>{{ words.eight[language] }}</small></span></div>
+    <div class="blocked"><span class="hour">09:02</span><i></i><span><b>{{ words.result[language] }}</b><small>{{ words.old[language] }}</small></span><span>{{ words.blank[language] }}<small>{{ words.eight[language] }}</small></span></div>
   </div>
-  <output aria-live="polite">第 7 版的任务，不能把第 8 版的空格填回去。</output>
+  <output aria-live="polite">{{ words.initial[language] }}</output>
 </figure>
 
 <script type="module">
@@ -30,25 +31,25 @@
       let action, reason, mark = "";
       if (event === "read") {
         seen = rev;
-        action = "开始识别";
-        reason = "读到第 " + seen + " 版";
+        action = {{ words.read[language] | jsonify }};
+        reason = {{ words.saw[language] | jsonify }} + seen + {{ words.suffix[language] | jsonify }};
       } else if (event === "clear") {
-        action = "手动清空";
-        reason = "留下「待复」";
-        value = "空白";
+        action = {{ words.clear[language] | jsonify }};
+        reason = {{ words.hold[language] | jsonify }};
+        value = {{ words.blank[language] | jsonify }};
         hold = true;
         rev++;
         mark = "write";
       } else {
-        action = "返回 36 kg";
+        action = {{ words.result[language] | jsonify }};
         if (seen !== rev) {
-          reason = "第 " + seen + " 版已过期";
+          reason = {{ words.rev[language] | jsonify }} + seen + {{ words.expired[language] | jsonify }};
           mark = "blocked";
         } else if (hold) {
-          reason = "仍在等人复核";
+          reason = {{ words.pending[language] | jsonify }};
           mark = "blocked";
         } else {
-          reason = "版本相同，写入";
+          reason = {{ words.write[language] | jsonify }};
           value = "36 kg";
           rev++;
           mark = "write";
@@ -58,7 +59,7 @@
       const time = "09:0" + (sequence === 2 ? [1, 3, 4][i] : i);
       row.className = mark;
       row.children[0].textContent = time;
-      for (const [n, text, sub] of [[2, action, reason], [3, value, "第 " + rev + " 版"]]) {
+      for (const [n, text, sub] of [[2, action, reason], [3, value, {{ words.rev[language] | jsonify }} + rev + {{ words.suffix[language] | jsonify }}]]) {
         const title = document.createElement("b");
         const detail = document.createElement("small");
         title.textContent = text;
@@ -67,9 +68,9 @@
       }
     });
     note.querySelector("output").textContent = [
-      "旧任务晚到了一分钟。它拿着 7，草单已经是第 8 版，写入 0 行。",
-      "这回先写入 36 kg，随后人把它清空。版本走到了 9，格子同样空着。",
-      "两边都是第 8 版。若只比版本号，36 kg 就回来了。「待复」让这格继续空着。"
+      {{ words.late[language] | jsonify }},
+      {{ words.early[language] | jsonify }},
+      {{ words.held[language] | jsonify }}
     ][sequence];
     options.forEach((button, i) => button.setAttribute("aria-pressed", String(i === sequence)));
   }

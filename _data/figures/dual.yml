@@ -1,0 +1,114 @@
+number:
+  zh: "图 02"
+  en: "Fig. 2"
+title:
+  zh: "双模型复核"
+  en: "A second AI reviewer"
+subtitle:
+  zh: "设计设想 · 示意数据"
+  en: "Concept · Sample data"
+controls:
+  zh: "切换复核情形"
+  en: "Choose a review scenario"
+reviewerWrong:
+  zh: "复核员看错了"
+  en: "Reviewer error"
+draftWrong:
+  zh: "初稿填错了"
+  en: "Draft error"
+conflict:
+  zh: "原件有分歧"
+  en: "Conflict"
+originals:
+  zh: "客户原件"
+  en: "Sources"
+customerDraft:
+  zh: "草单　100 本"
+  en: "Draft · 100 volumes"
+invoice:
+  zh: "发票　100 PCS"
+  en: "Invoice · 100 PCS"
+drafter:
+  zh: "AI 制单员"
+  en: "AI drafter"
+draft:
+  zh: "初稿　"
+  en: "Draft · "
+volumes:
+  zh: "100 本"
+  en: "100 volumes"
+unit:
+  zh: "图书 · 成交单位"
+  en: "Books · Sales unit"
+reviewer:
+  zh: "AI 复核员"
+  en: "AI reviewer"
+compare:
+  zh: "对照原件与初稿"
+  en: "Check draft against sources"
+toPieces:
+  zh: "建议把「本」改成「个」。"
+  en: "Change volumes to pieces."
+reason:
+  zh: "理由是发票上写着 PCS。"
+  en: "The invoice says PCS."
+verify:
+  zh: "程序核验"
+  en: "Code check"
+checks:
+  zh: "核对项号、栏位和原文"
+  en: "Item, field and source"
+specified:
+  zh: "草单成交单位明确写着「本」。"
+  en: "The customer draft explicitly says volumes."
+insufficient:
+  zh: "仅凭 PCS，无法认定应该用「个」。"
+  en: "PCS alone cannot justify changing the unit."
+keep:
+  zh: "保留原值"
+  en: "Keep"
+correct:
+  zh: "自动纠正"
+  en: "Correct"
+ask:
+  zh: "人工确认"
+  en: "Ask"
+keepReason:
+  zh: "保留「100 本」。复核员提了修改意见，但拿不出改成「个」的依据。"
+  en: "Keep 100 volumes. The reviewer has no evidence for switching to pieces."
+pieces:
+  zh: "100 个"
+  en: "100 pieces"
+toVolumes:
+  zh: "建议把「个」改成「本」。"
+  en: "Change pieces to volumes."
+source:
+  zh: "指出客户草单第 1 项的成交单位栏。"
+  en: "See the sales unit on line 1 of the customer draft."
+exact:
+  zh: "同一项、同一栏，原文确为「本」。"
+  en: "The same item and field say volumes."
+consistent:
+  zh: "与初稿不符，其他单据没有相反证据。"
+  en: "The draft is wrong. No other source contradicts the correction."
+corrected:
+  zh: "把「100 个」改为「100 本」，并留下原值和这次核对的出处。"
+  en: "Change 100 pieces to 100 volumes. Keep the old value and the supporting passage."
+invoiceSets:
+  zh: "发票　100 套"
+  en: "Invoice · 100 sets"
+toSets:
+  zh: "建议把「本」改成「套」。"
+  en: "Change volumes to sets."
+price:
+  zh: "指出发票第 1 项的计价单位。"
+  en: "See the pricing unit on invoice line 1."
+mismatch:
+  zh: "草单写「本」，发票写「套」。"
+  en: "The draft says volumes. The invoice says sets."
+evidence:
+  zh: "两处原文都能找到，成交口径有分歧。"
+  en: "Both passages exist but the sales units disagree."
+escalate:
+  zh: "暂不改写。把两处原文并排交给报关员，核实这批书是按本卖，还是按套卖。"
+  en: "Hold the change. Show both passages to the broker and check whether the books sold individually or in sets."

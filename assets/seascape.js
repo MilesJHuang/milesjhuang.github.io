@@ -1,4 +1,5 @@
 (() => {
+  const en = document.documentElement.lang === "en";
   const scene = document.querySelector(".seascape");
   const grip = scene.querySelector(".sun-grip");
   const rail = scene.querySelector(".sun-slot");
@@ -39,7 +40,7 @@
     const night = limit((.22 - lift) / .185);
     const twilight = limit((.70 - lift) / .47);
     const moon = value <= 12 && !drag;
-    const state = moon ? "夜晚" : value < 35 ? "晨昏" : "白天";
+    const state = en ? (moon ? "Night" : value < 35 ? "Twilight" : "Day") : moon ? "夜晚" : value < 35 ? "晨昏" : "白天";
     scene.style.setProperty("--sun-y", "calc(var(--sun-bottom) - (var(--sun-bottom) - var(--sun-top)) * " + lift + ")");
     scene.style.setProperty("--dusk", twilight);
     scene.style.setProperty("--light", limit((lift - .7) / .3));
@@ -49,10 +50,10 @@
     page.toggleAttribute("data-dark", night > .57);
     grip.toggleAttribute("data-moon", moon);
     const hint = grip.querySelector("span");
-    const note = moon ? "轻点月亮" : "上下拖动";
+    const note = en ? (moon ? "Tap the moon" : "Drag up or down") : moon ? "轻点月亮" : "上下拖动";
     if (hint.textContent !== note) hint.textContent = note;
     grip.setAttribute("aria-valuenow", Math.round(value));
-    grip.setAttribute("aria-valuetext", state + "，太阳高度 " + Math.round(value) + "%");
+    grip.setAttribute("aria-valuetext", state + (en ? ", sun height " : "，太阳高度 ") + Math.round(value) + "%");
   }
   function saveSun() {
     override = true;
@@ -285,7 +286,7 @@
   control.addEventListener("click", () => {
     paused = !paused;
     control.toggleAttribute("data-paused", paused);
-    label.textContent = paused ? "恢复海浪" : "暂停海浪";
+    label.textContent = en ? (paused ? "Resume waves" : "Pause waves") : paused ? "恢复海浪" : "暂停海浪";
     playback();
   });
   document.addEventListener("visibilitychange", playback);
