@@ -12,8 +12,9 @@ CREATE TRIGGER IF NOT EXISTS guard BEFORE INSERT ON feed BEGIN
     OR EXISTS(SELECT 1 FROM feed WHERE visitor=NEW.visitor AND day=NEW.day AND ts>NEW.ts-3)
     OR (SELECT count(*) FROM feed WHERE network=NEW.network AND ts>NEW.ts-60)>=40;
 END;
-CREATE TRIGGER IF NOT EXISTS build AFTER INSERT ON feed BEGIN
+DROP TRIGGER IF EXISTS build;
+CREATE TRIGGER build AFTER INSERT ON feed BEGIN
   UPDATE port SET total=total+1;
-  INSERT INTO milestones SELECT total,NEW.day FROM port WHERE total IN (1,3,5,10,20);
+  INSERT INTO milestones SELECT total,NEW.day FROM port WHERE total IN (10,50,100,300,1500);
   DELETE FROM feed WHERE day<NEW.day;
 END;

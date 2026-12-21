@@ -4,7 +4,7 @@
   const scene = $(".seascape"), food = $(".feed-gull"), hint = food.firstElementChild;
   const log = $(".port-log"), note = $(".feed-note");
   const layer = $(".flight"), bird = $(".gulls use:last-child");
-  const levels = [0,1,3,5,10,20];
+  const levels = [0,10,50,100,300,1500];
   const names = ["无名海湾","木桩","栈桥","小屋","码头","灯塔"];
   const events = ["","第一根木桩入海","木栈桥铺好啦","海边小屋落成","码头开港","灯塔首次点亮"];
   const stage = total => levels.filter(n => n <= total).length - 1;
@@ -14,12 +14,26 @@
     try { return JSON.parse(localStorage.getItem("harbor."+key)) ?? fallback; } catch { return fallback; }
   }
   function save(key, value) {
-    try { localStorage.setItem("harbor."+key, JSON.stringify(value)); } catch {}
+    try { localStorage.setItem("harbor."+key, JSON.stringify(value)); return true; } catch { return false; }
   }
   const visitor = read("visitor", crypto.randomUUID());
   save("visitor",visitor);
-  const key = api ? "shared."+api : "solo";
-  let state = null, busy = false, revision = 0, timeout;
+  const key = api === "https://harbor.mileshuang.me/" ? "production" : api ? "shared."+api : "solo";
+  if (key === "production" && read(key+".mine",null) === null) {
+    // Keep the previous browser's personal count when the API hostname changes.
+    save(key+".mine",read("shared.https://miles-harbor.milesjhuang.workers.dev/.mine",0));
+  }
+  const pendingKey = key+".pending";
+  const pending = () => read(pendingKey,[]).filter(item => item.day === day());
+  let state = read(key+".last",null), busy = false, revision = 0, timeout;
+  let connected = false, retry, syncing = false;
+  function update(data) {
+    connected = !!data;
+    if (data) {
+      state = data;
+      save(key+".last",data);
+    }
+  }
   function paint() {
     const index = stage(state?.total || 0);
     scene.dataset.port = index;
@@ -28,7 +42,10 @@
     hint.hidden = busy || !!read(key+".mine",0);
     $(".port-source").textContent = !state ? "计数暂不可用" : !api ? "单机模式 · 仅此浏览器" :
       location.hostname === "127.0.0.1" ? "本地试玩 · 各浏览器共享" : "全站共同建设";
-    const stats = [state?.total,state?.today,read(key+".mine",0)];
+    if (api && !connected) $(".port-source").textContent = state ? "暂未连接 · 上次同步进度" : "暂未连接 · 仍可投喂";
+    const waiting = pending().length;
+    if (waiting) $(".port-source").textContent += " · "+waiting+" 次待同步（当日有效）";
+    const stats = [state?.total,state?.day === day() ? state.today : null,read(key+".mine",0)];
     log.querySelectorAll("b").forEach((b,i) => b.textContent = stats[i] ?? "—");
     const i = stage(state?.total || 0);
     $(".port-next").textContent = !state ? "等待连接" : i === 5 ? "灯塔已点亮 · 谢谢你来建港" :
@@ -37,23 +54,26 @@
     const list = log.querySelector("ol");
     list.replaceChildren();
     for (const item of state?.milestones || []) {
+      if (!levels.includes(item.level)) continue;
       const li = document.createElement("li");
       li.textContent = item.day + "　" + events[levels.indexOf(item.level)];
       list.append(li);
     }
     if (!list.children.length) list.textContent = state ? "等第一位访客撒下面包……" : "暂时无法读取";
   }
-  async function count(add) {
+  async function count(item) {
     if (api) {
-      const response = await fetch(api, {signal:AbortSignal.timeout(5500), ...(add && {
-        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({visitor,id:crypto.randomUUID()})
+      const response = await fetch(api, {signal:AbortSignal.timeout(4500), ...(item && {
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...item,visitor})
       })});
       if (!response.ok) throw Error("harbor unavailable");
-      return response.json();
+      const data = await response.json();
+      if (!Number.isInteger(data.total) || !Array.isArray(data.milestones)) throw Error("invalid harbor data");
+      return data;
     }
     const data = read("local",state || {total:0,milestones:[]});
     if (data.day !== day()) { data.day = day(); data.today = 0; }
-    data.accepted = add && data.today < 10;
+    data.accepted = !!item && data.today < 10;
     if (data.accepted) {
       data.today++;
       data.total++;
@@ -62,11 +82,35 @@
     }
     return data;
   }
+  function schedule(delay) {
+    clearTimeout(retry);
+    if (pending().length) retry = setTimeout(sync,delay);
+  }
+  function confirmItem(item,data) {
+    const queue = pending();
+    if (!queue.some(q => q.id === item.id)) return;
+    save(pendingKey,queue.filter(q => q.id !== item.id));
+    if (data.accepted) save(key+".mine",read(key+".mine",0)+1);
+  }
+  async function sync() {
+    if (document.hidden) return;
+    if (busy || syncing) return schedule(3500);
+    const item = pending()[0];
+    if (!item) return;
+    syncing = true;
+    const id = ++revision;
+    const data = await count(item).catch(()=>null);
+    if (data && !data.retry) confirmItem(item,data);
+    if (id === revision) update(data);
+    syncing = false;
+    paint();
+    schedule(data ? 3500 : 30000);
+  }
   async function refresh() {
     if (busy) return;
     const id = ++revision;
     const data = await count(false).catch(()=>null);
-    if (revision === id) { state = data; paint(); }
+    if (revision === id) { update(data); paint(); schedule(data ? 3200 : 30000); }
   }
   function fly(event) {
     const bounds = layer.getBoundingClientRect(), start = bird.getBoundingClientRect();
@@ -112,27 +156,33 @@
     const still = matchMedia("(prefers-reduced-motion:reduce)").matches || $(".sea-control").hasAttribute("data-paused") || !layer.animate;
     if (!still) fly(event);
     else note.textContent = "海鸥叼走了面包 ♡";
-    const request = count(true).catch(()=>null);
+    const item = {id:crypto.randomUUID(),day:day()};
+    const queue = pending();
+    const saved = api && queue.length < 10 && save(pendingKey,[...queue,item]);
+    const request = api && queue.length >= 10 ? null : count(item).catch(()=>null);
     await wait(still ? 500 : 2850);
     layer.replaceChildren();
     bird.style.visibility = "";
     const data = await request;
-    if (data?.accepted) save(key+".mine",read(key+".mine",0)+1);
-    if (data) state = data;
+    if (saved && data && !data.retry) confirmItem(item,data);
+    else if (data?.accepted) save(key+".mine",read(key+".mine",0)+1);
+    if (request) update(data);
     const milestone = levels.indexOf(data?.total);
-    note.textContent = !data ? "暂时无法确认计数" : !data.accepted ? "海鸥吃饱啦，本次未计入建设" :
+    note.textContent = !request ? "待同步已满，本次未计入" : !data || data.retry ? (saved ? "已暂存，稍后自动重试" : "暂时无法确认计数") : !data.accepted ? "海鸥吃饱啦，本次未计入建设" :
       milestone > 0 ? events[milestone]+" · 第 "+data.total+" 次投喂" :
-      "第 "+data.total+" 次投喂"+(data.total<20 ? " · 距"+names[stage(data.total)+1]+"还差 "+(levels[stage(data.total)+1]-data.total)+" 次" : "　♡");
+      "第 "+data.total+" 次投喂"+(data.total<levels.at(-1) ? " · 距"+names[stage(data.total)+1]+"还差 "+(levels[stage(data.total)+1]-data.total)+" 次" : "　♡");
     paint();
     timeout = setTimeout(()=>{ note.textContent = ""; hint.hidden = !!read(key+".mine",0); },3000);
     await wait(still ? 2500 : 160);
     busy = false;
+    schedule(data ? 3500 : 30000);
   };
   $(".port-open").onclick = () => {
     log.showModal();
     refresh();
   };
   window.addEventListener("focus",refresh);
+  window.addEventListener("online",refresh);
   food.hidden = $(".port-open").hidden = false;
   paint();
   refresh();

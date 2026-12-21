@@ -24,13 +24,21 @@ export default {
       if (!uuid.test(body?.visitor) || !uuid.test(body?.id))
         return new Response(null,{status:400,headers});
       const network = await digest(day + request.headers.get("CF-Connecting-IP"));
-      batch.push(sql("INSERT OR IGNORE INTO feed VALUES (?,?,?,?,?)")
-        .bind(body.id, await digest(day + body.visitor), network, day, Math.floor(now/1000)));
+      const visitor = await digest(day + body.visitor);
+      if (!body.day || body.day === day) {
+        batch.push(sql("INSERT OR IGNORE INTO feed VALUES (?,?,?,?,?)")
+          .bind(body.id, visitor, network, day, Math.floor(now/1000)));
+      }
+      // A response may have been lost after the first INSERT committed.
+      batch.push(sql(`SELECT EXISTS(SELECT 1 FROM feed WHERE id=? AND visitor=?) AS recorded,
+        count(*) < 10 AND max(ts) > ? AS cooling FROM feed WHERE visitor=? AND day=?`)
+        .bind(body.id,visitor,Math.floor(now/1000)-3,visitor,day));
     } else if (request.method !== "GET") return new Response(null,{status:405,headers});
     batch.push(sql("SELECT total,(SELECT count(*) FROM feed WHERE day=?) AS today FROM port").bind(day),
-      sql("SELECT * FROM milestones ORDER BY level DESC"));
+      sql("SELECT * FROM milestones WHERE level IN (10,50,100,300,1500) ORDER BY level DESC"));
     const result = await env.DB.batch(batch);
+    const status = result.at(-3)?.results?.[0];
     return Response.json({...result.at(-2).results[0], milestones:result.at(-1).results,
-      accepted: result.length === 3 && result[0].meta.changes > 0}, {headers});
+      accepted: !!status?.recorded, retry: !!status?.cooling && !status.recorded, day}, {headers});
   }
 };

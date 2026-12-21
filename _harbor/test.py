@@ -9,6 +9,8 @@ class Harbor(unittest.TestCase):
             return db.execute("INSERT OR IGNORE INTO feed VALUES (?,?,?,?,?)",
                               (str(i), visitor, 'net', day, i*3 if t is None else t)).rowcount
         self.assertEqual(feed(1), 1)
+        db.executescript(Path(__file__).with_name('schema.sql').read_text())
+        self.assertEqual(db.execute('SELECT total FROM port').fetchall(), [(1,)])
         self.assertEqual(feed(1), 0)
         self.assertEqual(feed(2,t=4), 0)
         self.assertEqual(sum(feed(i) for i in range(2,14)), 9)
@@ -18,9 +20,12 @@ class Harbor(unittest.TestCase):
         self.assertEqual(db.execute('SELECT * FROM milestones WHERE level=10').fetchall(), [(10,'2026-01-01')])
         for i in range(16,24):
             self.assertEqual(feed(i,day='2026-01-02'), 1)
-        self.assertEqual(db.execute('SELECT level FROM milestones ORDER BY level').fetchall(),
-                         [(1,), (3,), (5,), (10,), (20,)])
         self.assertEqual(db.execute('SELECT count(*) FROM feed').fetchone(), (9,))
+        self.assertEqual(db.execute('SELECT level FROM milestones').fetchall(), [(10,)])
+        for i in range(24,1504):
+            self.assertEqual(feed(i,str(i//10),day='2026-01-02'),1)
+        self.assertEqual(db.execute('SELECT level FROM milestones ORDER BY level').fetchall(),
+                         [(10,), (50,), (100,), (300,), (1500,)])
 
 if __name__ == '__main__':
     unittest.main()
