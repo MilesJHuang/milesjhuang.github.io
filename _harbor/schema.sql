@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS port (total INTEGER NOT NULL);
+INSERT INTO port SELECT 0 WHERE NOT EXISTS (SELECT 1 FROM port);
+CREATE TABLE IF NOT EXISTS milestones (level INTEGER PRIMARY KEY, day TEXT);
+CREATE TABLE IF NOT EXISTS feed (
+  id TEXT PRIMARY KEY, visitor TEXT NOT NULL, network TEXT NOT NULL, day TEXT NOT NULL, ts INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS visits ON feed(day,visitor,ts);
+CREATE INDEX IF NOT EXISTS burst ON feed(network,ts);
+CREATE TRIGGER IF NOT EXISTS guard BEFORE INSERT ON feed BEGIN
+  SELECT RAISE(IGNORE) WHERE
+    (SELECT count(*) FROM feed WHERE visitor=NEW.visitor AND day=NEW.day)>=10
+    OR EXISTS(SELECT 1 FROM feed WHERE visitor=NEW.visitor AND day=NEW.day AND ts>NEW.ts-3)
+    OR (SELECT count(*) FROM feed WHERE network=NEW.network AND ts>NEW.ts-60)>=40;
+END;
+CREATE TRIGGER IF NOT EXISTS build AFTER INSERT ON feed BEGIN
+  UPDATE port SET total=total+1;
+  INSERT INTO milestones SELECT total,NEW.day FROM port WHERE total IN (1,3,5,10,20);
+  DELETE FROM feed WHERE day<NEW.day;
+END;

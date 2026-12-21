@@ -1,0 +1,57 @@
+.harbor { position:absolute; bottom:calc(100% - var(--horizon) - 2px); left:0; width:min(28vw,37vh); filter:drop-shadow(2px 3px 2px #11223455) }
+.harbor [data-step], .keeper { transition:opacity .65s }
+.harbor [data-step]:not(.built), .seascape[data-port] .keeper:not(.built) { opacity:0 }
+.journal[data-dark] .harbor { filter:brightness(.8) saturate(.8) }
+.harbor .lamp { filter:drop-shadow(0 0 4px #ffac31) }
+.feed-gull { position:absolute; inset:0; width:100%; height:100%; pointer-events:auto; touch-action:pan-y; -webkit-tap-highlight-color:transparent }
+.feed-gull span,.feed-note,.port-tour { position:absolute; left:50%; translate:-50% -50%; white-space:nowrap; color:#fff9e4; font: .94rem/1.6 var(--serif); text-shadow:0 1px 5px #001834,0 1px 2px #001834; letter-spacing:.08em }
+.feed-gull span { top:55%; left:46%; padding:4px 0; border-bottom:1px dashed #fffa }
+.port-tour:not([hidden]) + .cover-actions { visibility:hidden }
+.port-tour:not([hidden]) { top:auto; bottom:4%; translate:-50% 0 }
+.paper-ocean .feed-gull span { z-index:2 }
+.feed-note,.port-tour { top:82%; z-index:3 }
+.feed-note,.flight { pointer-events:none }
+.flight { position:absolute; inset:0; z-index:2 }
+.flight>* { position:absolute; translate:-50% -50%; filter:drop-shadow(1px 3px 2px #03163255) }
+.flight .crumb { background:#ffd678; border:2px solid #fff2c0; width:9px; height:8px; border-radius:30% }
+.flight .ring { width:64px; height:17px; border:2px solid #fffde2; border-radius:50% }
+.flight .heart { color:#ff7056; font-size:26px; -webkit-text-stroke:1px #ffefcd }
+.flight .wing { transform-origin:30px 18px; animation:flap .38s ease-in-out infinite alternate }
+@keyframes flap { to { transform:scaleY(-.5) } }
+.port-open:not([hidden]),.port-tour:not([hidden]) { display:flex; gap:.45rem; align-items:center }
+.port-open { min-height:44px; letter-spacing:.1em; font:.95rem var(--serif) }
+.port-open:hover { color:#ffe19c }
+.port-tour { background:#102c41ef; padding:0 12px; border-radius:6px; font-size:.85rem }
+.port-tour button { min-height:44px; min-width:32px }
+.port-tour button:not(:last-child) { font-size:1.5rem }
+.port-tour button:last-child { color:#ffda90 }
+.port-log { width:min(90vw,26rem); padding:clamp(22px,5vw,36px); background:linear-gradient(115deg,#fffaf0,#f5e9cf); color:var(--ink); border:0; outline:1px solid #aa814d70; outline-offset:-9px; box-shadow:0 20px 80px #03182766; font: .92rem/1.8 var(--serif) }
+.port-log::backdrop { background:#071e39a6 }
+.port-log form button { position:absolute; right:14px; top:10px; width:44px; height:44px; font-size:1.6rem }
+.port-log small { letter-spacing:.15em; color:var(--red); font-size:.72rem }
+.port-log h2 { margin:.3rem 0 0; font:500 2rem var(--display); letter-spacing:.14em }
+.port-log h3 { font-size:1rem; margin:1rem 0 .25rem }
+.port-log p:not(.port-next) { color:var(--muted); font-size:.8rem }
+.port-stats { display:flex; justify-content:space-between; text-align:center; margin:1rem 0; border-block:1px solid var(--line); padding:.65rem 0; font-size:.82rem }
+.port-stats b { display:block; color:var(--red); font:1.55rem Georgia }
+.port-log progress { accent-color:#23637b; width:100%; height:.65rem }
+.port-log ol { padding:0; list-style:none; margin:.25rem 0 1rem; font-variant-numeric:tabular-nums }
+.port-log li { border-bottom:1px dashed var(--line); padding:.25rem 0 }
+.tour-start { color:var(--red); margin-top:1rem; min-height:40px; border-bottom:1px solid }
+@media(max-aspect-ratio:9/10) {
+  .harbor { width:45vw }
+  .feed-gull span { left:63%; top:57%; font-size:.82rem }
+  .feed-note,.port-tour { top:86%; font-size:.8rem }
+  .feed-note { left:64%; letter-spacing:0 }
+}
+@media(max-width:480px) {
+  .cover-actions { width:94%; bottom:1rem }
+  .cover-actions button,.cover-actions .read-down { font-size:.79rem; letter-spacing:0; gap:.25rem }
+  .port-open svg { width:16px }
+}
+@media(max-height:640px) {
+  .cover-actions { bottom:.2rem }
+  .feed-note { top:85% }
+  .port-tour:not([hidden]) { bottom:1% }
+}
+@media(prefers-reduced-motion:reduce) { .harbor [data-step],.keeper { transition:none } }

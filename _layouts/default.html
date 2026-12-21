@@ -15,6 +15,8 @@
   <script src="{{ '/assets/masthead.js' | relative_url }}?v={{ asset_version }}" defer></script>
   {% if page.home %}
   <script src="{{ '/assets/seascape.js' | relative_url }}?v={{ asset_version }}" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/harbor.css' | relative_url }}?v={{ asset_version }}">
+  <script src="{{ '/assets/harbor.js' | relative_url }}?v={{ asset_version }}" defer data-api="{{ site.harbor_api | escape }}"></script>
   <script src="{{ '/assets/ink.js' | relative_url }}?v={{ asset_version }}" defer></script>
   {% endif %}
 </head>
