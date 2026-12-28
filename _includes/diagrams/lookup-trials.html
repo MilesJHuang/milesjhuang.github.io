@@ -1,0 +1,145 @@
+{% assign language = page.lang | default: 'zh' | slice: 0, 2 %}
+{% assign book = site.data.figures.workbook %}
+{% assign words = book[language] %}
+<figure class="sketch workbook" id="journal-vlookup">
+  <figcaption><span>{{ words.second }}</span>{{ words.trials_title }}</figcaption>
+  <div class="papers">
+    <section class="page" aria-label="{{ words.catalog }}">
+      <div class="head">{{ words.sheets[1] }} <small>{{ words.excerpt }}</small></div>
+      <div class="lookup-row">
+        <svg viewBox="0 0 100 60" aria-hidden="true">
+          <g transform="rotate(-20 50 30)" stroke="var(--edge)" stroke-width="1.35" stroke-linejoin="round">
+            <path fill="var(--steel)" d="M18 17H81C92 17 92 43 81 43H18Z"/>
+            <path fill="var(--dark)" stroke="none" d="M18 31H88Q87 42 81 42H18Z"/>
+            <path d="M22 23H84M24 35H81" stroke="var(--gleam)" stroke-width="1.8"/>
+            <path d="M70 17C81 17 81 43 70 43M74 17C85 17 85 43 74 43" fill="none"/>
+            <path d="M32 20H64M33 38H57" stroke-width=".85"/>
+            <ellipse cx="18" cy="30" rx="10" ry="13" fill="var(--steel)"/>
+            <ellipse cx="18" cy="30" rx="6.3" ry="9.5" fill="var(--dark)"/>
+            <path d="M15 37Q20 39 23 31" stroke="var(--gleam)" fill="none" stroke-width="1"/>
+          </g>
+        </svg>
+        <div><span class="ref">{{ book.parts.tube.id }}</span><span class="part">{{ book.parts.tube[language] }}</span></div>
+      </div>
+      <div class="lookup-row match">
+        <svg viewBox="0 0 100 60" aria-hidden="true">
+          <g transform="rotate(-14 50 30)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <path id="j2-back" d="M9 42C10 6 26 5 22 39M22 42C23 6 39 5 35 39M35 42C36 6 52 5 48 39M48 42C49 6 65 5 61 39M61 42C62 6 78 5 74 39M74 42C75 6 91 5 87 36"/>
+              <path id="j2-face" d="M12 21Q20 1 22 29T31 16M25 21Q33 1 35 29T44 16M38 21Q46 1 48 29T57 16M51 21Q59 1 61 29T70 16M64 21Q72 1 74 29T83 16M77 21Q85 1 87 29T93 27"/>
+            </defs>
+            <use href="#j2-back" stroke="var(--edge)" stroke-width="6.2"/>
+            <use href="#j2-back" stroke="var(--dark)" stroke-width="3.6"/>
+            <use href="#j2-face" stroke="var(--edge)" stroke-width="6.7"/>
+            <use href="#j2-face" stroke="var(--steel)" stroke-width="4.3"/>
+            <use href="#j2-face" stroke="var(--gleam)" stroke-width="1.3" transform="translate(-.5 -.6)"/>
+          </g>
+        </svg>
+        <div><span class="ref">{{ book.parts.coil.id }}</span><span class="part" data-spring><span>{{ book.parts.coil[language] }}</span><span hidden>{{ words.renamed }}</span></span></div>
+      </div>
+      <div class="lookup-row" data-spare aria-hidden="true">
+        <svg viewBox="0 0 100 60" aria-hidden="true">
+          <g stroke="var(--edge)" stroke-width="1.5" stroke-linejoin="round" transform="rotate(-8 50 30)">
+            <path fill="var(--dark)" d="M17 19L31 8H64L81 20V39L65 51H32L17 39Z"/>
+            <path fill="var(--steel)" d="M31 31L65 32V51H32Z"/>
+            <path fill="var(--steel)" d="M17 19L31 8H64L81 20L65 32H31Z"/>
+            <ellipse cx="49" cy="20" rx="15" ry="8" fill="var(--dark)"/>
+            <path fill="var(--sheet)" d="M36 24Q49 15 62 24Q49 32 36 24Z"/>
+            <path d="M35 19Q48 10 63 19M34 35L62 36M36 38V48M40 38V48M68 33L77 26" stroke="var(--gleam)" stroke-width="1.2" fill="none"/>
+          </g>
+        </svg>
+        <div><span class="ref">{{ book.parts.nut.id }}</span><span class="part">{{ book.parts.nut[language] }}</span></div>
+      </div>
+    </section>
+    <div class="trace" aria-hidden="true">
+      <svg fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path data-wire></path><path data-head></path>
+      </svg>
+    </div>
+    <section class="page" aria-label="{{ words.draft_label }}">
+      <div class="head">{{ words.draft }}<span class="item-stamp">{{ words.stamp }}</span></div>
+      {% for key in book.review %}
+        {% assign part = book.parts[key] %}
+        <div class="copy{% if key == 'coil' %} match{% endif %}">
+          <span class="ref">{{ part.id }}</span>
+          {% if key == 'coil' %}
+          <div><span class="part matching" data-spring><span>{{ book.parts.coil[language] }}</span><span hidden>{{ words.renamed }}</span></span></div>
+          {% else %}
+          <div class="part">{{ part[language] }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </section>
+  </div>
+  <div class="experiments" role="group" aria-label="{{ words.experiments }}" hidden>
+    {% for label in words.actions %}
+    <button type="button" aria-pressed="{{ forloop.first }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    {% for result in words.trial_results %}
+    <span{% unless forloop.first %} hidden{% endunless %}>{{ result }}</span>
+    {% endfor %}
+  </output>
+</figure>
+
+<script type="module">
+  const figure = document.getElementById("journal-vlookup");
+  const buttons = figure.querySelectorAll("button");
+  const results = figure.querySelectorAll("output > span");
+  const spare = figure.querySelector("[data-spare]");
+  const [source, target] = figure.querySelectorAll("[data-spring]");
+  const gutter = figure.querySelector(".trace");
+  const wire = gutter.querySelector("[data-wire]");
+  const head = gutter.querySelector("[data-head]");
+
+  function draw() {
+    const gap = gutter.getBoundingClientRect();
+    if (!gap.width) return;
+    const center = element => {
+      const rect = element.getBoundingClientRect();
+      return rect.top + rect.height / 2 - gap.top;
+    };
+    const start = center(source), end = center(target);
+    const x = gap.width - 5, mid = gap.width / 2;
+    wire.setAttribute("d", `M5 ${start} C${mid} ${start} ${mid} ${end} ${x} ${end}`);
+    head.setAttribute("d", `M${x - 6} ${end - 5} l6 5 -6 5`);
+  }
+
+  function fadeIn(element, delay) {
+    element.animate([{opacity: 0, transform: "translateY(-3px)"}, {opacity: 1, transform: "none"}],
+      {fill: "backwards", duration: 280, delay, easing: "ease-out"});
+  }
+
+  function select(trial) {
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === trial));
+      results[i].hidden = i !== trial;
+    });
+    spare.setAttribute("aria-hidden", String(trial !== 1));
+    for (const name of [source, target]) {
+      name.firstElementChild.hidden = trial === 2;
+      name.lastElementChild.hidden = trial !== 2;
+    }
+    draw();
+    if (!wire.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const part of [wire, spare, source, target.parentElement]) {
+      part.getAnimations().forEach(animation => animation.cancel());
+    }
+    if (trial === 1) fadeIn(spare, 0);
+    if (trial === 2) {
+      fadeIn(source, 0);
+      const length = wire.getTotalLength();
+      wire.animate([{strokeDasharray: length, strokeDashoffset: length}, {strokeDasharray: length, strokeDashoffset: 0}],
+        {duration: 320, delay: 60, fill: "backwards"});
+      fadeIn(target.parentElement, 335);
+    }
+  }
+
+  buttons.forEach((button, i) => button.addEventListener("click", () => select(i)));
+  figure.querySelector(".experiments").hidden = false;
+  draw();
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(gutter);
+  else window.addEventListener("resize", draw);
+  document.fonts?.ready.then(draw);
+</script>

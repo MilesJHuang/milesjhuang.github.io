@@ -1,0 +1,135 @@
+{% assign language = page.lang | default: 'zh' | slice: 0, 2 %}
+{% assign book = site.data.figures.workbook %}
+{% assign words = book[language] %}
+<figure class="sketch workbook" id="journal-e10">
+  <figcaption><span>{{ words.first }}</span>{{ words.cells_title }}</figcaption>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <defs>
+    <g id="j1-bolt" stroke="var(--edge)" stroke-linejoin="round" stroke-width="1.35">
+      <g transform="rotate(-24 40 24)">
+        <path fill="var(--steel)" d="M19 15H67L72 19V29L67 33H19Z"/>
+        <path fill="var(--dark)" stroke="none" d="M22 26H71L67 32H22Z"/>
+        <path fill="none" d="M31 15L37 33M37 15L43 33M43 15L49 33M49 15L55 33M55 15L61 33M61 15L67 33M67 16L71 28"/>
+        <path stroke="var(--gleam)" d="M26 19H65"/>
+        <path fill="var(--dark)" d="M7 13L14 8H27L32 15V32L28 39H13L7 34Z"/>
+        <path fill="var(--steel)" d="M7 13L14 8H26L19 15V32L26 39H13L7 34Z"/>
+        <path fill="var(--gleam)" d="M14 8H28L32 15H19Z"/>
+        <path d="M19 32H32M9 16V31" stroke="var(--gleam)"/>
+      </g>
+    </g>
+    <g id="j1-shim" stroke="var(--edge)" stroke-width="1.35" stroke-linejoin="round">
+      <path fill="var(--dark)" d="M11 19L46 10L69 24V33L33 43L11 28Z"/>
+      <path fill="var(--steel)" d="M11 19L46 10L69 24L33 34Z"/>
+      <path fill="var(--dark)" d="M11 13L46 4L69 18V25L33 35L11 20Z"/>
+      <path fill="var(--steel)" d="M11 13L46 4L69 18L33 28Z"/>
+      <path stroke="var(--gleam)" fill="none" d="M14 14L33 26L65 17M34 33L67 24M34 40L67 31"/>
+      <path d="M33 28V42M20 12L43 6M42 24L60 19" fill="none"/>
+    </g>
+    <g id="j1-ball">
+      <ellipse cx="43" cy="40" rx="21" ry="3" fill="var(--line)"/>
+      <circle cx="39" cy="23" r="17.5" fill="var(--steel)" stroke="var(--edge)" stroke-width="1.5"/>
+      <path d="M52 11Q57 31 35 35L25 33C35 48 64 37 52 11Z" fill="var(--dark)"/>
+      <path d="M24 27Q41 22 56 25" stroke="var(--edge)" stroke-width="1" fill="none"/>
+      <ellipse cx="33" cy="15" rx="7.5" ry="4" fill="var(--gleam)" transform="rotate(-31 33 15)"/>
+      <path d="M40 37Q49 36 53 27" fill="none" stroke="var(--gleam)"/>
+    </g>
+    <g id="j1-ring" stroke="var(--edge)" stroke-linejoin="round" stroke-width="1.35">
+      <path fill="var(--dark)" d="M13 19V29C13 46 67 46 67 29V19Z"/>
+      <ellipse cx="40" cy="19" rx="27" ry="12.5" fill="var(--steel)"/>
+      <ellipse cx="40" cy="19" rx="15" ry="6.8" fill="var(--dark)"/>
+      <path fill="var(--sheet)" d="M27 22Q40 15 53 22Q40 30 27 22Z"/>
+      <path stroke="var(--gleam)" d="M17 19Q21 9 41 9M22 30V36M25 31V37M57 29V36" fill="none"/>
+    </g>
+    <g id="j1-cushion" stroke="var(--edge)" stroke-linejoin="round" stroke-width="1.4">
+      <g transform="rotate(-19 40 24)">
+        <path d="M10 20Q12 8 27 10H53Q68 9 70 21V29Q68 40 53 40H26Q10 39 10 28Z" fill="var(--dark)"/>
+        <rect x="10" y="8" width="60" height="25" rx="13" fill="var(--steel)"/>
+        <ellipse cx="24" cy="20" rx="7" ry="5.5" fill="var(--dark)"/>
+        <ellipse cx="55" cy="20" rx="7" ry="5.5" fill="var(--dark)"/>
+        <path d="M18 21Q24 15 30 21M49 21Q55 15 61 21M23 11H54" fill="none" stroke="var(--gleam)"/>
+        <path d="M36 12V29M40 12V29M44 12V29" opacity=".6"/>
+      </g>
+    </g>
+    <g id="j1-coil" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path id="j1-wind" d="M12 37C0 14 16 5 23 26S20 45 20 25 30 5 34 26 31 45 31 25 41 5 45 26 42 45 42 25 52 5 56 26 53 45 53 25 63 5 67 26 64 45 64 25Q64 14 70 13" transform="rotate(-12 40 24)"/>
+      <use href="#j1-wind" stroke="var(--edge)" stroke-width="5.5"/>
+      <use href="#j1-wind" stroke="var(--steel)" stroke-width="3.2"/>
+      <use href="#j1-wind" stroke="var(--gleam)" stroke-width="1" transform="translate(0 -1)"/>
+    </g>
+    <g id="j1-tube" stroke="var(--edge)" stroke-width="1.4" stroke-linejoin="round">
+      <g transform="rotate(-22 40 24)">
+        <path fill="var(--steel)" d="M17 12H64C74 12 74 36 64 36H17Z"/>
+        <path fill="var(--dark)" stroke="none" d="M18 27H70Q69 35 64 35H17Z"/>
+        <path fill="none" stroke="var(--gleam)" stroke-width="2" d="M20 18H67M24 31H60"/>
+        <path d="M57 12C65 12 65 36 57 36M61 12C69 12 69 36 61 36" fill="none"/>
+        <ellipse cx="17" cy="24" rx="8.8" ry="12" fill="var(--steel)"/>
+        <ellipse cx="17" cy="24" rx="5" ry="8.5" fill="var(--dark)"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+  <div class="sheet">
+    <svg class="clip" viewBox="0 0 28 56" fill="none" aria-hidden="true">
+      <path id="j1-clasp" d="M6 13V10C6 0 21 0 21 10V37C21 50 4 50 4 38V20C4 10 16 10 16 20V36C16 42 10 42 10 36V22"/>
+      <use href="#j1-clasp" stroke="var(--edge)" stroke-width="3.5" stroke-linecap="round"/>
+      <use href="#j1-clasp" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <table aria-labelledby="cell-position">
+      <thead><tr>
+        <th scope="col" aria-label="{{ words.row }}"></th>
+        <th scope="col"><b>D</b>{{ words.name }}</th>
+        <th scope="col"><b>E</b>{{ words.code }}</th>
+      </tr></thead>
+      {% assign sheet_keys = 'review,summary' | split: ',' %}
+      {% for key in sheet_keys %}
+      <tbody{% unless forloop.first %} hidden{% endunless %}>
+        {% assign rows = book[key] %}
+        {% for index in (0..6) %}
+          {% assign drawing = rows[index] %}
+          {% assign part = book.parts[drawing] %}
+          <tr>
+            <th scope="row">{{ index | plus: 4 }}</th>
+            <td>
+              {% if drawing %}
+              <div class="item">
+                <svg viewBox="0 0 80 48" aria-hidden="true"><use href="#j1-{{ drawing }}"/></svg>
+                <span>{{ part[language] }}</span>
+              </div>
+              {% else %}
+              <span class="total">{{ words.total }}</span>
+              {% endif %}
+            </td>
+            <td class="num{% if forloop.last %} code{% endif %}"{% unless drawing %} aria-label="{{ words.empty }}"{% endunless %}>{{ part.code }}{% if forloop.last %}<svg class="oval" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M169 8C139 1 48 1 16 14S14 43 89 42C150 42 199 34 196 21S146 2 108 6"/></svg>{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="label"><span>{{ words.example }}</span><b id="cell-position">{{ words.sheets[0] }}!E10</b></div>
+  <div class="experiments" role="group" aria-label="{{ words.pick_sheet }}" hidden>
+    {% for label in words.sheets %}
+    <button type="button" aria-pressed="{{ forloop.first }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    {% for result in words.cell_results %}
+    <span{% unless forloop.first %} hidden{% endunless %}>{{ result }}</span>
+    {% endfor %}
+  </output>
+</figure>
+
+<script type="module">
+  const figure = document.getElementById("journal-e10");
+  const buttons = figure.querySelectorAll("button");
+  const sheets = figure.querySelectorAll("tbody");
+  const results = figure.querySelectorAll("output > span");
+  buttons.forEach((button, selected) => button.addEventListener("click", () => {
+    buttons.forEach((option, i) => {
+      option.setAttribute("aria-pressed", String(i === selected));
+      sheets[i].hidden = results[i].hidden = i !== selected;
+    });
+    figure.querySelector("#cell-position").textContent = button.textContent + "!E10";
+  }));
+  figure.querySelector(".experiments").hidden = false;
+</script>

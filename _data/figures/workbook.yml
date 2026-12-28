@@ -1,0 +1,70 @@
+# Illustrative part numbers and masked codes, shared by the two experiments.
+review: [cushion, ball, coil, ring, bolt, shim]
+summary: [shim, coil, bolt, cushion, ring, ball, tube]
+parts:
+  cushion: { id: P-12, code: "39•• •••• 01", zh: 排气管支承垫, en: Exhaust pipe mount }
+  ball: { id: B-08, code: "84•• •••• 02", zh: 钢珠, en: Steel ball }
+  coil: { id: S-03, code: "73•• •••• 03", zh: 弹簧, en: Spring }
+  ring: { id: R-06, code: "40•• •••• 04", zh: 减震器隔圈, en: Shock spacer }
+  bolt: { id: L-19, code: "73•• •••• 05", zh: 螺栓, en: Bolt }
+  shim: { id: G-25, code: "40•• •••• 06", zh: 硫化橡胶片, en: Vulcanized rubber sheet }
+  tube: { id: T-17, code: "87•• •••• 07", zh: 减震器外筒, en: Shock absorber tube }
+  nut: { id: N-28, zh: 螺母, en: Nut }
+
+zh:
+  first: 图 01
+  cells_title: 同一个 E10，在哪张表里？
+  sheets: [复核表, 汇总]
+  pick_sheet: 切换工作表
+  row: 行号
+  name: 品名
+  code: 商品编码
+  total: 合计 · 六项
+  empty: E10 为空
+  example: 工作表节选 · 编码为示意
+  cell_results:
+    - "第十行已经在算合计了。<b>E10 是空的。</b>"
+    - "<b>外筒的编码找到了。</b>回到复核表，哪一行要用它呢？"
+  second: 图 02
+  trials_title: 只改「汇总」，草单会跟着变吗？
+  catalog: 汇总表节选
+  excerpt: 料号节选
+  draft_label: 按复核表的六个料号带出品名
+  draft: 草单
+  stamp: 六项
+  experiments: 在汇总表上做两个小试验
+  actions: [原样, 添一行螺母, 添「螺旋」]
+  renamed: "<b class='change'>螺旋</b>弹簧"
+  trial_results:
+    - "复核表上写着 <b>S-03</b>。按这个料号查回来，第三项是弹簧。"
+    - "「汇总」里添了螺母，复核表上没有 N-28。<b>草单一字没动。</b>"
+    - "料号还是 S-03。草单的第三项也跟着改成了<b>螺旋弹簧</b>。"
+
+en:
+  first: Fig. 1
+  cells_title: Which sheet is E10 on?
+  sheets: [Review, Summary]
+  pick_sheet: Switch sheets
+  row: Row
+  name: Description
+  code: Code
+  total: Total · 6 items
+  empty: E10 is blank
+  example: Sample rows and codes
+  cell_results:
+    - "Row ten is for totals. <b>E10 is blank.</b>"
+    - "<b>There’s the code for the tube.</b> Which row on Review needs it?"
+  second: Fig. 2
+  trials_title: If we edit Summary, does the draft change?
+  catalog: Part numbers on Summary
+  excerpt: Excerpt
+  draft_label: Descriptions for the six part numbers on Review
+  draft: Draft
+  stamp: 6 items
+  experiments: Try two changes to Summary
+  actions: [Original, Add a nut, Add “coil”]
+  renamed: "<b class='change'>Coil</b> spring"
+  trial_results:
+    - "Review lists <b>S-03</b>. Look it up and you get a spring for item three."
+    - "The nut is on Summary, but N-28 never appears on Review. <b>The draft stays the same.</b>"
+    - "Same part number, S-03. Item three now reads <b>coil spring</b>."

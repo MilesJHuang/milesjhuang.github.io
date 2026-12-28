@@ -1,0 +1,139 @@
+/* Only loaded on the two versions of the E10 essay. */
+.prose > table { width: 100%; border-collapse: collapse; text-align: left; font-size: clamp(.87rem, 3.8vw, 1.04rem); line-height: 1.6; }
+.prose > table :is(th,td) { padding: .5rem .35rem; border-bottom: 1px solid var(--line); }
+.prose > table th { font-weight: 500; color: var(--blue, #2c6074); }
+.prose > table :is(th,td):last-child { text-align: right; }
+.prose > table td:last-child { color: var(--red); }
+.workbook {
+  --wash: #ebeee7;
+  --glaze: #fae8d7;
+  --steel: #aac3c6;
+  --edge: #173f52;
+  --dark: #567888;
+  --gold: #dba159;
+  --gleam: #fffbee;
+}
+.workbook .experiments button { flex: 1; padding: 3px 4px; touch-action: manipulation; }
+.workbook output { text-align: center; line-height: 1.75; }
+.workbook figcaption > span { white-space: nowrap; }
+.workbook:lang(en) { letter-spacing: normal; }
+
+/* Keep E10 at the same position on both sheets. */
+#journal-e10 .sheet { margin: 21px 3px 0 1px; position: relative; background: var(--sheet); box-shadow: 2px 3px 0 color-mix(in srgb,var(--ink) 9%,var(--paper)) }
+#journal-e10 .clip { position: absolute; left: 5.3%; width: 25px; height: 50px; top: -11px; transform: rotate(-10deg); z-index: 1 }
+#journal-e10 table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: center; font: inherit; color: inherit; line-height: 1.35 }
+#journal-e10 tr>:first-child { width: 9%; font: 15px Georgia,serif; background: var(--wash); color: var(--muted) }
+#journal-e10 tr>:last-child { width: 37% }
+#journal-e10 th,#journal-e10 td { border: 1px solid var(--line); padding: 0; position: relative; text-align: center; vertical-align: middle; height: clamp(37px,6.65cqi,44px); font-weight: 400 }
+#journal-e10 thead th { font-size: 14px; color: var(--blue); background: var(--wash); letter-spacing: .08em; height: 37px }
+#journal-e10 thead th b { font: italic 16px Georgia,serif; margin-right: .55em; color: inherit }
+#journal-e10 tbody tr:last-child th,#journal-e10 thead th:last-child { background: var(--glaze); color: var(--red) }
+#journal-e10 .item { display: flex; gap: clamp(3px,2cqi,16px); align-items: center; padding-left: clamp(4px,4cqi,30px); text-align: left }
+#journal-e10 .item svg { width: clamp(41px,11cqi,70px); height: clamp(30px,6.35cqi,40px); flex-shrink: 0; overflow: visible }
+#journal-e10 .num { font: clamp(13px,2.8cqi,17px)/1.1 Georgia,serif; letter-spacing: .09em; word-spacing: .14em }
+#journal-e10 .code { position: relative; background: color-mix(in srgb,var(--glaze) 55%,var(--sheet)); color: var(--red) }
+#journal-e10 .oval { position: absolute; width: 88%; height: 102%; left: 6%; top: -1%; overflow: visible; pointer-events: none }
+#journal-e10 .oval path { stroke: var(--red); stroke-width: 1.6; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; animation: e10mark .5s ease-out both }
+@keyframes e10mark { from { stroke-dashoffset: 1 }to { stroke-dashoffset: 0 } }
+#journal-e10 .total { color: var(--blue); font-size: 15px; letter-spacing: .14em }
+#journal-e10 .label { margin: 8px 1px 12px; display: flex; align-items: center; justify-content: space-between; font: 13px/1.5 var(--serif); color: var(--muted) }
+#journal-e10 .label b { color: var(--red); font: 14px var(--serif) }
+#journal-e10 .experiments { display: flex; gap: 8px }
+@container (max-width:460px) {
+  #journal-e10 .clip { left: 5%; width: 19px; height: 42px }
+  #journal-e10 table { font-size: 14px }
+  #journal-e10 .item { padding-left: 1.7cqi; gap: 1cqi }
+  #journal-e10 .num { letter-spacing: .025em; word-spacing: .04em }
+  #journal-e10 .item svg { width: clamp(33px,12.5cqi,52px) }
+  #journal-e10 thead th { font-size: 13px; letter-spacing: 0 }
+  #journal-e10 .label { font-size: 12px }
+  #journal-e10 .total { font-size: 14px }
+  #journal-e10 output { font-size: 14px; text-align: left; min-height: 3.5em }
+}
+@container (max-width:317px) {
+  #journal-e10 .item span { font-size: clamp(12px,4.3cqi,13.5px) }
+  #journal-e10 .num { font-size: 12px }
+  #journal-e10 thead th b { margin-right: .25em; font-size: 14px }
+  #journal-e10 .clip { left: 4% }
+}
+@media (prefers-reduced-motion:reduce) { #journal-e10 .oval path { animation: none } }
+
+/* The two sheets share a row height, including the empty space for the new nut. */
+#journal-vlookup .papers { display: grid; grid-template-columns: 43% 13% 44%; margin: 22px 4px 23px 0; --rh: 40px; --cap: 47px }
+#journal-vlookup .page { position: relative; background: var(--sheet); border: 1px solid var(--line); box-shadow: 2px 3px 0 color-mix(in srgb,var(--ink) 9%,var(--paper)); padding: 0 clamp(6px,2.35cqi,17px) 7px; min-width: 0 }
+#journal-vlookup .head { display: flex; align-items: center; height: var(--cap); gap: .5em; font-size: 17px; letter-spacing: .08em; border-bottom: 1px solid var(--blue); white-space: nowrap }
+#journal-vlookup .head small { font-size: 13px; color: var(--muted) }
+#journal-vlookup .item-stamp { position: absolute; right: 6%; top: 9px; border: 1.4px solid var(--red); border-radius: 3px; padding: 1px 6px; color: var(--red); box-shadow: inset 0 0 0 1.7px var(--sheet),inset 0 0 0 2.5px var(--red); font: 16px/1.58 var(--serif); letter-spacing: .12em; transform: rotate(-7deg) }
+#journal-vlookup .lookup-row { height: calc(var(--rh) * 2); display: flex; align-items: center; position: relative; gap: clamp(6px,2cqi,16px) }
+#journal-vlookup .lookup-row+.lookup-row { border-top: 1px dashed var(--line) }
+#journal-vlookup .lookup-row svg { display: block; width: min(44%,105px); height: 65px; flex: none; overflow: visible }
+#journal-vlookup .lookup-row span { white-space: nowrap }
+#journal-vlookup .part { font-size: 16px }
+#journal-vlookup .ref { font: 14px/1.5 Georgia,var(--serif); color: var(--muted); letter-spacing: .045em }
+#journal-vlookup .copy { display: grid; grid-template-columns: 34% 1fr; align-items: center; position: relative; height: var(--rh); gap: 4%; border-bottom: 1px solid var(--line); white-space: nowrap }
+#journal-vlookup .copy:last-child { border-bottom-color: transparent }
+#journal-vlookup .copy .ref { padding-left: .45em }
+#journal-vlookup .lookup-row .ref { display: block }
+#journal-vlookup .match .ref { color: var(--red); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px }
+#journal-vlookup .matching { display: inline-block; background: linear-gradient(176deg,transparent 8%,color-mix(in srgb,var(--glaze) 85%,transparent) 12% 86%,transparent 91%); padding: 0 .15em }
+#journal-vlookup .change { color: var(--red); font-weight: 500; text-decoration: underline; text-underline-offset: .15em }
+#journal-vlookup .trace { position: relative; height: 100% }
+#journal-vlookup .trace svg { position: absolute; overflow: visible; inset: 0; width: 100%; height: 100%; color: var(--red) }
+#journal-vlookup .lookup-row [data-spring] { display: block }
+#journal-vlookup .lookup-row[data-spare]::before { content: ""; height: 1px; position: absolute; left: 0; right: 0; top: 50%; background: var(--line) }
+#journal-vlookup .lookup-row[data-spare]>* { visibility: hidden }
+#journal-vlookup .lookup-row[data-spare][aria-hidden="false"]>* { visibility: visible; color: var(--red) }
+#journal-vlookup .lookup-row[data-spare][aria-hidden="false"]::before { display: none }
+#journal-vlookup .lookup-row[data-spare][aria-hidden="false"] .ref { color: var(--red) }
+#journal-vlookup .experiments { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px }
+@container (max-width:545px) {
+  #journal-vlookup .papers { --rh: 46px; --cap: 44px; grid-template-columns: 40% 12% 48% }
+  #journal-vlookup .lookup-row { justify-content: center; flex-direction: column; gap: 0; text-align: center; line-height: 1.3 }
+  #journal-vlookup .lookup-row svg { height: 41px; width: 74px }
+  #journal-vlookup .lookup-row .ref { font-size: 13px; line-height: 1.35 }
+  #journal-vlookup .part { font-size: 14px }
+  #journal-vlookup .head { font-size: 15px; letter-spacing: .03em; gap: .3em }
+  #journal-vlookup .item-stamp { font-size: 14px; letter-spacing: .04em }
+  #journal-vlookup .copy .ref { padding: 0; font-size: 13px; letter-spacing: 0 }
+  #journal-vlookup .copy { grid-template-columns: 28% 1fr }
+  #journal-vlookup output { text-align: left; min-height: 3.5em; font-size: 14px }
+  #journal-vlookup .experiments { gap: 5px; grid-template-columns: 24% 1fr 1fr }
+  #journal-vlookup button { font-size: 14px; letter-spacing: 0 }
+}
+@container (max-width:355px) {
+  #journal-vlookup .papers { grid-template-columns: 39% 12% 49%; --rh: 47px }
+  #journal-vlookup .copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.4; padding-left: 4px }
+  #journal-vlookup .copy .ref { font-size: 12px; line-height: 1.35 }
+  #journal-vlookup .match .ref { text-underline-offset: 1px }
+  #journal-vlookup .copy .part { font-size: 14px }
+  #journal-vlookup .head { font-size: 14px }
+  #journal-vlookup .head small { font-size: 12px }
+  #journal-vlookup .item-stamp { right: 5%; padding: 1px 4px }
+  #journal-vlookup figcaption { font-size: 15px; letter-spacing: 0; gap: .65em }
+  #journal-vlookup button { font-size: 13px }
+}
+
+
+#journal-vlookup:lang(en) :is(.part, .part span) { white-space: normal;  line-height: 1.18;   }
+#journal-vlookup:lang(en) .head { letter-spacing: normal;   }
+#journal-vlookup:lang(en) .lookup-row svg { width: 38%;   }
+#journal-vlookup:lang(en) .copy { grid-template-columns: 24% 1fr;   }
+#journal-vlookup:lang(en) .copy .ref { padding: 0;   }
+@container (max-width: 545px) {
+  #journal-vlookup:lang(en) .papers { --rh: 51px; }
+  #journal-vlookup:lang(en) .lookup-row svg { width: min(68px, 74%); }
+  #journal-vlookup:lang(en) .head small { display: none; }
+  #journal-vlookup:lang(en) .experiments { grid-template-columns: 1fr 1.2fr 1.2fr; }
+  #journal-vlookup:lang(en) .part { font-size: 13px; }
+  #journal-vlookup:lang(en) .copy { grid-template-columns: 34px 1fr; }
+  #journal-vlookup:lang(en) .copy .ref { font-size: 12px; }
+  #journal-e10:lang(en) .item span { line-height: 1.15; }
+  #journal-e10:lang(en) td { height: 43px; }
+  #journal-e10:lang(en) .total { letter-spacing: normal; }
+}
+@container (max-width: 355px) {
+  #journal-e10:lang(en) .item svg { width: 30px; }
+  #journal-vlookup:lang(en) .item-stamp { font-size: 12px; letter-spacing: normal; }
+  #journal-vlookup:lang(en) .copy { padding-left: 1px; }
+  #journal-vlookup:lang(en) .copy .part { font-size: 13px; }
+}

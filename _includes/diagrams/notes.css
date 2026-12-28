@@ -1,4 +1,4 @@
-/* Pen and paper figures for the three field notes. */
+/* Pen and paper figures for the field notes. */
 .prose > p code { font: .89em/1.6 Consolas, "Microsoft YaHei", monospace; color: #843425; }
 .prose .example-sql { padding: 1.1rem clamp(.5rem, 3vw, 1.4rem); border-left: 2px solid var(--red); }
 .example-sql code { display: block; font: clamp(.74rem, 3.45vw, .94rem)/1.85 Consolas, monospace; }
@@ -194,3 +194,4 @@
 #dual .sheet small{font-size:.78rem}
 #dual figcaption{letter-spacing:0}
 }
+{% if page.slug == 'in-the-original' %}{% include diagrams/workbook.css %}{% endif %}
