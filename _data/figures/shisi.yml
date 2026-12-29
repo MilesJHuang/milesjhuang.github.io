@@ -1,0 +1,153 @@
+zh:
+  airbill:
+    number: 图 01
+    title: 上回那三件货，运费变了吗？
+    actual: 实重
+    volume: 体积重
+    heading: 空运试算单
+    chargeable: 计费重量
+    rate: 每公斤
+    unit_price: 18.50 元
+    by_weight: 按重量算
+    freight: 878.75 元
+    minimum: 最低收费
+    total: 应收运费
+    controls: 试填最低收费
+    options:
+      - id: original
+        label: 原样
+        stamp: 上回
+        minimum: 未设
+        total: ¥ 878.75
+        result: 上回的截图，三件货共 <b>878.75 元</b>。
+      - id: eight
+        label: 填 800 元
+        stamp: 试填
+        minimum: 800.00 元
+        total: ¥ 878.75
+        result: 按重量算更高，仍收 <b>878.75 元</b>。
+      - id: nine
+        label: 填 900 元
+        stamp: 试填
+        minimum: 900.00 元
+        total: ¥ 900.00
+        result: 货还是那三件，运费多了 <b>21.25 元</b>。
+  diary:
+    number: 图 02
+    title: 日记里的两个「我」
+    heading: 十四的日记
+    date_label: 十二月廿九日
+    after_time: "，"
+    pronoun: 我
+    chose: 选了玩 2048。
+    moves: 走了 32 步，
+    scores: 从 20 分到 240 分，
+    gain: 这次加了 220 分。
+    largest: 最后看到的最大方块是 32。
+    limit: 到了约好的步数上限，
+    ellipsis: "……"
+    before_stop: ""
+    stopped: 就停在这里了。
+    alternate: 另一种可能
+    rested: 我选了休息，
+    unopened: 这次没有启动 2048。
+    revisit: 同一天，再来一趟。
+    stamp: 模拟
+    choice: 空闲选择
+    elapsed: 10 分 10 秒
+    rest: 休息
+    play: 玩 2048
+    saved: 最后的存档
+    board: 最后的棋盘，最大方块 32，位于第四行第二列
+    score: 240 分
+    steps: 32 / 32 步
+    zero: 游戏 0 步
+    once: 只问 1 回
+    controls: 翻看两个「我」和另一种可能
+    options:
+      - id: play
+        label: 我选了玩
+        result: 玩，还是休息？这回是<b>十四选的</b>。
+      - id: stop
+        label: 我停下了
+        result: 第三十二步停下，是<b>程序定的</b>。
+      - id: rest
+        label: 假如休息
+        result: 游戏没打开。这一天，<b>只许问一回</b>。
+
+en:
+  airbill:
+    number: Fig. 1
+    title: Same three packages. Does the price change?
+    actual: Actual weight
+    volume: Volumetric weight
+    heading: Air freight
+    chargeable: Chargeable weight
+    rate: Rate per kg
+    unit_price: ¥18.50
+    by_weight: By weight
+    freight: ¥878.75
+    minimum: Minimum charge
+    total: Freight due
+    controls: Try a minimum charge
+    options:
+      - id: original
+        label: Original
+        stamp: Original
+        minimum: None
+        total: ¥878.75
+        result: The screenshot showed <b>¥878.75</b> for all three packages.
+      - id: eight
+        label: Set ¥800
+        stamp: Trial
+        minimum: ¥800.00
+        total: ¥878.75
+        result: The charge by weight is higher. The bill stays at <b>¥878.75</b>.
+      - id: nine
+        label: Set ¥900
+        stamp: Trial
+        minimum: ¥900.00
+        total: ¥900.00
+        result: The same three packages now cost <b>¥21.25 more</b>.
+  diary:
+    number: Fig. 2
+    title: The two “I”s in Shisi’s diary
+    heading: Shisi’s diary
+    date_label: December 29
+    after_time: ". "
+    pronoun: I
+    chose: " chose to play 2048."
+    moves: "Went from 20 points "
+    scores: "to 240 in 32 moves, "
+    gain: a gain of 220.
+    largest: Biggest tile at the end was a 32.
+    limit: "Reached the agreed move limit, "
+    ellipsis: "…"
+    before_stop: "so "
+    stopped: " stopped there."
+    alternate: What if…
+    rested: I chose to rest.
+    unopened: No game today.
+    revisit: Later that same day…
+    stamp: Simulation
+    choice: Free time
+    elapsed: 10 min 10 sec
+    rest: Rest
+    play: Play 2048
+    saved: Last save
+    board: The largest tile on the final board is 32, in the second column of the bottom row.
+    score: 240 points
+    steps: 32 / 32 moves
+    zero: 0 moves
+    once: Asked once
+    controls: Explore the two uses of “I” and the alternative
+    options:
+      - id: play
+        label: I chose
+        result: Play or rest? <b>Shisi chose</b> to play.
+      - id: stop
+        label: I stopped
+        result: <b>The program</b> set the limit at 32 moves.
+      - id: rest
+        label: If she rests
+        result: The game stays closed. The program asks <b>only once that day</b>.

@@ -1,0 +1,114 @@
+{% assign language = page.lang | default: 'zh' | slice: 0, 2 %}
+{% assign words = site.data.figures.shisi[language].diary %}
+<figure class="sketch shisi" id="shisi-diary" data-view="{{ words.options[0].id }}">
+  <figcaption><span>{{ words.number }}</span>{{ words.title }}</figcaption>
+  <div class="sd-desk">
+    <div class="sd-page">
+      <div class="sd-ribbon" aria-hidden="true"></div>
+      <div class="sd-head">
+        <span data-for="play stop">{{ words.heading }}</span>
+        <small data-for="play stop">{{ words.date_label }}</small>
+        <span data-for="rest" hidden>{{ words.alternate }}</span>
+      </div>
+      <div class="sd-lines">
+        <div class="sd-entry" data-for="play stop">
+          <span class="sd-hour">16:14<span>{{ words.after_time }}</span></span><span class="sd-choice"><em>{{ words.pronoun }}<svg viewBox="0 0 32 34" aria-hidden="true"><path pathLength="1" d="M19 3C-1 2-4 30 14 31 35 32 35-1 14 3"/></svg></em>{{ words.chose }}</span><br>
+          {{ words.moves }}<br class="sd-break">{{ words.scores }}<br>
+          {{ words.gain }}<br>
+          <span class="sd-detail">{{ words.largest }}<br>{{ words.limit }}<br></span>
+          <span class="sd-omit">{{ words.ellipsis }}<br></span>
+          <span class="sd-stop">{{ words.before_stop }}<em>{{ words.pronoun }}<svg viewBox="0 0 32 34" aria-hidden="true"><path pathLength="1" d="M18 4C0 0-5 27 12 31 32 36 38 1 13 3"/></svg></em>{{ words.stopped }}</span>
+        </div>
+        <div class="sd-test" data-for="rest" hidden>
+          {{ words.rested }}<br>{{ words.unopened }}
+          <div class="sd-note">{{ words.revisit }}</div>
+          <div class="sd-teststamp">{{ words.stamp }}</div>
+        </div>
+      </div>
+      <svg class="sd-coast" viewBox="0 0 132 51" aria-hidden="true" fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 41q10 2 21 0t21 0 20 0 24 0 23 0 17 0m-110 5h14m4 0h20m33 0h30M61 48h17M3 36h26m62 0h36"/>
+        <path d="M46 35 66 36 99 33 92 40H53Z" fill="var(--blue)"/>
+        <path d="M73 34 72 2M69 7Q65 26 51 31L69 32ZM76 10Q83 26 94 30L76 31Z" fill="var(--sheet)"/>
+        <path d="M72 3 84 5 72 8Z" stroke="var(--red)" fill="var(--red)"/>
+        <path d="M9 26q4-3 9 1 3-5 8-3m3-10q5-3 9 2 2-5 6-5m-6 12q3-2 6 1 2-4 6-3m51 3q4-3 8 0 4-4 7-4"/>
+      </svg>
+    </div>
+    <svg class="sd-pencil" viewBox="0 0 28 245" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M6 211 14 242 22 211 22 11Q22 3 14 3T6 11Z" stroke="var(--ink)" fill="var(--sd-wood)" stroke-width="1"/>
+      <path d="M6 211 10 207 14 212 18 207 22 211V24H6Z" fill="var(--red)" stroke="var(--ink)" stroke-width=".8"/>
+      <path d="M9 205V25" stroke="var(--sd-wood)" stroke-width="2"/>
+      <path d="M17 205V25" stroke="var(--ink)" stroke-width="1"/>
+      <path d="M6 11Q6 3 14 3T22 11Z" fill="var(--red)"/>
+      <path d="M6 11H22V25H6Z" stroke="var(--ink)" fill="var(--sd-wood)"/>
+      <path d="M7 14H21M7 21H21" stroke="var(--ink)"/>
+      <path d="M11 230 14 242 17 230Z" fill="var(--red)"/>
+    </svg>
+    <div class="sd-phone">
+      <div class="sd-screen">
+        <div class="sd-bar" aria-hidden="true">
+          <svg width="18" height="9" viewBox="0 0 18 9"><path d="M1 9V7H3V9ZM5 9V5H7V9ZM9 9V3H11V9ZM13 9V1H15V9Z" fill="currentColor"/></svg>
+          <i></i>
+          <svg width="17" height="9" viewBox="0 0 17 9"><rect x="1" y="1" width="13" height="7" rx="1.5" stroke="currentColor" fill="none"/><path d="M15 3h1v3h-1ZM3 3h8v3H3Z" fill="currentColor"/></svg>
+        </div>
+        <div class="sd-panel" data-for="play">
+          <div class="sd-label">{{ words.choice }}</div>
+          <svg class="sd-clock" viewBox="0 0 128 112" aria-hidden="true" stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round">
+            <g fill="none" stroke-width="1.6">
+              <path d="M34 88 24 104H36L44 94M94 88 104 104H92L84 94" fill="var(--blue)"/>
+              <path d="M40 18Q44-1 64 4Q86-1 88 18M61 14V8H67V14"/>
+              <path d="M30 29 22 17M98 29 106 17"/>
+              <path d="M12 35Q5 22 20 12Q32 3 44 14ZM116 35Q123 22 108 12Q96 3 84 14Z" fill="var(--red)"/>
+              <path d="M15 25q1-9 16-13M113 25q-1-9-16-13" stroke="var(--sheet)"/>
+            </g>
+            <circle cx="64" cy="57" r="43" fill="var(--sky)" stroke-width="2"/>
+            <circle cx="64" cy="57" r="37.5" fill="var(--sheet)" stroke-width="1.2"/>
+            <g fill="none" stroke-width="2">
+              <path id="sd-tick" d="M64 24v5m0 56v5M31 57h5m56 0h5"/>
+              <use href="#sd-tick" transform="rotate(30 64 57)"/>
+              <use href="#sd-tick" transform="rotate(60 64 57)"/>
+              <path d="M64 57 80 69" stroke-width="4"/><path d="M60 57.5 90 54" stroke="var(--red)" stroke-width="2.7"/>
+            </g>
+            <circle cx="64" cy="57" r="3.25" fill="var(--red)"/>
+          </svg>
+          <div class="sd-elapsed">{{ words.elapsed }}</div>
+          <div class="sd-pick"><i></i>{{ words.rest }}</div>
+          <div class="sd-pick sd-chosen"><i><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8 7 14Q11 6 19 1" stroke="currentColor" fill="none" stroke-width="2.2"/></svg></i>{{ words.play }}</div>
+        </div>
+        <div class="sd-panel" data-for="stop" hidden>
+          <div class="sd-label">{{ words.saved }}</div>
+          <div class="sd-grid" role="img" aria-label="{{ words.board }}">
+            <span>2</span><span></span><span></span><span></span>
+            <span>4</span><span></span><span></span><span></span>
+            <span>8</span><span>2</span><span></span><span></span>
+            <span>16</span><span>32</span><span>16</span><span>2</span>
+          </div>
+          <div class="sd-elapsed">{{ words.score }}</div>
+          <div class="sd-finish">{{ words.steps }}</div>
+        </div>
+        <div class="sd-panel" data-for="rest" hidden>
+          <div class="sd-label">{{ words.rest }}</div>
+          <svg class="sd-night" viewBox="0 0 128 128" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <defs><clipPath id="sd-iris"><circle cx="64" cy="64" r="58"/></clipPath></defs>
+            <g clip-path="url(#sd-iris)">
+              <circle cx="64" cy="64" r="58" fill="var(--ink)"/>
+              <path d="M47 21C28 33 50 58 64 39A19 19 0 1 1 47 21Z" fill="var(--sd-wood)"/>
+              <path d="M19 58h8m-4-4v8m42-37h6m-3-3v6m24 12h7m-3-3v6m-16-4h2m-53-4h1m17 30h1m7-4h2m13-10h2m7-30h1" stroke="var(--sheet)" stroke-width="1.4"/>
+              <path d="M128 96H0L3 79 16 76 40 90 59 85 76 89 109 76Z" fill="var(--blue)"/>
+              <path d="M0 88H128V130H0Z" fill="var(--sky)"/>
+              <path d="M6 94h40m-28 5h12m22-1h19m-42 6h24m13 9h27m-27-9h37m-60 6h12m8-16h57" fill="none" stroke="var(--sheet)"/>
+              <path d="m85 62-61 15 10 4Z" fill="var(--sd-wood)" opacity=".7"/>
+              <path d="M77 89 82 66H91L94 89Z" fill="var(--sheet)"/>
+              <path d="M80 75 92 72 93 78 79 82ZM78 60 86 52 95 60Z" fill="var(--red)"/>
+              <path d="M81 60H92V65H81Z" fill="var(--sd-wood)"/>
+              <path d="M76 67H97M86 52v-4" stroke="var(--sheet)" stroke-width="1.5"/>
+              <path d="m59 94 17-8 16 1 11-7 25 2v11Z" fill="var(--ink)"/>
+            </g>
+          </svg>
+          <div class="sd-elapsed">{{ words.zero }}</div>
+          <div class="sd-finish">{{ words.once }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% include diagrams/shisi-options.html id="shisi-diary" text=words %}
+</figure>

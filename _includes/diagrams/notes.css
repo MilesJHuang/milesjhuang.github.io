@@ -194,4 +194,4 @@
 #dual .sheet small{font-size:.78rem}
 #dual figcaption{letter-spacing:0}
 }
-{% if page.slug == 'in-the-original' %}{% include diagrams/workbook.css %}{% endif %}
+{% if page.slug == 'in-the-original' %}{% include diagrams/workbook.css %}{% elsif page.slug == 'shisi' %}{% include diagrams/shisi.css %}{% endif %}

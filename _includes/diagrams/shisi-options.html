@@ -1,0 +1,29 @@
+<div class="experiments" role="group" aria-label="{{ include.text.controls | escape }}">
+  {% for option in include.text.options %}
+    <button type="button" data-key="{{ option.id }}" aria-pressed="{{ forloop.first }}">{{ option.label }}</button>
+  {% endfor %}
+</div>
+<output aria-live="polite" aria-atomic="true">
+  {% for option in include.text.options %}
+    <span data-for="{{ option.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ option.result }}</span>
+  {% endfor %}
+</output>
+<script type="module">
+  const figure = document.getElementById("{{ include.id }}");
+  const buttons = figure.querySelectorAll("button");
+  const parts = figure.querySelectorAll("[data-for]");
+
+  function select(key) {
+    figure.dataset.view = key;
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.key === key));
+    }
+    for (const part of parts) {
+      part.hidden = !part.dataset.for.split(" ").includes(key);
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => select(button.dataset.key));
+  }
+</script>

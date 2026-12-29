@@ -1,0 +1,158 @@
+/* The air freight slip and the two entries in Shisi's notebook. */
+.shisi {
+  --rule: color-mix(in srgb, var(--blue) 24%, var(--sheet));
+  --edge-color: color-mix(in srgb, var(--blue) 46%, var(--sheet));
+  --sky: color-mix(in srgb, var(--blue) 34%, var(--sheet));
+  --shade: color-mix(in srgb, var(--ink) 11%, var(--sheet));
+  --ochre: #ffad35;
+}
+.shisi figcaption span { white-space: nowrap }
+.shisi .experiments { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.shisi .experiments button { padding-inline: 3px; touch-action: manipulation }
+.shisi output { text-align: center; line-height: 1.7 }
+.shisi output b { white-space: nowrap }
+@container (max-width: 530px) {
+  .shisi figcaption { gap: .72em; font-size: 15px; letter-spacing: .02em }
+  .shisi output { font-size: 14px }
+  .shisi:lang(en) output { min-height: 3.4em; text-wrap: balance }
+}
+
+/* The red pen marks the higher of the two charges. */
+#shisi-airbill {
+  --sa-lid: color-mix(in srgb,var(--ochre) 38%,var(--sheet));
+  --sa-kraft: color-mix(in srgb,var(--ochre) 63%,var(--sheet));
+  --sa-brown: color-mix(in srgb,var(--ink) 25%,var(--sa-kraft));
+  --sa-sun: color-mix(in srgb,var(--ochre) 34%,var(--sheet));
+}
+#shisi-airbill .sa-slip { position: relative; background: var(--sheet); margin: 22px 3px 19px 0; display: grid; grid-template-columns: 47% 53%; box-shadow: 3px 3px var(--shade); border: 1px solid var(--rule); padding: 13px 0 10px }
+#shisi-airbill .sa-slip:before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: repeating-linear-gradient(-57deg,var(--red) 0 9px,transparent 9px 16px,var(--blue) 16px 25px,transparent 25px 32px) }
+#shisi-airbill .sa-illustration { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 10px; border-right: 1px dashed var(--edge-color) }
+#shisi-airbill .sa-port { width: 100%; display: block; max-width: 340px; align-self: center }
+#shisi-airbill .sa-weights { display: grid; grid-template-columns: 1fr 1fr; align-items: center; color: var(--blue); font: 14px/1.6 var(--serif); text-align: center }
+#shisi-airbill .sa-weights div+div { border-left: 1px solid var(--rule) }
+#shisi-airbill .sa-weights strong { display: block; font: 17px/1.4 Georgia,serif; color: var(--ink) }
+#shisi-airbill .sa-statement { align-self: center; padding: 0 clamp(12px,3.7cqi,30px); font: 16px/1.5 var(--serif) }
+#shisi-airbill .sa-head,#shisi-airbill .sa-line,#shisi-airbill .sa-total { display: flex; align-items: center; justify-content: space-between }
+#shisi-airbill .sa-head { height: 48px; font-size: 18px; letter-spacing: .12em; border-bottom: 1px solid var(--blue) }
+#shisi-airbill .sa-seal { display: inline-block; color: var(--red); border: 1px solid; border-radius: 3px; padding: 2px 5px 1px 7px; box-shadow: inset 0 0 0 1.6px var(--sheet),inset 0 0 0 2.45px currentColor; font: 15px/1.6 var(--serif); transform: rotate(-8deg); margin-right: 2px }
+#shisi-airbill .sa-line { height: 38px; border-bottom: 1px solid var(--rule) }
+#shisi-airbill .sa-line > span + span { position: relative }
+#shisi-airbill .sa-min { border-bottom: 1px solid var(--blue) }
+#shisi-airbill .sa-min i { font-style: normal; color: var(--red) }
+#shisi-airbill[data-view="original"] .sa-min i { color: var(--blue); font-size: 14px }
+#shisi-airbill .sa-line svg { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); height: 36px; width: calc(100% + 25px); max-width: none; pointer-events: none }
+#shisi-airbill .sa-line path { stroke: var(--red); stroke-width: 1.55; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1 }
+#shisi-airbill:not([data-view="nine"]) .sa-weight svg,#shisi-airbill[data-view="nine"] .sa-min svg { display: block }
+#shisi-airbill .sa-total { min-height: 48px; letter-spacing: .1em }
+#shisi-airbill .sa-total strong { color: var(--red); font: clamp(22px,4cqi,27px)/1.2 Georgia,serif; letter-spacing: .015em }
+@container (max-width: 500px) {
+  #shisi-airbill .sa-slip { grid-template-columns: 100%; margin: 18px 2px 16px 0; padding: 10px 0 3px }
+  #shisi-airbill .sa-illustration { display: grid; grid-template-columns: minmax(0,1fr) 29%; padding: 2px 9px 7px; align-items: center; border: 0; border-bottom: 1px dashed var(--edge-color) }
+  #shisi-airbill .sa-port { max-width: 221px; justify-self: center }
+  #shisi-airbill .sa-weights { grid-template-columns: auto; font-size: 13px; gap: 4px }
+  #shisi-airbill .sa-weights strong { font-size: 15px }
+  #shisi-airbill .sa-weights div+div { border: 0; border-top: 1px solid var(--rule); padding-top: 4px }
+  #shisi-airbill .sa-statement { padding: 0 6%; font-size: 15px }
+  #shisi-airbill .sa-head { height: 44px; font-size: 16px }
+  #shisi-airbill .sa-line { height: 33px }
+  #shisi-airbill .sa-total { min-height: 42px }
+  #shisi-airbill .sa-line svg { height: 32px }
+  #shisi-airbill .sa-seal { font-size: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #shisi-airbill .sa-line path { animation: sa-ink .45s ease-out both }
+  @keyframes sa-ink { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+}
+
+#shisi-airbill:lang(en) :is(.sa-head,.sa-total) { letter-spacing: normal }
+
+/* Lined notebook with the original entry and a simulated day off. */
+#shisi-diary { --sd-wood: color-mix(in srgb,var(--ochre) 57%,var(--sheet)) }
+#shisi-diary .sd-break { display: none }
+#shisi-diary .sd-desk { display: grid; grid-template-columns: minmax(0,1fr) 12% clamp(121px,24cqi,154px); align-items: center; margin: 25px 4% 26px 2%; position: relative }
+#shisi-diary .sd-page {
+  --lh: clamp(31px,5.35cqi,37px); position: relative;
+  padding: 0 13px 22px clamp(29px,6.5cqi,55px);
+  border: 1px solid var(--rule); border-left: 5px solid var(--blue);
+  background: linear-gradient(90deg,var(--shade),transparent 3.5%),var(--sheet);
+  box-shadow: 1px 2px var(--sheet),2px 3px var(--rule),3px 5px var(--blue),5px 7px var(--shade);
+  border-radius: 1px 6px 6px 1px
+}
+#shisi-diary .sd-page:before { content: ""; position: absolute; left: clamp(17px,4cqi,38px); inset-block: 0; width: 1px; background: color-mix(in srgb,var(--red) 29%,var(--sheet)) }
+#shisi-diary .sd-ribbon { position: absolute; top: -3px; right: 6%; width: clamp(15px,3.5cqi,25px); height: clamp(33px,7cqi,49px); background: var(--red); clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%); border-top: 3px solid var(--ink) }
+#shisi-diary .sd-head { display: flex; align-items: center; height: calc(var(--lh) * 1.65); gap: 7%; font-size: clamp(16px,2.85cqi,19px); letter-spacing: .12em; border-bottom: 1px solid var(--edge-color); white-space: nowrap }
+#shisi-diary .sd-head small { font-size: 13px; letter-spacing: .03em; color: var(--blue) }
+#shisi-diary .sd-lines { position: relative; z-index: 1; font: clamp(14px,2.5cqi,17px)/var(--lh) var(--serif); height: calc(6 * var(--lh)); letter-spacing: .03em; background: repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px) var(--lh)) }
+#shisi-diary .sd-entry { white-space: nowrap }
+#shisi-diary .sd-hour { color: var(--blue); font-variant-numeric: tabular-nums }
+#shisi-diary .sd-omit { display: none }
+#shisi-diary .sd-entry em { display: inline; position: relative; font-style: normal; margin-right: .19em }
+#shisi-diary .sd-entry em svg { display: none; position: absolute; top: 50%; left: 48%; transform: translate(-50%,-50%); width: 1.59em; max-width: none; height: 1.78em; overflow: visible; pointer-events: none }
+#shisi-diary .sd-entry em path { stroke: var(--red); stroke-width: 1.55; stroke-dasharray: 1; fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke }
+#shisi-diary[data-view=play] .sd-choice,#shisi-diary[data-view=stop] .sd-stop { color: var(--red) }
+#shisi-diary[data-view=play] .sd-choice svg,#shisi-diary[data-view=stop] .sd-stop svg { display: block }
+#shisi-diary .sd-test { position: relative }
+#shisi-diary .sd-teststamp { position: absolute; top: calc(4.5 * var(--lh)); left: 2%; transform: rotate(-8deg); border: 1px solid var(--red); color: var(--red); border-radius: 3px; font: 16px/1.65 var(--serif); letter-spacing: .18em; padding: 1px 6px 1px 9px; box-shadow: inset 0 0 0 1.5px var(--sheet),inset 0 0 0 2.35px currentColor }
+#shisi-diary .sd-note { color: var(--red); margin-top: var(--lh) }
+#shisi-diary .sd-coast { position: absolute; width: clamp(78px,17cqi,128px); right: 4%; bottom: 5px }
+#shisi-diary .sd-pencil { width: clamp(16px,4.3cqi,29px); height: auto; justify-self: center; transform: rotate(6deg); filter: drop-shadow(2px 3px 0 var(--shade)) }
+#shisi-diary .sd-phone {
+  width: 100%; aspect-ratio: 1/1.91; position: relative;
+  background: var(--ink); border-radius: 16% / 8.5%; padding: 5%;
+  box-shadow: inset 0 0 0 1px var(--ink),inset 0 0 0 2.5px var(--edge-color),2px 3px 0 var(--blue),5px 6px var(--shade);
+  font: clamp(12px,2.3cqi,15px)/1.5 var(--serif)
+}
+#shisi-diary .sd-phone:before,#shisi-diary .sd-phone:after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: var(--blue) }
+#shisi-diary .sd-phone:before { left: -2px; height: 11%; top: 24%; box-shadow: 0 2.4em 0 var(--blue) }
+#shisi-diary .sd-phone:after { right: -3px; height: 13%; top: 34% }
+#shisi-diary .sd-screen { height: 100%; display: grid; grid-template-rows: 9% 85%; align-content: start; position: relative; background: var(--sheet); overflow: hidden; border-radius: 12% / 6.5% }
+#shisi-diary .sd-screen:after { content: ""; position: absolute; width: 31%; height: 3px; bottom: 3.1%; left: 34.5%; background: var(--ink); border-radius: 2px }
+#shisi-diary .sd-bar { display: flex; justify-content: space-between; align-items: center; padding: 2% 9% 0 }
+#shisi-diary .sd-bar i { width: 22%; height: 4px; background: var(--ink); border-radius: 4px }
+#shisi-diary .sd-bar svg { max-width: 20% }
+#shisi-diary .sd-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; min-height: 0; text-align: center; line-height: 1.35 }
+#shisi-diary .sd-label { color: var(--ink); letter-spacing: .06em }
+#shisi-diary .sd-clock,#shisi-diary .sd-night { display: block; width: 78%; height: auto }
+#shisi-diary .sd-elapsed { font-size: .96em; white-space: nowrap; color: var(--blue) }
+#shisi-diary .sd-pick { width: 79%; text-align: left; display: flex; gap: 8%; align-items: center; white-space: nowrap }
+#shisi-diary .sd-pick i { border: 1px solid var(--edge-color); position: relative; width: 1em; height: 1em; flex: none }
+#shisi-diary .sd-pick svg { position: absolute; left: -6%; bottom: 4%; width: 146%; max-width: none; overflow: visible }
+#shisi-diary .sd-chosen,#shisi-diary .sd-finish { color: var(--red) }
+#shisi-diary .sd-finish { font-size: 1.1em; letter-spacing: .01em; border-top: 1px solid var(--rule); padding-top: 5%; width: 85%; white-space: nowrap }
+#shisi-diary .sd-grid { width: 87%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); background: var(--edge-color); gap: 1px; padding: 1px; font: clamp(12px,2.2cqi,16px)/1 Georgia,serif }
+#shisi-diary .sd-grid span { background: var(--sheet); display: grid; place-items: center }
+#shisi-diary .sd-grid span:nth-child(14) { color: var(--red); background: color-mix(in srgb,var(--sd-wood) 34%,var(--sheet)) }
+@container (max-width: 530px) {
+  #shisi-diary .sd-desk { margin: 20px 6px 24px 0; grid-template-columns: minmax(0,1fr) clamp(98px,32cqi,130px); gap: 6% }
+  #shisi-diary .sd-pencil { display: none }
+  #shisi-diary .sd-page { --lh: clamp(26px,7.4cqi,30px); padding: 0 7px 15px clamp(16px,5.8cqi,28px); border-left-width: 3px }
+  #shisi-diary .sd-page:before { left: clamp(7px,2.8cqi,13px) }
+  #shisi-diary .sd-head { font-size: 15px; letter-spacing: .05em; height: calc(1.48 * var(--lh)) }
+  #shisi-diary .sd-lines { font-size: clamp(13px,3.9cqi,15px); height: calc(7 * var(--lh)); letter-spacing: 0 }
+  #shisi-diary .sd-hour { display: block }
+  #shisi-diary .sd-head small,#shisi-diary .sd-detail,#shisi-diary .sd-hour span { display: none }
+  #shisi-diary .sd-break { display: initial }
+  #shisi-diary .sd-omit { display: inline }
+  #shisi-diary .sd-coast { width: 62px; bottom: 16%; right: 5% }
+  #shisi-diary[data-view=rest] .sd-coast { bottom: 4%; width: 50% }
+  #shisi-diary .sd-note { position: absolute; top: calc(3 * var(--lh)); margin-top: 0; white-space: nowrap }
+  #shisi-diary .sd-teststamp { font-size: 14px; top: calc(4.55 * var(--lh)) }
+  #shisi-diary .sd-phone { font-size: clamp(12px,3.4cqi,14px) }
+  #shisi-diary .sd-pick { gap: 5%; width: 86% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #shisi-diary .sd-entry em path { animation: sd-write .5s ease-out both }
+  @keyframes sd-write { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+}
+
+#shisi-diary:lang(en) :is(.sd-head,.sd-lines,.sd-label,.sd-teststamp) { letter-spacing: normal }
+#shisi-diary:lang(en) .sd-entry em { margin-inline: .32em }
+#shisi-diary:lang(en) .sd-entry em svg { width: 1.12em; height: 1.45em }
+#shisi-diary:lang(en) .sd-finish { font-size: 1em }
+@container (max-width: 365px) {
+  #shisi-diary:lang(en) .sd-desk { gap: 4% }
+  #shisi-diary:lang(en) .sd-lines { font-size: 12.5px }
+  #shisi-diary:lang(en) .sd-note { white-space: normal }
+  #shisi-diary:lang(en) .sd-teststamp { font-size: 12px; top: calc(4.3 * var(--lh)) }
+  #shisi-diary:lang(en) .sd-coast { width: 54px }
+}

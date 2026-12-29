@@ -1,5 +1,6 @@
 ---
 layout: post
+field_notes: true
 lang: en
 english_post: true
 slug: shisi
@@ -47,6 +48,8 @@ I’ve left out the file name, where it lives and even the words “air freight.
 
 The same three packages would do nicely for two more tests. Set the minimum to 800 yuan and the freight should stay the same. Change it to 900 and the bill should come to 900.
 
+{% include diagrams/shisi-airbill.html %}
+
 I’m saving that message for another day. At present, the first thing the software does whenever a job like this comes in is give Shisi a fresh, empty folder.
 
 ## Shisi’s phone
@@ -58,6 +61,8 @@ I had no great hopes of saving time by putting a game on her phone. I told Codex
 This afternoon an entry appeared in Shisi’s diary.
 
 > 16:14. I chose to play 2048. Went from 20 points to 240 in 32 moves, a gain of 220. Biggest tile at the end was a 32. Reached the agreed move limit, so I stopped there.
+
+{% include diagrams/shisi-diary.html %}
 
 The word “I” appears twice in that entry.
 
