@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#12584e">
 <meta name="apple-mobile-web-app-title" content="台球目测">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2312584e'/%3E%3Cpath d='M7 10H33M9 27 20 11 32 29' stroke='%23fff9e8' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='9' cy='27' r='4' fill='%23ffcf62'/%3E%3C/svg%3E">
-<title>台球目测练习 · 击球点、翻袋 K 点与四点交叉</title>
+<title>台球室 · 中式黑八、翻袋 K 点、四点交叉与击球点练习</title>
 <style>
 body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bottom:max(8px,env(safe-area-inset-bottom)); }
 #bank-lab { width:100%; max-width:min(1120px, max(760px, 142vh)); margin:0 auto; color:#172f2c;
@@ -32,7 +32,7 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
 #bank-lab .bl-stats {color:var(--dim);gap:15px;font-size:13px}
 #bank-lab .bl-stats b {margin-left:5px;font-size:17px;font-weight:600;color:var(--pine)}
 #bank-lab .bl-board {display:block;padding:0;width:100%;border-radius:12px;cursor:crosshair;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
-#bank-lab canvas {display:block;width:100%;aspect-ratio:2210 / 1210}
+#bank-lab #bl-canvas {display:block;width:100%;aspect-ratio:2210 / 1210}
 #bank-lab .bl-status {font-size:14px;color:var(--dim)}
 #bank-lab .bl-status strong {color:#113e36;font-size:22px;font-weight:700}
 #bank-lab .bl-status strong small {font-size:14px;font-weight:500}
@@ -46,7 +46,7 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
 #bank-lab .bl-ring {display:block;width:13px;height:13px;border:3px solid #e67558;border-radius:50%}
 #bank-lab .bl-answer {display:block;width:11px;height:11px;border:2px solid #8f6618;background:#ffda71;transform:rotate(45deg);margin:0 2px}
 #bank-lab .bl-aside label {display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:28px}
-#bank-lab input {margin:0;accent-color:var(--pine);width:16px;height:16px}
+#bank-lab input[type=checkbox] {margin:0;accent-color:var(--pine);width:16px;height:16px}
 #bank-lab .bl-aid {margin-left:auto}
 #bank-lab .bl-foot {display:flex;align-items:baseline;justify-content:space-between;gap:6px 18px;margin:13px 4px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
 #bank-lab details {flex:1;min-width:175px}
@@ -151,6 +151,114 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
   #bank-lab.is-contact .bl-stats {grid-row:8}
   #bank-lab.is-contact .bl-foot {grid-row:9}
 }
+#bank-lab .bl-scoreboard { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; }
+#bank-lab .bl-player { display:grid; gap:3px; min-width:0; }
+#bank-lab .bl-player:last-child { justify-items:end; }
+#bank-lab .bl-player-name { display:flex; align-items:center; flex-wrap:wrap; gap:3px 8px; }
+#bank-lab .bl-player:last-child .bl-player-name { flex-direction:row-reverse; }
+#bank-lab .bl-player[data-active=true] b::before { content:""; display:inline-block; border-block:5px solid transparent; border-left:8px solid var(--pine); margin-right:6px; }
+#bank-lab .bl-player b { font-weight:500; }
+#bank-lab .bl-player[data-active=true] b { font-weight:650; }
+#bank-lab .bl-balls { display:flex; align-items:center; gap:3px; min-height:18px; }
+#bank-lab .bl-tag { font-size:.84em; color:var(--dim); }
+#bank-lab .bl-points { text-align:center; line-height:1.18; }
+#bank-lab .bl-points b { display:block; font-size:1.4em; font-weight:600; letter-spacing:.06em; }
+#bank-lab .bl-console { display:grid; gap:10px; }
+#bank-lab .bl-shotbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; min-height:1.5em; }
+#bank-lab .bl-shotbar strong { font-weight:550; }
+#bank-lab .bl-shotbox { display:grid; grid-template-columns:minmax(185px,1fr) auto minmax(98px,.38fr); align-items:center; column-gap:clamp(16px,4cqw,40px); row-gap:8px; }
+#bank-lab .bl-force, #bank-lab .bl-act, #bank-lab .bl-english { display:grid; align-items:center; gap:6px; }
+#bank-lab .bl-english { grid-template-columns:auto minmax(73px,auto); gap:10px; }
+#bank-lab .bl-angles { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 8px; }
+#bank-lab .bl-angles output { min-width:4em; text-align:center; }
+#bank-lab #bl-spin { padding:0; background:none; border:0; display:block; width:104px; height:104px; touch-action:none; border-radius:50%; }
+#bank-lab #bl-disc { width:100%; height:100%; display:block; }
+#bank-lab .bl-contact { display:grid; gap:3px; justify-items:start; }
+#bank-lab .bl-menu { display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--edge); padding-top:7px; gap:6px 12px; flex-wrap:wrap; }
+#bank-lab .bl-reset { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+@container(max-width:575px){
+  #bank-lab .bl-shotbox { grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; }
+  #bank-lab .bl-act { grid-column:1/-1; grid-auto-flow:column; grid-auto-columns:1fr; }
+  #bank-lab .bl-english { gap:6px; }
+}
+@container(max-width:410px){
+  #bank-lab .bl-english { display:flex; flex-direction:column; align-items:center; gap:0; }
+  #bank-lab #bl-spin { width:86px; height:86px; }
+  #bank-lab .bl-contact { display:flex; flex-wrap:wrap; align-items:center; gap:0 4px; justify-content:center; max-width:96px; }
+  #bank-lab .bl-angles { justify-content:flex-start; }
+  #bank-lab #bl-format { display:none; }
+}
+
+/* The games share the table but keep separate controls and storage. */
+#bank-lab:not(.is-eight) .bl-game,
+#bank-lab.is-eight .bl-panel > :is(.bl-meta,.bl-lens,.bl-controls,.bl-aside) { display:none }
+#bank-lab .bl-scoreboard { margin-bottom:10px }
+#bank-lab .bl-console { margin-top:10px; container-type:inline-size; font-size:15px }
+#bank-lab .bl-force { min-width:0 }
+#bank-lab .bl-shotbar { color:var(--pine) }
+#bank-lab .bl-game .text-small { font-size:13px }
+#bank-lab .bl-game .text-muted { color:var(--dim) }
+#bank-lab .bl-game .text-destructive { color:#aa381e }
+#bank-lab .bl-level, #bank-lab .bl-arrows, #bank-lab .bl-vs { display:flex; align-items:center; gap:6px }
+#bank-lab .bl-level { justify-content:space-between; font-weight:550 }
+#bank-lab .bl-vs { cursor:pointer; min-height:44px }
+#bank-lab .bl-game .btn { color:var(--pine); background:#e8f2ee; border-radius:10px; font-size:14px; font-weight:600; min-height:44px; min-width:44px; padding:5px 10px; white-space:nowrap }
+#bank-lab .bl-game .btn-ghost {background:transparent}
+#bank-lab .bl-game .btn-primary { background:var(--pine); color:#fff; font-size:16px }
+#bank-lab .bl-game .btn:not(:disabled):hover { filter:brightness(.94); text-decoration:underline }
+#bank-lab .bl-game button:disabled { opacity:.53 }
+#bank-lab .bl-arrows .btn { font-size:21px; line-height:1 }
+#bank-lab #bl-power { display:block; width:100%; height:34px; accent-color:var(--pine); margin:0; cursor:pointer }
+#bank-lab .bl-english { justify-self:center }
+#bank-lab .bl-balls { min-width:0 }
+#bank-lab .bl-balls .bl-mini { width:clamp(13px,3.7vw,20px); aspect-ratio:1 }
+#bank-lab .bl-act { align-items:stretch }
+#bank-lab.is-eight .bl-board { margin:auto }
+@media(min-width:761px) and (min-height:551px) {
+  #bank-lab.is-eight { max-width:clamp(700px,calc((100dvh - 334px)*1.8264),1120px) }
+}
+@media(max-width:640px) and (max-height:670px) {
+  #bank-lab.is-eight .bl-heading>.bl-row { display:none }
+  #bank-lab.is-eight .bl-heading { margin-block:0 7px }
+  #bank-lab.is-eight .bl-console { margin-top:6px; gap:4px }
+}
+@media(max-width:420px) {
+  #bank-lab .bl-tabs button { font-size:13px; padding:4px 1px }
+  #bank-lab .bl-shotbar { font-size:14px }
+  #bank-lab .bl-player-name { flex-direction:column; align-items:start; gap:0 }
+  #bank-lab .bl-player:last-child .bl-player-name { flex-direction:column; align-items:end }
+  #bank-lab .bl-scoreboard { gap:3px; font-size:14px }
+  #bank-lab .bl-balls { gap:1px }
+  #bank-lab .bl-balls .bl-mini { width:clamp(11px,3.37vw,14px) }
+  #bank-lab .bl-angles output { min-width:3.7em }
+  #bank-lab .bl-arrows { gap:4px }
+  #bank-lab .bl-game .btn-ghost { padding-inline:6px }
+  #bank-lab .bl-menu { gap:4px }
+}
+@media(min-aspect-ratio:13/10) and (max-height:550px) {
+  #bank-lab { grid-template-columns:minmax(0,1fr) 238px }
+  #bank-lab .bl-tabs button { font-size:13px; padding:1px 0; min-width:0; min-height:40px }
+  #bank-lab.is-eight { grid-template-rows:auto auto minmax(0,1fr) auto auto; grid-template-columns:minmax(0,1fr) clamp(238px,30vw,300px) }
+  #bank-lab.is-eight .bl-board { grid-row:1/4; align-self:start; margin:0; max-width:calc((100dvh - 66px - env(safe-area-inset-bottom)) * 1.8264) }
+  #bank-lab.is-eight .bl-scoreboard { grid-column:1; grid-row:4; margin:0 4px; font-size:14px; align-self:start }
+  #bank-lab.is-eight .bl-balls { gap:1px }
+  #bank-lab.is-eight .bl-balls .bl-mini { width:14px }
+  #bank-lab.is-eight .bl-console { margin:0; grid-column:2; grid-row:2/5; align-self:start; gap:4px; font-size:14px }
+  #bank-lab.is-eight .bl-shotbar { font-size:13px; gap:1px 6px }
+  #bank-lab.is-eight .bl-shotbox { grid-template-columns:minmax(0,1fr) 85px; gap:4px }
+  #bank-lab.is-eight .bl-force { gap:0 }
+  #bank-lab.is-eight .bl-contact { flex-direction:row; gap:0 4px; max-width:88px; font-size:12px }
+  #bank-lab.is-eight .bl-angles { gap:0 4px }
+  #bank-lab.is-eight .bl-arrows { gap:2px }
+  #bank-lab.is-eight .bl-arrows .btn { min-width:39px; min-height:40px; padding:0 3px }
+  #bank-lab.is-eight .bl-angles output { min-width:3.6em }
+  #bank-lab.is-eight #bl-spin { width:80px; height:80px }
+  #bank-lab.is-eight .bl-game .btn-ghost { min-height:32px; padding:3px 6px; font-size:13px }
+  #bank-lab.is-eight .bl-menu { padding:0; gap:4px }
+  #bank-lab.is-eight .bl-vs { min-height:38px }
+  #bank-lab.is-eight .bl-foot { grid-row:5 }
+  #bank-lab.is-eight .bl-player-name { gap:1px 4px }
+}
 </style>
 <main id="bank-lab">
   <header class="bl-heading bl-row bl-spread">
@@ -161,15 +269,27 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
         <path d="M9 27 20 11 32 29" fill="none" stroke="#f7f3d9" stroke-width="2.1" stroke-linejoin="round"/>
         <circle cx="9" cy="27" r="4" fill="#ffcf62"/><circle cx="20" cy="11" r="3" fill="#ffcf62"/>
       </svg>
-      <h1>台球目测练习</h1>
+      <h1>台球室</h1>
     </div>
     <div class="bl-tabs" role="group" aria-label="练习模式">
       <button type="button" data-mode="bank" aria-pressed="true">翻袋 K 点</button>
       <button type="button" data-mode="cross" aria-pressed="false">四点交叉</button>
       <button type="button" data-mode="contact" aria-pressed="false">击球点</button>
+      <button type="button" data-mode="eight" aria-pressed="false">中式黑八</button>
     </div>
   </header>
-  <section class="bl-panel" aria-label="练习区">
+  <section class="bl-panel" aria-label="球台">
+    <div class="bl-game bl-scoreboard">
+      <div class="bl-player" id="bl-player0">
+        <div class="bl-player-name"><b id="bl-name0"></b><span class="bl-tag" id="bl-team0"></span></div>
+        <div class="bl-balls" id="bl-balls0"></div>
+      </div>
+      <div class="bl-points"><b id="bl-points">0 ∶ 0</b><span class="text-small text-muted" id="bl-innings"></span></div>
+      <div class="bl-player" id="bl-player1">
+        <div class="bl-player-name"><b id="bl-name1"></b><span class="bl-tag" id="bl-team1"></span></div>
+        <div class="bl-balls" id="bl-balls1"></div>
+      </div>
+    </div>
     <div class="bl-meta bl-row bl-spread">
       <div class="bl-task bl-row" id="bl-task" aria-live="polite">
         <span id="bl-first"></span>
@@ -245,18 +365,65 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
         <label id="bl-route-label" hidden><input id="bl-route" type="checkbox" checked>理想球路</label>
       </div>
     </div>
+    <div class="bl-game bl-console">
+      <div class="bl-shotbar"><strong id="bl-notice" aria-live="polite" aria-atomic="true"></strong><span id="bl-sight" class="text-small"></span></div>
+      <div class="bl-shotbox">
+        <div class="bl-force">
+          <label for="bl-power">
+            <span class="bl-level"><span>力度</span><output id="bl-pct" for="bl-power">92%</output></span>
+            <input type="range" id="bl-power" min="1" max="100" value="92" step="1">
+          </label>
+          <div class="bl-angles">
+            <span>方向</span>
+            <div class="bl-arrows">
+              <button id="bl-minus" type="button" class="btn" aria-label="逆时针微调 0.2 度">↶</button>
+              <output id="bl-degrees">0.0°</output>
+              <button id="bl-plus" type="button" class="btn" aria-label="顺时针微调 0.2 度">↷</button>
+            </div>
+          </div>
+        </div>
+        <div class="bl-english">
+          <button type="button" id="bl-spin" aria-label="母球击点，方向键加塞，回车回中">
+            <canvas id="bl-disc" width="312" height="312">母球击点</canvas>
+          </button>
+          <div class="bl-contact">
+            <span class="text-small text-muted">击点</span>
+            <span id="bl-offset">中杆</span>
+            <button id="bl-center" type="button" class="btn btn-ghost">回中</button>
+          </div>
+        </div>
+        <div class="bl-act">
+          <button class="btn btn-primary" id="bl-fire" type="button">开球</button>
+          <button class="btn" id="bl-place" type="button">摆白球</button>
+        </div>
+      </div>
+      <div class="bl-menu">
+        <label class="bl-vs">
+          <input type="checkbox" id="bl-computer">
+          <span>电脑陪练</span>
+        </label>
+        <span class="text-small text-muted" id="bl-format">同机双人</span>
+        <div class="bl-reset">
+          <button class="btn btn-ghost" id="bl-rack" type="button">重开本局</button>
+          <button class="btn" id="bl-cancel" type="button" hidden>取消</button>
+        </div>
+      </div>
+    </div>
   </section>
   <footer class="bl-foot">
     <details>
-      <summary>练习方法和评分规则</summary>
+      <summary>黑八玩法与练习评分</summary>
+      <p><b>中式黑八</b>　两人轮流操作，或打开电脑陪练。点球台或拖动瞄准，弯箭头每次微调 0.2°。滑动设置力度，在白球上选击点。高杆跟进，低杆回拉，左右塞改变碰库方向。旋转按简化物理模拟。</p>
+      <p>开球要进球或让至少四颗目标球碰库，进球可继续，黑八入袋复位。开球不分组，之后合法击进与首碰球同组的球才定组。先碰本组球，碰球后要有球入袋或碰库。犯规由对手摆白球，开球犯规限线后摆放。</p>
+      <p>清完本组后，下一杆起可以打黑八，无需指定袋口。提前打进黑八、最后一颗本组球与黑八同落、进黑八时犯规，均判负。切换练习会直接结算正在滚动的这一杆。</p>
       <p><b>击球点</b>　金环是目标袋。可点袋口或用菜单固定它，点台面或拖动黄球摆位。放大球与球台的上下左右一致，在球边标出母球应碰到的位置。提交后，粉色虚线是你所选点对应的出球方向，白线通向袋心。</p>
       <p>理想接触点在袋心穿过目标球心的延长线上。只练接触方向，未模拟旋转、摩擦、库边和袋角遮挡。按球心夹角计分，每偏 1° 扣 5 分，取整，最低 0 分。选定袋口后，下一题只换球位。</p>
       <p><b>翻袋 K 点</b>　金环标出目标袋，亮边是本题指定的第一库。沿亮边选点，提交后可以分别查看交叉作图和理想球路。</p>
       <p>球心碰库时离库边一个半径。以这条内缩线为准，分别找出目标球心和袋口中心的垂足，再把每个中心连到对方的垂足。从两线的交点向库边作垂线，就得到 K 点。白色实线表示球心路线。这里按理想等角反弹计算，实战还受力度、旋转和库性影响。</p>
       <p><b>四点交叉</b>　目测 AB 与 CD 的交点。打开过 AB 辅助线的题目仍显示参考分，但不计入统计。</p>
-      <p><b>翻袋和交点评分</b>　满分 100。每偏半个球径扣 25 分，最低 0 分，取最接近的整数。翻袋只看沿库边的距离，四点题看直线距离。三种模式分别统计，近期均分最多取最近 10 题。</p>
+      <p><b>翻袋和交点评分</b>　满分 100。每偏半个球径扣 25 分，最低 0 分，取最接近的整数。翻袋只看沿库边的距离，四点题看直线距离。三种练习分别统计，近期均分最多取最近 10 题。</p>
     </details>
-    <span id="bl-storage">成绩保存在当前浏览器</span>
+    <span id="bl-storage">对局和成绩保存在当前浏览器</span>
   </footer>
 </main>
 <script id="geometry">
@@ -344,6 +511,247 @@ const BankMath=(()=>{
     contactPoint,contactError,contactScore,createContact};
 })();
 </script>
+<script id="eight-core">
+const Eight=(()=>{
+  'use strict';
+  const {W,H,R,pockets,distance}=BankMath, D=2*R, pi=Math.PI;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const group=i=>i&&i!==8?(i<8?1:2):0;
+  const side=(g,t=g.turn)=>!g.side?0:t?3-g.side:g.side;
+  const left=(balls,k)=>balls.reduce((a,b,i)=>b&&i&&group(i)===k?a.concat(i):a,[]);
+  const onBlack=g=>side(g)?!left(g.balls,side(g)).length:!g.balls.some((b,i)=>b&&group(i));
+  const target=(g,i)=>!!i&&(onBlack(g)?i===8:!!group(i)&&(!side(g)||side(g)===group(i)));
+  const heading=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
+  const along=(p,a,t)=>[p[0]+Math.cos(a)*t,p[1]+Math.sin(a)*t];
+  const rad=a=>a*pi/180;
+  function shuffle(a){
+    for(let j=a.length-1;j;j--){
+      const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];
+    }
+    return a;
+  }
+  function start(cpu=false,wins=[0,0],turn=0){
+    const a=shuffle([2,3,4,5,6,7]),b=shuffle([9,10,11,12,13,14,15]);
+    const ids=[1,b.pop(),a.pop(),a.pop(),8,b.pop(),b.pop(),a.pop(),b.pop(),a.pop(),
+      a.pop(),b.pop(),b.pop(),a.pop(),b.pop()];
+    const balls=[[460,500]];
+    for(let row=0,i=0;row<5;row++)for(let j=0;j<=row;j++,i++)
+      balls[ids[i]]=[1500+row*(D+.08)*Math.sqrt(.75),500+(j-row*.5)*(D+.08)];
+    return {balls,turn,cpu,wins,side:0,shots:0,hand:2,placing:false,winner:-1,
+      power:92,angle:0,spin:[0,0],note:'开球',foul:false};
+  }
+  function valid(g){
+    const pt=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+    return !!g&&[0,1].includes(g.turn)&&[-1,0,1].includes(g.winner)&&[0,1,2].includes(g.side)&&
+      Number.isSafeInteger(g.shots)&&g.shots>=0&&[0,1,2].includes(g.hand)&&typeof g.placing==='boolean'&&
+      typeof g.cpu==='boolean'&&typeof g.note==='string'&&g.note.length<180&&
+      pt(g.wins)&&g.wins.every(n=>Number.isSafeInteger(n)&&n>=0)&&pt(g.spin)&&Math.hypot(...g.spin)<=1.00001&&
+      Number.isFinite(g.angle)&&Number.isFinite(g.power)&&g.power>=1&&g.power<=100&&
+      Array.isArray(g.balls)&&g.balls.length===16&&g.balls.every(p=>p===null||pt(p)&&p[0]>=0&&p[0]<=W&&p[1]>=0&&p[1]<=H)&&
+      (g.winner!==-1||!!(g.balls[0]&&g.balls[8]));
+  }
+  function legalSpot(balls,p,zone=1,ignore=0){
+    return p[0]>=R&&p[0]<=(zone===2?500:W-R)&&p[1]>=R&&p[1]<=H-R&&
+      pockets.every((q,i)=>distance(p,q)>(i%3===1?63:76))&&
+      !balls.some((q,i)=>q&&i!==ignore&&distance(p,q)<D+.25);
+  }
+  function spot(balls,zone=1,idx=0){
+    const x=idx?1500:460;
+    for(const sign of [1,-1])for(let j=0;j<W;j+=2){
+      const p=[x+j*sign,500]; if(legalSpot(balls,p,zone,idx))return p;
+    }
+    for(let y=50;y<H;y+=50)for(let j=75;j<W;j+=50)if(legalSpot(balls,[j,y],zone,idx))return [j,y];
+  }
+  // The cue centre traces a ray against object balls expanded by one radius.
+  function ray(balls,angle){
+    const p=balls[0],u=Math.cos(angle),v=Math.sin(angle);
+    let t=Math.min((u<0?R-p[0]:W-R-p[0])/(u||1e-12),(v<0?R-p[1]:H-R-p[1])/(v||1e-12)),id=0;
+    for(let i=1;i<16;i++){
+      const b=balls[i]; if(!b)continue;
+      const x=b[0]-p[0],y=b[1]-p[1],dot=x*u+y*v,off=x*v-y*u;
+      if(dot<=0||Math.abs(off)>=D)continue;
+      const t0=Math.max(0,dot-Math.sqrt(D*D-off*off));
+      if(t0<t){id=i;t=t0}
+    }
+    return {id,p:along(p,angle,t)};
+  }
+  function nearest(g){
+    const p=g.balls[0];let best=Infinity,a=0;
+    for(let i=1;i<16;i++){
+      const q=g.balls[i];if(!q||!target(g,i))continue;
+      const h=heading(p,q),cost=distance(p,q)+(ray(g.balls,h).id===i?0:3000);
+      if(cost<best){best=cost;a=h}
+    }
+    return a;
+  }
+  // u,v are the velocity corresponding to the horizontal roll, s is sidespin times R.
+  function run(g){
+    const dt=1/480,objects=g.balls.map(p=>p&&({x:p[0],y:p[1],vx:0,vy:0,u:0,v:0,s:0}));
+    const cue=objects[0], [sx,sy]=g.spin, speed=(85+6350*(g.power/100)**1.36)*(1-.09*(sx*sx+sy*sy));
+    cue.vx=speed*Math.cos(g.angle);cue.vy=speed*Math.sin(g.angle);
+    cue.u=1.55*sy*cue.vx;cue.v=1.55*sy*cue.vy;cue.s=-1.24*sx*speed;
+    const positions=()=>objects.map(b=>b?[b.x,b.y]:null);
+    const frames=[positions()],sunk=[],cushions=new Set(),falls=[];
+    let elapsed=0;
+    let first=0,rail=false,crossed=false,behind=false;
+    function rebound(b,i,nx,ny){
+      const vn=b.vx*nx+b.vy*ny;
+      if(vn>=0)return;
+      if(first){rail=true;if(i)cushions.add(i)}
+      const slip=-b.vx*ny+b.vy*nx-b.s;
+      const impulse=clamp(-.275*slip,.29*vn,-.29*vn);
+      b.vx-=1.80*vn*nx+impulse*ny;b.vy+=impulse*nx-1.80*vn*ny;
+      b.s=(b.s-2.5*impulse)*.8;
+      b.u*=.50;b.v*=.50;
+    }
+    function edge(b,i){
+      if(b.x>100&&b.x<W-100&&b.y>100&&b.y<H-100)return;
+      const px=b.x<500?0:b.x>1500?W:1000,py=b.y<500?0:H;
+      const dx=b.x-px,dy=b.y-py,mid=px===1000,mouth=mid?65:76;
+      if(dx*dx+dy*dy<(mid?57:68)**2){
+        falls.push({i,at:elapsed,from:[b.x,b.y],to:[px,py]});
+        sunk.push(i);objects[i]=null;return;
+      }
+      // Rounded jaws at the ends of the six cushions.
+      if(Math.abs(dx)<103&&Math.abs(dy)<103){
+        for(let j=0;j<2;j++){
+          const jx=mid?px+(j?mouth:-mouth):px+(j?0:px?-mouth:mouth);
+          const jy=mid||!j?py:py+(py?-mouth:mouth);
+          const x=b.x-jx,y=b.y-jy,d=Math.hypot(x,y);
+          if(d<R&&d>0){
+            b.x=jx+R*x/d;b.y=jy+R*y/d;rebound(b,i,x/d,y/d);
+          }
+        }
+      }
+      if(b.x<R){b.x=R;rebound(b,i,1,0)}
+      else if(b.x>W-R){b.x=W-R;rebound(b,i,-1,0)}
+      if(b.y<R){b.y=R;rebound(b,i,0,1)}
+      else if(b.y>H-R){b.y=H-R;rebound(b,i,0,-1)}
+    }
+    function friction(b){
+      const dx=b.vx-b.u,dy=b.vy-b.v,d=Math.hypot(dx,dy);
+      if(d>.001){
+        const f=Math.min(1/3.5,1960*dt/d);
+        b.vx-=dx*f;b.vy-=dy*f;b.u+=2.5*dx*f;b.v+=2.5*dy*f;
+      }else{
+        const n=Math.hypot(b.vx,b.vy);
+        const k=n<6?0:Math.max(0,1-(262/n+.12)*dt);
+        b.u=b.vx*=k;b.v=b.vy*=k;
+      }
+      b.s=Math.sign(b.s)*Math.max(0,Math.abs(b.s)*(1-.45*dt)-185*dt);
+    }
+    for(let k=0;k<480*16;k++){
+      elapsed=(k+1)/8;
+      let live=false;
+      for(let i=0;i<16;i++){
+        const b=objects[i];if(!b)continue;
+        if(b.vx||b.vy||b.u||b.v){
+          b.x+=b.vx*dt;b.y+=b.vy*dt;
+          if(!i&&b.x>500)crossed=true;
+          edge(b,i);
+        }
+      }
+      for(let i=0;i<16;i++){
+        const a=objects[i];if(!a)continue;
+        for(let j=i+1;j<16;j++){
+          const b=objects[j];if(!b)continue;
+          const x=b.x-a.x,y=b.y-a.y,d2=x*x+y*y;
+          if(d2>=D*D||d2<1e-12)continue;
+          const d=Math.sqrt(d2),nx=x/d,ny=y/d,sep=(D-d+.00001)*.5;
+          a.x-=nx*sep;a.y-=ny*sep;b.x+=nx*sep;b.y+=ny*sep;
+          const vx=a.vx-b.vx,vy=a.vy-b.vy,vn=vx*nx+vy*ny;
+          if(vn<=0)continue;
+          if(!i&&!first){first=j;behind=!crossed&&g.balls[j][0]<=500}
+          const jn=.978*vn,jt=clamp((-vx*ny+vy*nx+a.s+b.s)/7,-.027*jn,.027*jn);
+          const ix=nx*jn-ny*jt,iy=ny*jn+nx*jt;
+          a.vx-=ix;a.vy-=iy;b.vx+=ix;b.vy+=iy;
+          a.s-=2.5*jt;b.s-=2.5*jt;
+        }
+      }
+      for(let i=0;i<16;i++){
+        const b=objects[i];if(!b)continue;
+        if(b.x<R||b.x>W-R||b.y<R||b.y>H-R)edge(b,i);
+        if(!objects[i]||!(b.vx||b.vy||b.u||b.v))continue;
+        friction(b);
+        if(b.vx||b.vy||b.u||b.v)live=true;
+      }
+      if(k%8===7||!live)frames.push(positions());
+      if(!live)break;
+    }
+    return {frames,falls,balls:frames[frames.length-1],sunk,first,behind,rail,rails:cushions.size};
+  }
+  // Legality of the eight is fixed when the cue is struck, before any ball drops.
+  function result(g,s){
+    const opening=g.shots===0, black=s.sunk.includes(8),pots=s.sunk.filter(i=>group(i));
+    const n={...g,balls:s.balls.slice(),shots:g.shots+1,spin:[0,0],hand:0,placing:false,foul:false,
+      power:43,wins:g.wins.slice(),angle:0};
+    const colors=['','全色','花色'];
+    let foul=s.sunk.includes(0)?'白球落袋':!s.first?'未碰到目标球':
+      opening?(!s.sunk.length&&s.rails<4?'开球不足四球碰库':''):
+      g.hand===2&&s.behind?'未过开球线':!target(g,s.first)?'先碰了 '+s.first+' 号球':
+      !s.rail&&!pots.length&&!black?'碰球后无球碰库或入袋':'';
+    if(black&&!opening){
+      const legal=onBlack(g)&&!foul;
+      n.winner=legal?g.turn:1-g.turn;n.wins[n.winner]++;
+      n.note=legal?'黑八入袋':!onBlack(g)?'提前打进黑八':foul+'，黑八同落';
+      return n;
+    }
+    if(black)n.balls[8]=spot(n.balls,1,8);
+    const reset8=black?'黑八复位 · ':'';
+    if(foul){
+      n.turn=1-g.turn;n.foul=true;n.hand=opening?2:1;n.placing=true;
+      n.balls[0]=spot(n.balls,n.hand);
+      n.note=reset8+foul;
+    }else{
+      const chosen=side(g)||group(s.first);
+      const keep=opening?!!s.sunk.length:pots.some(i=>group(i)===chosen);
+      if(!opening&&!g.side&&keep)n.side=g.turn?3-chosen:chosen;
+      if(!keep)n.turn=1-g.turn;
+      n.note=reset8+(pots.length?'进 '+pots.join('、')+' 号 · ':'')+(keep?
+        (n.side&&!g.side?'定'+colors[chosen]+'，继续':'继续击球'):'换人');
+    }
+    n.angle=nearest(n);return n;
+  }
+  // Local opponent tests clear cue-to-ghost and object-to-pocket paths.
+  function plan(g){
+    if(!g.shots)return {...g,angle:0,power:90,placing:false,spin:[0,0]};
+    let best=null;
+    const balls=g.balls.slice();
+    function clear(p,q,skip){
+      const x=q[0]-p[0],y=q[1]-p[1],l=x*x+y*y||1;
+      return balls.every((b,i)=>{
+        if(!b||i===0||i===skip)return true;
+        const t=clamp(((b[0]-p[0])*x+(b[1]-p[1])*y)/l,0,1);
+        return Math.hypot(b[0]-p[0]-x*t,b[1]-p[1]-y*t)>D+.8;
+      });
+    }
+    for(let i=1;i<16;i++){
+      const b=balls[i];if(!b||!target(g,i)||(g.hand===2&&b[0]<=500))continue;
+      for(const p of pockets){
+        const out=heading(b,p),ghost=along(b,out,-D);
+        if(!legalSpot(balls,ghost,1,i)||!clear(b,p,i))continue;
+        const opts=[balls[0]];
+        if(g.hand){
+          for(const len of [290,165,470,800,1190,1500])opts.push(along(ghost,out,-len));
+          if(g.hand===2)for(let y=100;y<H;y+=130)opts.push([470,y]);
+        }
+        for(const q of opts){
+          if(g.hand&&!legalSpot(balls,q,g.hand))continue;
+          const angle=heading(q,ghost),cos=Math.cos(angle-out);
+          if(cos<.36||!clear(q,ghost,i))continue;
+          const cost=distance(q,ghost)+distance(b,p)*1.18+(1-cos)*2350;
+          if(!best||cost<best.cost)best={q,angle,cost,force:clamp(26+cost*.009+(1-cos)*19,30,72)};
+        }
+      }
+    }
+    if(best)balls[0]=best.q;
+    const angle=best?best.angle:nearest(g);
+    return {...g,balls,angle:angle+(Math.random()-.5)*(best ? .010 : .022),
+      power:best?Math.round(best.force):52,spin:[0,0],placing:false};
+  }
+  return {start,valid,ray,rad,group,side,left,onBlack,target,run,result,nearest,legalSpot,along,heading,plan};
+})();
+</script>
 <script>
 (()=>{
   'use strict';
@@ -394,10 +802,19 @@ const BankMath=(()=>{
   }
   let data=load(),drag=null,scale=1;
   const current=()=>data[data.mode],isBank=()=>data.mode==='bank',isContact=()=>data.mode==='contact';
-  if(location.hash==='#contact')data.mode='contact';
+  const matchKeyName='pool-eight-v1';
+  function loadMatch(){
+    try{
+      const prev=JSON.parse(localStorage.getItem(matchKeyName));
+      if(Eight.valid(prev))return prev;
+    }catch{}
+    return Eight.start();
+  }
+  let match=loadMatch(),eightActive=false,spinDrag=null,round=null,aiTimer=0,confirmRack=false;
+  const playing=()=>eightActive;
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(data))}
-    catch{$('storage').textContent='当前浏览器仅在本次页面内保留分数'}
+    try{localStorage.setItem(playing()?matchKeyName:key,JSON.stringify(playing()?match:data))}
+    catch{$('storage').textContent='当前浏览器仅在本次页面内保留对局和成绩'}
   }
 
   // Logical table units stay constant across window sizes and pixel densities.
@@ -558,6 +975,7 @@ const BankMath=(()=>{
     if(cv.width!==fullW*ratio){cv.width=fullW*ratio;cv.height=fullH*ratio}
     c.setTransform(ratio,0,0,ratio,pad*ratio,pad*ratio);
     c.clearRect(-pad,-pad,fullW,fullH);c.lineCap='round';c.lineJoin='round';
+    if(playing()){drawMatch();return}
     if(isContact()){paintContact(s);return}
     if(isBank()){
       table(q);
@@ -599,7 +1017,11 @@ const BankMath=(()=>{
   }
   function render(){
     const s=current(),q=s.q,b=isBank(),hit=isContact();
-    root.classList.toggle('is-contact',hit);
+    root.classList.toggle('is-contact',hit&&!playing());
+    root.classList.toggle('is-eight',playing());
+    const mode=playing()?'eight':data.mode;
+    root.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode)));
+    if(playing()){lens.hidden=true;renderMatch();return}
     $('task').hidden=hit;
     $('pocket-label').hidden=lens.hidden=!hit;
     $('rotate').hidden=!hit||s.done;
@@ -610,7 +1032,6 @@ const BankMath=(()=>{
       $('pocket').disabled=lens.disabled=s.done;
       for(const btn of $('rotate').children)btn.disabled=!s.pick;
     }
-    root.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===data.mode)));
     $('first').textContent=b?'碰'+sides[q.rail]:'AB 与 CD';
     $('second').textContent=b?'进'+names[q.pocket]:'找交点';
     $('total').textContent=s.count;
@@ -732,9 +1153,11 @@ const BankMath=(()=>{
     }
   });
   board.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0||current().done||drag!==null)return;
+    if(!e.isPrimary||e.button!==0||(!playing()&&current().done)||drag!==null)return;
     const p=fromEvent(e);
-    if(isContact()){
+    if(playing()){
+      if(!aimAt(p))return;
+    }else if(isContact()){
       const ball=current().q.ball,d=distance(ball,p);
       const i=pockets.findIndex(pt=>distance(pt,p)<=ui(76,18)&&distance(pt,p)<d);
       if(i>=0){setPocket(i);return}
@@ -749,7 +1172,8 @@ const BankMath=(()=>{
   board.addEventListener('pointermove',e=>{
     if(drag!==e.pointerId)return;
     const p=fromEvent(e);
-    if(isContact())placeBall([p[0]+offset[0],p[1]+offset[1]]);
+    if(playing())aimAt(p);
+    else if(isContact())placeBall([p[0]+offset[0],p[1]+offset[1]]);
     else choose(p);
   });
   function stopDrag(e){
@@ -759,6 +1183,7 @@ const BankMath=(()=>{
     board.addEventListener(type,stopDrag);lens.addEventListener(type,stopDrag);
   }
   board.addEventListener('keydown',e=>{
+    if(playing()){matchKey(e);return}
     const s=current();
     if(isContact()){
       if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat){if(s.done)submit();else lens.focus()}}
@@ -794,15 +1219,25 @@ const BankMath=(()=>{
     });
   }
   $('go').addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
-  root.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
-    if(drag!==null||data.mode===btn.dataset.mode)return;
-    data.mode=btn.dataset.mode;
-    if(!isContact()&&location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);
-    update();
-  }));
-  window.addEventListener('hashchange',()=>{
-    if(location.hash==='#contact'&&drag===null){data.mode='contact';update()}
-  });
+  function changeMode(mode,writeHash=false){
+    if(drag!==null||spinDrag!==null||(!modes.includes(mode)&&mode!=='eight'))return;
+    if(playing()&&mode!=='eight'){
+      clearTimeout(aiTimer);aiTimer=0;confirmRack=false;
+      if(round){cancelAnimationFrame(round.raf);match=round.next;round=null}
+      save();
+    }
+    eightActive=mode==='eight';
+    if(!eightActive)data.mode=mode;
+    if(writeHash){
+      const hash=mode==='contact'||mode==='eight'?'#'+mode:'';
+      if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
+    }
+    render();
+    if(writeHash)save();
+  }
+  const fromHash=()=>location.hash==='#eight'?'eight':location.hash==='#contact'?'contact':data.mode;
+  root.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>changeMode(btn.dataset.mode,true)));
+  window.addEventListener('hashchange',()=>changeMode(fromHash()));
   $('guide').addEventListener('change',()=>{
     const s=current();if(data.mode!=='cross'||s.done)return;
     s.guide=$('guide').checked;s.assisted||=s.guide;update();
@@ -810,8 +1245,319 @@ const BankMath=(()=>{
   for(const id of ['x','route'])$(id).addEventListener('change',()=>{
     data[id]=$(id).checked;update();
   });
+  const E=Eight, game=()=>match, cpu=g=>g.cpu&&g.turn===1&&g.winner<0;
+  const locked=()=>!!round||cpu(game())||game().winner>=0;
+  const player=(g,t=g.turn)=>g.cpu?(t?'电脑':'你'):'玩家 '+(t+1);
+  const hues=['#fffaf0','#ffbe19','#1951bc','#ee4232','#813ab9','#ff7c12','#158051','#962743','#14161c'];
+  const sprites=Array.from({length:16},(_,i)=>{
+    const b=document.createElement('canvas');b.width=b.height=144;
+    const ctx=b.getContext('2d'),color=hues[i>8?i-8:i];
+    ctx.translate(72,72);
+    ctx.beginPath();ctx.arc(0,0,70,0,Math.PI*2);ctx.clip();
+    ctx.fillStyle=i>8?'#fffbef':color;ctx.fillRect(-72,-72,144,144);
+    if(i>8){
+      ctx.save();ctx.rotate(-.32);ctx.fillStyle=color;ctx.fillRect(-72,-36,144,72);ctx.restore();
+    }
+    const shade=ctx.createRadialGradient(-25,-29,7,-6,-10,84);
+    shade.addColorStop(0,'#ffffff42');shade.addColorStop(.57,'#ffffff00');
+    shade.addColorStop(.83,'#160c141a');shade.addColorStop(1,'#0b0d195c');
+    ctx.fillStyle=shade;ctx.fillRect(-72,-72,144,144);
+    if(i){
+      ctx.beginPath();ctx.arc(0,0,i>8?32:37,0,Math.PI*2);ctx.fillStyle='#fffcf4';ctx.fill();
+      ctx.fillStyle='#10171b';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='bold '+(i>9?43:i===9?52:60)+'px Arial, sans-serif';ctx.fillText(i,0,3);
+    }
+    ctx.beginPath();ctx.ellipse(-34,-40,16,8,-.6,0,Math.PI*2);ctx.fillStyle='#ffffffab';ctx.fill();
+    return b;
+  });
+  function drawBall(p,i){
+    const [x,y]=p;
+    circle([x+2,y+4],R+1.5,'#051d1c80');
+    c.drawImage(sprites[i],x-R-1,y-R-1,diam+2,diam+2);
+    if(i===8)circle(p,R,null,'#ffffff6b',ui(1,.55));
+  }
+  function drawAim(g){
+    const p=g.balls[0],a=g.angle;
+    if(!p)return;
+    if(g.placing){
+      if(g.hand===2)rect(0,0,500,H,0,'#acf7d619');
+      circle(p,ui(39,11),null,gold,ui(3,1.5));
+      for(let i=0;i<4;i++)line(E.along(p,i*Math.PI/2,ui(44,13)),E.along(p,i*Math.PI/2,ui(61,17)),gold,ui(3,1));
+      return;
+    }
+    const hit=E.ray(g.balls,a),q=hit.p,ok=!hit.id||E.target(g,hit.id);
+    const color=ok?'#fffae5e6':pink;
+    line(p,q,'#03342970',ui(6,2.8));
+    line(p,q,color,ui(2.6,1.2),[ui(15,4),ui(11,3)]);
+    circle(q,R,'#ffffff22',color,ui(2.2,1));
+    if(hit.id){
+      const obj=g.balls[hit.id],out=E.heading(q,obj);
+      const end=E.along(obj,out,190),to=E.along(end,out,-23);
+      c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
+      line(obj,end,ok?gold:pink,ui(3.1,1.3));
+      path([E.along(to,out+Math.PI/2,10),end,E.along(to,out-Math.PI/2,10)],ok?gold:pink,null,0,[],true);
+      const deflect=Math.sin(a-out);
+      if(Math.abs(deflect)>.1)line(q,E.along(q,out+Math.sign(deflect)*Math.PI/2,120),mint,ui(2.6,1),[10,11]);
+      c.restore();
+    }
+    drawStick(g,-1);
+  }
+  function drawStick(g,progress){
+    const pull=14+g.power*.65,side=g.spin[0]*R*.57;
+    const gap=progress<0?pull*(1+Math.sin((1+progress)*Math.PI/2)*.58):
+      progress<=1?pull*1.58*(1-progress*progress):120*(progress-1);
+    c.save();c.translate(...g.balls[0]);c.rotate(g.angle);
+    if(progress>1)c.globalAlpha=clamp(2-progress,0,1);
+    c.translate(-Math.sqrt(R*R-side*side)-gap,side);
+    const wood=gradient(c.createLinearGradient(0,-11,0,11),['#60371c','#ffdc9b','#fff1c8','#c68746','#754622']);
+    path([[0,-5],[-840,-14],[-840,14],[0,5]],wood,'#2b2019b0',2,[],true);
+    rect(-805,-14,420,28,3,'#482a23');
+    rect(-714,-14,277,28,2,'#1c2529');
+    for(const x of [-746,-731,-437,-409,-393])rect(x,-14,4,28,0,gold);
+    rect(-42,-5.4,37,10.8,1,iv);rect(-6,-5.6,7,11.2,1,'#62c4ff');
+    c.restore();
+  }
+  function drawMatch(){
+    const g=game(),balls=round?round.frame:g.balls;
+    table({});
+    if(!round&&g.winner<0){
+      if(g.hand===2)line([500,0],[500,H],'#eafff860',ui(2,.85),[13,13]);
+      drawAim(g);
+    }else if(round&&round.stroke<2){
+      drawStick(g,round.stroke);
+    }
+    for(let i=15;i>=0;i--)if(balls[i])drawBall(balls[i],i);
+    if(round)for(const {i,at,from,to} of round.falls){
+      const t=(round.index-at)/7;
+      if(t<0||t>=1||balls[i])continue;
+      c.save();c.translate(from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t);
+      c.scale(1-.64*t,1-.64*t);c.globalAlpha=1-t*t;
+      drawBall([0,0],i);c.restore();
+    }
+    if(!round&&g.winner>=0){
+      const w=ui(720,170),h=ui(182,44);
+      rect((W-w)/2,(H-h)/2,w,h,ui(30,8),'#052d29ed');
+      label(player(g,g.winner)+' 获胜',W/2,H/2,ui(72,18),gold);
+    }
+  }
+  const spinButton=$('spin'),disk=$('disc'),dc=disk.getContext('2d');
+  function spinName([x,y]){
+    const h=Math.abs(x)<.08?'':x<0?'左':'右',v=Math.abs(y)<.08?'':y<0?'低':'高';
+    return h?h+v+'塞':v?v+'杆':'中杆';
+  }
+  function drawSpin(){
+    const [x,y]=game().spin, name=spinName(game().spin);
+    $('offset').textContent=name;
+    spinButton.setAttribute('aria-label','母球击点，'+name+'，方向键调整，回车回中');
+    dc.setTransform(3,0,0,3,156,156);dc.clearRect(-52,-52,104,104);
+    function dot(x,y,r,fill,stroke,w){
+      dc.beginPath();dc.arc(x,y,r,0,Math.PI*2);
+      if(fill){dc.fillStyle=fill;dc.fill()}
+      if(stroke){dc.lineWidth=w;dc.strokeStyle=stroke;dc.stroke()}
+    }
+    const surface=gradient(dc.createRadialGradient(-15,-23,0,-6,-6,58),['#ffffff','#fffcf3','#ede9de','#bbbeb9','#818981']);
+    dot(0,0,49,surface,'#717d7966',1);
+    dot(-18,-28,8,'#ffffffb0');
+    dc.setLineDash([2,3]);dot(0,0,34,null,'#4f625995',1);dc.setLineDash([]);
+    dc.beginPath();dc.moveTo(-34,0);dc.lineTo(34,0);dc.moveTo(0,-34);dc.lineTo(0,34);
+    dc.strokeStyle='#6c7c7477';dc.lineWidth=.85;dc.stroke();
+    dc.font='bold 10px system-ui, sans-serif';dc.textAlign='center';dc.textBaseline='middle';dc.fillStyle='#465951';
+    for(const [s,a,b] of [['高',0,-40],['低',0,40],['左',-40,0],['右',40,0]])dc.fillText(s,a,b);
+    for(let i=0;i<8;i++)dot(23*Math.cos(i*Math.PI/4),23*Math.sin(i*Math.PI/4),1.4,'#75817a');
+    dot(0,0,2,'#55615e');dot(34*x,-34*y,6.4,'#d44937','#ffffff',1.7);
+    dot(34*x,-34*y,1.5,'#fff8ef');
+  }
+  function scoreboard(g){
+    $('points').textContent=g.wins.join(' ∶ ');
+    $('innings').textContent='第 '+(1+g.wins[0]+g.wins[1]-(g.winner>=0?1:0))+' 局';
+    for(let t=0;t<2;t++){
+      $('player'+t).dataset.active=String((g.winner<0?g.turn:g.winner)===t);
+      $('name'+t).textContent=player(g,t);
+      const k=E.side(g,t),remaining=E.left(g.balls,k);
+      $('team'+t).textContent=!k?'未分组':!remaining.length?(g.winner>=0?'已清台':'打黑八'):(k===1?'全色':'花色')+' · '+remaining.length;
+      const host=$('balls'+t);host.replaceChildren();
+      if(!k){
+        host.hidden=true;continue;
+      }
+      host.hidden=false;
+      const ids=remaining.length?remaining:g.balls[8]?[8]:[];
+      for(const i of ids){
+        const b=document.createElement('canvas');b.className='bl-mini';b.width=b.height=72;
+        b.setAttribute('role','img');b.setAttribute('aria-label',i+' 号球');
+        b.getContext('2d').drawImage(sprites[i],0,0,72,72);host.appendChild(b);
+      }
+    }
+  }
+  function readouts(){
+    const g=game(),s=$('sight');
+    s.classList.remove('text-destructive');
+    $('power').value=g.power;$('pct').textContent=g.power+'%';
+    $('degrees').textContent=((Math.round(g.angle*1800/Math.PI)%3600+3600)%3600/10).toFixed(1)+'°';
+    if(round||g.winner>=0){s.textContent='';return}
+    if(g.placing){s.textContent=g.hand===2?'虚线左侧摆白球':'点击空位摆白球';return}
+    const id=E.ray(g.balls,g.angle).id;
+    const wrong=id&&(!E.target(g,id)||(g.hand===2&&g.shots&&g.balls[id][0]<=500));
+    s.classList.toggle('text-destructive',!!wrong);
+    s.textContent=(wrong?'注意先碰球 · ':'')+(id?'瞄准 '+id+' 号球':'瞄准库边');
+  }
+  function renderMatch(){
+    const g=game(),opponent=cpu(g),over=g.winner>=0,who=player(g);
+    if(opponent&&!round&&!aiTimer&&!confirmRack){
+      Object.assign(g,E.plan(g));
+      aiTimer=setTimeout(()=>{
+        aiTimer=0;
+        if(playing()&&cpu(game())&&!round&&!confirmRack)strike();
+      },950);
+    }
+    scoreboard(g);
+    const msg=$('notice');
+    msg.classList.toggle('text-destructive',!!(g.foul&&g.placing&&!opponent));
+    msg.textContent=over?player(g,g.winner)+' 获胜 · '+g.note:round?who+' 出杆中':
+      opponent?'电脑瞄准中 · '+g.note:g.placing?
+      (g.foul?g.note+' · ':'')+who+(g.hand===2?' 线后摆球':' 自由球'):
+      !g.shots?who+' 开球 · 点击球台瞄准':who+' · '+g.note+(E.onBlack(g)?' · 打黑八':'');
+    for(const id of ['power','minus','plus','spin','center'])$(id).disabled=locked()||g.placing;
+    $('fire').textContent=round?'快进':over?'下一局':opponent?'瞄准中':g.placing?'确认摆球':g.shots?'出杆':'开球';
+    $('fire').disabled=opponent&&!round;
+    $('place').hidden=locked()||!g.hand||g.placing;
+    $('computer').checked=g.cpu;$('computer').disabled=!!round||over;
+    $('format').textContent=(g.cpu?'人机对局':'同机双人')+' · '+g.shots+' 杆';
+    $('rack').textContent=confirmRack?'确认重开':'重开本局';
+    $('rack').hidden=over;$('rack').disabled=!!round;$('cancel').hidden=!confirmRack;
+    board.style.cursor=locked()?'default':g.placing?'move':'crosshair';
+    board.setAttribute('aria-label',msg.textContent+'，方向键改变方向或力度，空格出杆');
+    spinButton.style.cursor=spinButton.disabled?'default':'crosshair';
+    readouts();drawSpin();draw();
+  }
+  function finish(){
+    if(!round)return;
+    cancelAnimationFrame(round.raf);
+    match=round.next;round=null;update();
+  }
+  function strike(){
+    const g=game();
+    if(round||g.placing||g.winner>=0||!playing())return;
+    confirmRack=false;
+    const sim=E.run(g);
+    const anim={frame:sim.frames[0],next:E.result(g,sim),raf:0,stroke:-1,falls:sim.falls,index:0};
+    const end=Math.max(sim.frames.length-1,...sim.falls.map(f=>f.at+7));
+    round=anim;
+    renderMatch();
+    const start=performance.now();
+    function tick(now){
+      if(round!==anim)return;
+      const ms=Math.max(0,now-start);
+      anim.stroke=ms<115?ms/115-1:(ms-115)/85;
+      const index=anim.index=Math.max(0,(ms-200)*.076),lo=Math.floor(index);
+      if(index>=end){finish();return}
+      const a=sim.frames[lo]||sim.balls,b=sim.frames[lo+1]||sim.balls,t=index-lo;
+      anim.frame=a.map((p,i)=>p&&b[i]?[p[0]+(b[i][0]-p[0])*t,p[1]+(b[i][1]-p[1])*t]:p);
+      draw();anim.raf=requestAnimationFrame(tick);
+    }
+    anim.raf=requestAnimationFrame(tick);
+  }
+  function action(){
+    const g=game();
+    if(!playing()||drag!==null||spinDrag!==null)return;
+    if(round){finish();return}
+    if(cpu(g))return;
+    if(g.winner>=0){
+      match=E.start(g.cpu,g.wins.slice(),(g.wins[0]+g.wins[1])%2);
+      confirmRack=false;update();return;
+    }
+    if(g.placing){
+      g.placing=false;g.angle=E.nearest(g);
+      if(g.shots)g.note='自由球 · 已摆好白球';
+      update();return;
+    }
+    strike();
+  }
+  function aimAt(p){
+    if(locked())return false;
+    const g=game();
+    if(g.placing){
+      if(!E.legalSpot(g.balls,p,g.hand)){
+        $('sight').textContent=g.hand===2?'请选虚线左侧空位':'该位置不可放球';
+        return true;
+      }
+      g.balls[0]=p;
+    }else{
+      if(distance(g.balls[0],p)<4)return true;
+      g.angle=E.heading(g.balls[0],p);
+    }
+    readouts();draw();return true;
+  }
+  function adjust(degrees,power=0){
+    if(locked()||game().placing)return;
+    const g=game();g.angle=(g.angle+E.rad(degrees))%(2*Math.PI);g.power=clamp(g.power+power,1,100);
+    readouts();draw();save();
+  }
+  function matchKey(e){
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();if(!e.repeat)action();return;
+    }
+    if(locked()||!e.key.startsWith('Arrow'))return;
+    e.preventDefault();
+    const x=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'),y=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+    if(game().placing){
+      const p=game().balls[0],step=e.shiftKey?36:8;
+      aimAt([p[0]+x*step,p[1]+y*step]);save();
+    }else adjust(x*(e.shiftKey?2:.2),-y*(e.shiftKey?10:1));
+  }
+  function setSpin(x,y){
+    const n=Math.hypot(x,y);
+    game().spin=n<.08?[0,0]:[x/Math.max(1,n),y/Math.max(1,n)];
+    drawSpin();
+  }
+  function spinAt(e){
+    const b=disk.getBoundingClientRect();
+    setSpin(((e.clientX-b.left)/b.width-.5)*104/34,(.5-(e.clientY-b.top)/b.height)*104/34);
+  }
+  spinButton.addEventListener('pointerdown',e=>{
+    if(spinButton.disabled||e.button!==0||!e.isPrimary||spinDrag!==null)return;
+    spinDrag=e.pointerId;spinButton.setPointerCapture(spinDrag);spinAt(e);
+  });
+  spinButton.addEventListener('pointermove',e=>{if(spinDrag===e.pointerId)spinAt(e)});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])spinButton.addEventListener(type,e=>{
+    if(spinDrag===e.pointerId){spinDrag=null;save()}
+  });
+  spinButton.addEventListener('keydown',e=>{
+    if(!e.key.startsWith('Arrow'))return;
+    e.preventDefault();
+    const [x,y]=game().spin;
+    setSpin(x+.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),y+.1*((e.key==='ArrowUp')-(e.key==='ArrowDown')));
+    save();
+  });
+  spinButton.addEventListener('click',e=>{if(!e.detail){setSpin(0,0);save()}});
+  $('center').addEventListener('click',()=>{setSpin(0,0);save()});
+  $('power').addEventListener('input',()=>{
+    game().power=$('power').valueAsNumber;readouts();draw();
+  });
+  $('power').addEventListener('change',save);
+  $('minus').addEventListener('click',()=>adjust(-.2));
+  $('plus').addEventListener('click',()=>adjust(.2));
+  $('fire').addEventListener('click',action);
+  $('fire').addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
+  $('place').addEventListener('click',()=>{
+    if(!locked()&&game().hand){game().placing=true;update()}
+  });
+  $('computer').addEventListener('change',()=>{
+    clearTimeout(aiTimer);aiTimer=0;game().cpu=$('computer').checked;
+    confirmRack=false;update();
+  });
+  $('rack').addEventListener('click',()=>{
+    if(round)return;
+    clearTimeout(aiTimer);aiTimer=0;
+    if(!confirmRack){
+      confirmRack=true;renderMatch();return;
+    }
+    const g=game();
+    match=E.start(g.cpu,g.wins.slice(),(g.wins[0]+g.wins[1])%2);
+    confirmRack=false;update();
+  });
+  $('cancel').addEventListener('click',()=>{confirmRack=false;renderMatch()});
   new ResizeObserver(draw).observe(cv);
-  render();
+  changeMode(fromHash());
 })();
 </script>
 </html>
