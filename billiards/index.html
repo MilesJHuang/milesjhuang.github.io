@@ -4,9 +4,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12584e">
-<meta name="apple-mobile-web-app-title" content="翻袋练习">
+<meta name="apple-mobile-web-app-title" content="台球目测">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2312584e'/%3E%3Cpath d='M7 10H33M9 27 20 11 32 29' stroke='%23fff9e8' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='9' cy='27' r='4' fill='%23ffcf62'/%3E%3C/svg%3E">
-<title>翻袋 K 点 · 目测练习</title>
+<title>台球目测练习 · 击球点、翻袋 K 点与四点交叉</title>
 <style>
 body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bottom:max(8px,env(safe-area-inset-bottom)); }
 #bank-lab { width:100%; max-width:min(1120px, max(760px, 142vh)); margin:0 auto; color:#172f2c;
@@ -65,7 +65,7 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
   #bank-lab .bl-status {grid-column:1/-1;min-height:26px}
   #bank-lab .bl-tune {min-width:0;gap:4px}
   #bank-lab .bl-tune button {padding:0 4px}
-  #bank-lab .bl-tune[hidden]+.bl-submit {grid-column:1/-1}
+  #bank-lab .bl-tune[hidden]~.bl-submit {grid-column:1/-1}
 }
 @media(max-width:640px) {
   #bank-lab .bl-heading {gap:11px;margin:6px 3px 12px}
@@ -100,11 +100,56 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
   #bank-lab .bl-status strong {font-size:18px}
   #bank-lab .bl-tune {grid-column:2;grid-row:4;gap:4px}
   #bank-lab .bl-tune button {padding:0 2px}
-  #bank-lab .bl-controls .bl-submit {grid-column:2;grid-row:5;padding:7px 5px;min-height:44px}
+  #bank-lab .bl-controls #bl-go {grid-column:2;grid-row:5;padding:7px 5px;min-height:44px}
   #bank-lab .bl-aside {grid-column:2;grid-row:6;align-content:start;justify-content:center;margin:0;padding:4px 0 0;gap:4px 10px;font-size:13px}
   #bank-lab .bl-aid {margin:0;justify-content:center;gap:10px}
   #bank-lab .bl-stats {grid-column:1/-1;grid-row:7;justify-content:center}
   #bank-lab .bl-foot {grid-column:1/-1;grid-row:8;margin:0 3px}
+}
+#bank-lab .bl-tabs button {min-height:44px}
+#bank-lab .bl-pocket {display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+#bank-lab .bl-pocket select {font:inherit;font-size:16px;min-height:42px;padding:6px 9px;color:var(--pine);font-weight:600;border-radius:9px;background:#edf5f1;border:1px solid var(--edge)}
+#bank-lab .bl-pocket select:disabled {opacity:1;color:var(--dim)}
+#bank-lab .bl-lens {display:block;border-radius:16px;touch-action:none;user-select:none;cursor:crosshair;padding:0;align-self:center;justify-self:center;width:100%;max-width:244px;-webkit-tap-highlight-color:transparent}
+#bank-lab .bl-lens svg {display:block;width:100%}
+#bank-lab .bl-lens:disabled {cursor:default}
+#bank-lab .bl-rotate {display:flex;gap:6px}
+#bank-lab .bl-rotate button {padding:6px 12px;font-size:14px;min-height:44px;border-radius:9px;color:var(--pine);background:#e6f1ed;flex:1;white-space:nowrap}
+#bank-lab .bl-rotate button:active:not(:disabled) {background:var(--pine);color:#fff}
+#bank-lab .bl-rotate button:disabled {background:#f0f3f2;color:#71817d}
+#bank-lab.is-contact .bl-panel {display:grid;grid-template-columns:minmax(0,1fr) min(24%,244px);column-gap:14px;align-items:center}
+#bank-lab.is-contact .bl-meta,#bank-lab.is-contact .bl-aside {grid-column:1/-1}
+#bank-lab.is-contact .bl-controls {grid-column:1/-1;display:flex}
+#bank-lab.is-contact .bl-status {font-size:14px;gap:4px 10px}
+#bank-lab.is-contact .bl-aside {gap:8px 16px}
+#bank-lab .bl-route-key {display:inline-block;width:20px;border-top:2px dashed #c7553b}
+#bank-lab .bl-good-key {display:inline-block;width:20px;border-top:2px solid #12584e}
+@media(max-width:760px){
+  #bank-lab .bl-tabs button {padding:6px 5px}
+  #bank-lab.is-contact .bl-panel {grid-template-columns:minmax(0,1fr) minmax(138px,47%);column-gap:9px}
+  #bank-lab.is-contact .bl-board {grid-column:1/-1;margin-bottom:10px}
+  #bank-lab.is-contact .bl-lens {max-width:190px}
+  #bank-lab.is-contact .bl-controls {grid-column:2;display:flex;align-items:stretch;flex-direction:column;gap:6px;padding:0;min-width:0}
+  #bank-lab.is-contact .bl-controls .bl-status {flex:none;min-width:0;justify-content:center;text-align:center;min-height:42px;line-height:1.4}
+  #bank-lab.is-contact .bl-aside {gap:6px 12px;font-size:13px}
+  #bank-lab .bl-rotate button {padding:5px 3px}
+  #bank-lab .bl-tabs,#bank-lab .bl-tabs button {min-width:0}
+}
+@media(min-aspect-ratio:13/10) and (max-height:550px){
+  #bank-lab .bl-tabs button {padding:4px 1px;font-size:14px;letter-spacing:-.3px}
+  #bank-lab .bl-tabs button:first-child {flex:1.23}
+  #bank-lab.is-contact {grid-template-rows:auto auto auto auto auto auto auto auto auto}
+  #bank-lab.is-contact .bl-panel,#bank-lab.is-contact .bl-meta,#bank-lab.is-contact .bl-controls {display:contents}
+  #bank-lab.is-contact .bl-board {grid-column:1;grid-row:1/6;align-self:center;margin:0;max-width:calc((100dvh - 60px - env(safe-area-inset-bottom)) * 1.8264)}
+  #bank-lab .bl-pocket {grid-column:2;grid-row:2;justify-content:center;font-size:13px;gap:4px}
+  #bank-lab .bl-pocket select {padding:3px 2px;min-height:36px;max-width:156px}
+  #bank-lab.is-contact .bl-lens {grid-column:2;grid-row:3;width:clamp(80px,calc(100dvh - 232px - env(safe-area-inset-bottom)),200px)}
+  #bank-lab .bl-rotate {grid-column:2;grid-row:4}
+  #bank-lab .bl-rotate button {padding:4px}
+  #bank-lab.is-contact .bl-controls .bl-status {grid-column:1;grid-row:6;min-height:26px;align-self:center}
+  #bank-lab.is-contact .bl-aside {grid-column:1/-1;grid-row:7}
+  #bank-lab.is-contact .bl-stats {grid-row:8}
+  #bank-lab.is-contact .bl-foot {grid-row:9}
 }
 </style>
 <main id="bank-lab">
@@ -116,24 +161,61 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
         <path d="M9 27 20 11 32 29" fill="none" stroke="#f7f3d9" stroke-width="2.1" stroke-linejoin="round"/>
         <circle cx="9" cy="27" r="4" fill="#ffcf62"/><circle cx="20" cy="11" r="3" fill="#ffcf62"/>
       </svg>
-      <h1>翻袋 K 点练习</h1>
+      <h1>台球目测练习</h1>
     </div>
     <div class="bl-tabs" role="group" aria-label="练习模式">
       <button type="button" data-mode="bank" aria-pressed="true">翻袋 K 点</button>
       <button type="button" data-mode="cross" aria-pressed="false">四点交叉</button>
+      <button type="button" data-mode="contact" aria-pressed="false">击球点</button>
     </div>
   </header>
   <section class="bl-panel" aria-label="练习区">
     <div class="bl-meta bl-row bl-spread">
-      <div class="bl-task bl-row" aria-live="polite">
+      <div class="bl-task bl-row" id="bl-task" aria-live="polite">
         <span id="bl-first"></span>
         <svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 9H21M14 2L21 9 14 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span id="bl-second"></span>
       </div>
+      <label id="bl-pocket-label" class="bl-pocket" hidden>目标袋
+        <select id="bl-pocket" aria-label="选择固定袋口或每题随机">
+          <option value="">随机</option>
+          <option value="0">左上角袋</option><option value="1">上中袋</option><option value="2">右上角袋</option>
+          <option value="3">左下角袋</option><option value="4">下中袋</option><option value="5">右下角袋</option>
+        </select>
+      </label>
       <div class="bl-stats bl-row"><span>已练<b id="bl-total">0</b></span><span>平均分<b id="bl-average">—</b></span><span>近 10 题<b id="bl-recent">—</b></span></div>
     </div>
     <button type="button" class="bl-board" id="bl-board" aria-label="选择答案，方向键微调，回车提交">
       <canvas id="bl-canvas" width="2210" height="1210">台球翻袋和两线交点练习区</canvas>
+    </button>
+    <button type="button" class="bl-lens" id="bl-lens" hidden aria-label="放大目标球。点球边标记接触点，左右键每次微调半度，回车提交">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <radialGradient id="bl-paint" fx=".29" fy=".22">
+            <stop stop-color="#fffcdb"/><stop offset=".26" stop-color="#ffdf77"/><stop offset=".7" stop-color="#f8bb28"/><stop offset=".9" stop-color="#e79512"/><stop offset="1" stop-color="#ae5611"/>
+          </radialGradient>
+          <linearGradient id="bl-felt" x2="1" y2="1"><stop stop-color="#147363"/><stop offset="1" stop-color="#09443c"/></linearGradient>
+        </defs>
+        <rect width="240" height="240" rx="20" fill="url(#bl-felt)"/>
+        <circle cx="120" cy="120" r="107" fill="none" stroke="#c6e7d9" stroke-dasharray="1.6 7.738" stroke-width="4" opacity=".52"/>
+        <path d="M120 7v13M120 220v13M7 120h13M220 120h13" stroke="#edf6d9" stroke-width="2"/>
+        <ellipse cx="121" cy="127" rx="89" ry="88" fill="#072e28" opacity=".65"/>
+        <circle cx="120" cy="120" r="88" fill="url(#bl-paint)" stroke="#ffde7f" stroke-width="1.3"/>
+        <ellipse cx="82" cy="68" rx="19" ry="7" transform="rotate(-36 82 68)" fill="#fff" opacity=".55"/>
+        <circle cx="120" cy="120" r="34" fill="#fffae5"/>
+        <text x="120" y="135" font-weight="700" font-size="44" fill="#422d18" text-anchor="middle">1</text>
+        <g id="bl-mark" visibility="hidden">
+          <path d="M169 120H225" stroke="#562121" stroke-width="5"/>
+          <path d="M169 120H225" stroke="#ff886f" stroke-width="2.8"/>
+          <circle cx="208" cy="120" r="10" fill="#562121" stroke="#fff2e4" stroke-width="1.8"/>
+          <circle cx="208" cy="120" r="7" stroke="#ff886f" stroke-width="4" fill="none"/>
+        </g>
+        <g id="bl-solution" visibility="hidden">
+          <path d="M155 120H228" stroke="#073e36" stroke-width="5"/>
+          <path d="M155 120H228" stroke="#fff9e8" stroke-width="2.4"/>
+          <path d="M208 112l8 8-8 8-8-8z" fill="#ffdb6b" stroke="#163832" stroke-width="2"/>
+        </g>
+      </svg>
     </button>
     <div class="bl-controls bl-row bl-spread">
       <div class="bl-status bl-row" aria-live="polite" aria-atomic="true">
@@ -145,12 +227,18 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
         <button type="button" data-delta="0,-1">向上</button>
         <button type="button" data-delta="0,1">向下</button>
       </div>
+      <div id="bl-rotate" class="bl-rotate" hidden>
+        <button type="button" data-turn="-0.5" aria-label="逆时针微调 0.5 度">逆时针</button>
+        <button type="button" data-turn="0.5" aria-label="顺时针微调 0.5 度">顺时针</button>
+      </div>
       <button id="bl-go" class="bl-submit" type="button" disabled>提交评分</button>
     </div>
     <div class="bl-aside bl-row">
-      <span class="bl-key"><i class="bl-ring"></i>你的落点</span>
+      <span class="bl-key"><i class="bl-ring"></i><span id="bl-yours">你的落点</span></span>
       <span class="bl-key" id="bl-key"><i class="bl-answer"></i><span id="bl-ans">标准 K 点</span></span>
       <span id="bl-note"></span>
+      <span class="bl-key" id="bl-estimate" hidden><i class="bl-route-key"></i>你的出球方向</span>
+      <span class="bl-key" id="bl-correct" hidden><i class="bl-good-key"></i>进袋方向</span>
       <div class="bl-row bl-aid">
         <label id="bl-guide-label" hidden><input id="bl-guide" type="checkbox">显示 AB 辅助线</label>
         <label id="bl-x-label" hidden><input id="bl-x" type="checkbox" checked>交叉作图</label>
@@ -160,11 +248,13 @@ body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bott
   </section>
   <footer class="bl-foot">
     <details>
-      <summary>怎么看交叉线和分数</summary>
+      <summary>练习方法和评分规则</summary>
+      <p><b>击球点</b>　金环是目标袋。可点袋口或用菜单固定它，点台面或拖动黄球摆位。放大球与球台的上下左右一致，在球边标出母球应碰到的位置。提交后，粉色虚线是你所选点对应的出球方向，白线通向袋心。</p>
+      <p>理想接触点在袋心穿过目标球心的延长线上。只练接触方向，未模拟旋转、摩擦、库边和袋角遮挡。按球心夹角计分，每偏 1° 扣 5 分，取整，最低 0 分。选定袋口后，下一题只换球位。</p>
       <p><b>翻袋 K 点</b>　金环标出目标袋，亮边是本题指定的第一库。沿亮边选点，提交后可以分别查看交叉作图和理想球路。</p>
       <p>球心碰库时离库边一个半径。以这条内缩线为准，分别找出目标球心和袋口中心的垂足，再把每个中心连到对方的垂足。从两线的交点向库边作垂线，就得到 K 点。白色实线表示球心路线。这里按理想等角反弹计算，实战还受力度、旋转和库性影响。</p>
       <p><b>四点交叉</b>　目测 AB 与 CD 的交点。打开过 AB 辅助线的题目仍显示参考分，但不计入统计。</p>
-      <p><b>评分</b>　满分 100。每偏半个球径扣 25 分，最低 0 分，取最接近的整数。翻袋只看沿库边的距离，四点题看直线距离，使用相同比例的球径。两种模式分别统计，近期均分最多取最近 10 题。</p>
+      <p><b>翻袋和交点评分</b>　满分 100。每偏半个球径扣 25 分，最低 0 分，取最接近的整数。翻袋只看沿库边的距离，四点题看直线距离。三种模式分别统计，近期均分最多取最近 10 题。</p>
     </details>
     <span id="bl-storage">成绩保存在当前浏览器</span>
   </footer>
@@ -227,7 +317,31 @@ const BankMath=(()=>{
     return [[215,154],[1770,752],[1280,124],[360,897]];
   }
   const score=d=>Math.max(0,Math.round(100-50*d/(2*R)));
-  return {W,H,R,pockets,rails,distance,crossing,project,bank,usable,createBank,createCross,score};
+  function contactPoint([x,y],pocket){
+    const [px,py]=pockets[pocket],d=Math.hypot(x-px,y-py);
+    return d?[x+R*(x-px)/d,y+R*(y-py)/d]:null;
+  }
+  function contactError([x,y],pocket,[mx,my]){
+    const [px,py]=pockets[pocket],u=x-px,v=y-py,a=mx-x,b=my-y;
+    if(!(a||b)||!(u||v))return null;
+    // Canvas y grows downwards. The signed angle is positive clockwise.
+    return Math.atan2(u*b-v*a,u*a+v*b)*180/Math.PI;
+  }
+  const contactScore=deg=>Math.max(0,Math.round(100-5*Math.abs(deg)+1e-9));
+  function createContact(rng=Math.random,pocket=null){
+    pocket??=Math.floor(rng()*6);
+    const [tx,ty]=pockets[pocket];
+    for(let i=0;i<48;i++){
+      const ball=[90+rng()*(W-180),90+rng()*(H-180)];
+      const dx=Math.abs(ball[0]-tx),dy=Math.abs(ball[1]-ty);
+      if(Math.hypot(dx,dy)<240)continue;
+      if(tx===W/2?dx>dy*1.25:Math.min(dx,dy)<.36*Math.max(dx,dy))continue;
+      return {ball,pocket};
+    }
+    return {ball:[W/2,H/2],pocket};
+  }
+  return {W,H,R,pockets,rails,distance,crossing,project,bank,usable,createBank,createCross,score,
+    contactPoint,contactError,contactScore,createContact};
 })();
 </script>
 <script>
@@ -235,27 +349,35 @@ const BankMath=(()=>{
   'use strict';
   const root=document.getElementById('bank-lab');
   const $=key=>root.querySelector('#bl-'+key);
-  const {W,H,R,pockets,rails,crossing,bank,project,usable,distance,createBank,createCross,score}=BankMath;
+  const {W,H,R,pockets,rails,crossing,bank,project,usable,distance,createBank,createCross,score,
+    contactPoint,contactError,contactScore,createContact}=BankMath;
   const pad=105,fullW=W+2*pad,fullH=H+2*pad,diam=2*R;
   const names=['左上角袋','上中袋','右上角袋','左下角袋','下中袋','右下角袋'];
   const sides={top:'上库',bottom:'下库',left:'左库',right:'右库'};
-  const board=$('board'),cv=$('canvas'),c=cv.getContext('2d');
+  const board=$('board'),cv=$('canvas'),c=cv.getContext('2d'),lens=$('lens');
   const key='pool-sight-v1', clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
   const mean=list=>list.length?(list.reduce((a,b)=>a+b,0)/list.length).toFixed(1):'—';
   const iv='#fff9e8',gold='#ffdb6b',pink='#ff886f',ink='#0d2827',mint='#a9f6eb';
-  const newQuestion=m=>({q:m==='bank'?createBank():createCross(),pick:null,done:false,guide:false,assisted:false});
+  const modes=['bank','cross','contact'];
+  function newQuestion(m,lock=null){
+    const q=m==='contact'?createContact(Math.random,lock):m==='bank'?createBank():createCross();
+    return {q,pick:null,done:false,guide:false,assisted:false};
+  }
   const fresh=m=>({count:0,sum:0,recent:[],...newQuestion(m)});
-  const initial=()=>({v:1,mode:'bank',bank:fresh('bank'),cross:fresh('cross'),x:true,route:true});
+  const initial=()=>({v:1,mode:'bank',bank:fresh('bank'),cross:fresh('cross'),contact:fresh('contact'),x:true,route:true});
   const answerFor=(s,m)=>m==='bank'?bank(s.q.ball,s.q.pocket,s.q.rail).k:crossing(s.q);
   function valid(data){
-    if(!data||data.v!==1||!['bank','cross'].includes(data.mode))return false;
-    for(const m of ['bank','cross']){
+    if(!data||data.v!==1||!modes.includes(data.mode))return false;
+    for(const m of modes){
       const s=data[m],q=s?.q;
       if(!q||!Number.isSafeInteger(s.count)||s.count<0||!Number.isFinite(s.sum)||
          !Array.isArray(s.recent)||s.recent.length>10||!s.recent.every(Number.isFinite)||
          ((s.done||s.pick!==null)&&!point(s.pick)))return false;
-      if(m==='bank'){
+      if(m==='contact'){
+        if(!point(q.ball)||!Number.isInteger(q.pocket)||!pockets[q.pocket]||
+          !contactPoint(q.ball,q.pocket)||(s.pick&&contactError(q.ball,q.pocket,s.pick)===null))return false;
+      }else if(m==='bank'){
         if(!Object.hasOwn(rails,q.rail)||!Number.isInteger(q.pocket)||!pockets[q.pocket]||
            !point(q.ball)||!bank(q.ball,q.pocket,q.rail))return false;
       }else if(!Array.isArray(q)||q.length!==4||!q.every(point)||!crossing(q))return false;
@@ -265,12 +387,14 @@ const BankMath=(()=>{
   function load(){
     try{
       const old=JSON.parse(localStorage.getItem(key));
+      if(old?.v===1&&!old.contact)old.contact=fresh('contact');
       if(valid(old))return old;
     }catch{}
     return initial();
   }
   let data=load(),drag=null,scale=1;
-  const current=()=>data[data.mode],isBank=()=>data.mode==='bank';
+  const current=()=>data[data.mode],isBank=()=>data.mode==='bank',isContact=()=>data.mode==='contact';
+  if(location.hash==='#contact')data.mode='contact';
   function save(){
     try{localStorage.setItem(key,JSON.stringify(data))}
     catch{$('storage').textContent='当前浏览器仅在本次页面内保留分数'}
@@ -394,6 +518,37 @@ const BankMath=(()=>{
       const r=ui(14,3.6);path([[-r,-r*.7],[r,0],[-r,r*.7]],iv,null,0,[],true);c.restore();
     }
   }
+  const angleFrom=(ball,p)=>Math.atan2(p[1]-ball[1],p[0]-ball[0]);
+  const onBall=(ball,a,r=R)=>[ball[0]+r*Math.cos(a),ball[1]+r*Math.sin(a)];
+  function paintContact(s){
+    const {ball:o,pocket}=s.q;
+    const chosen=s.pick?angleFrom(o,s.pick):null;
+    // Only the submitted attempt can reveal the correct point or either path.
+    function marker(id,a){
+      $(id).setAttribute('visibility',a==null?'hidden':'visible');
+      if(a==null)$(id).removeAttribute('transform');
+      else $(id).setAttribute('transform','rotate('+(a*180/Math.PI)+' 120 120)');
+    }
+    marker('mark',chosen);
+    marker('solution',s.done?angleFrom(o,contactPoint(o,pocket)):null);
+    table(s.q);
+    if(s.done){
+      const dest=pockets[pocket],w=ui(3.3,1.4);
+      const dx=-Math.cos(chosen),dy=-Math.sin(chosen);
+      const run=Math.min(dx?(dx>0?W-o[0]:-o[0])/dx:Infinity,dy?(dy>0?H-o[1]:-o[1])/dy:Infinity);
+      line(o,dest,iv,w*1.2);
+      const predicted=[o[0]+run*dx,o[1]+run*dy];
+      line(o,predicted,pink,w,[ui(16,5),ui(12,4)]);
+      circle(predicted,ui(8,2.5),pink,ink,1.4);
+    }
+    ball(o);
+    if(s.pick){
+      const g=ui(R,5);
+      line(onBall(o,chosen,g),onBall(o,chosen,g+ui(25,7)),pink,ui(5,1.8));
+      circle(s.pick,ui(7,2.4),pink,ink,ui(2,.8));
+      if(s.done)diamond(contactPoint(o,pocket),ui(9,3.2),gold,ink,ui(2,.8));
+    }
+  }
   function draw(){
     const s=current(),q=s.q;
     const width=cv.getBoundingClientRect().width;
@@ -403,6 +558,7 @@ const BankMath=(()=>{
     if(cv.width!==fullW*ratio){cv.width=fullW*ratio;cv.height=fullH*ratio}
     c.setTransform(ratio,0,0,ratio,pad*ratio,pad*ratio);
     c.clearRect(-pad,-pad,fullW,fullH);c.lineCap='round';c.lineJoin='round';
+    if(isContact()){paintContact(s);return}
     if(isBank()){
       table(q);
       if(s.done)solution(q,bank(q.ball,q.pocket,q.rail));
@@ -424,16 +580,36 @@ const BankMath=(()=>{
       }
     }
   }
+  function grade(s){
+    if(isContact())return contactScore(contactError(s.q.ball,s.q.pocket,s.pick));
+    return score(distance(s.pick,answerFor(s,data.mode)));
+  }
   function report(s){
+    $('grade').textContent=grade(s)+' 分';
+    if(isContact()){
+      const e=contactError(s.q.ball,s.q.pocket,s.pick);
+      $('tip').textContent=Math.abs(e)<.05?'正中目标':(e>0?'顺时针':'逆时针')+'偏 '+Math.abs(e).toFixed(1)+'°';
+      return;
+    }
     const a=answerFor(s,data.mode),d=distance(s.pick,a);
     const angle=Math.atan2(s.pick[1]-a[1],s.pick[0]-a[0]);
     const side=['右','右下','下','左下','左','左上','上','右上'][(Math.round(angle*4/Math.PI)+8)%8];
     const bias=d<diam*.005?'正中目标':'偏'+side+' '+(d/diam).toFixed(2)+' 个球径';
-    $('grade').textContent=score(d)+' 分';
     $('tip').textContent=bias+(s.assisted?' · 辅助题，不计入均分':'');
   }
   function render(){
-    const s=current(),q=s.q,b=isBank();
+    const s=current(),q=s.q,b=isBank(),hit=isContact();
+    root.classList.toggle('is-contact',hit);
+    $('task').hidden=hit;
+    $('pocket-label').hidden=lens.hidden=!hit;
+    $('rotate').hidden=!hit||s.done;
+    $('estimate').hidden=$('correct').hidden=!hit||!s.done;
+    if(hit){
+      $('pocket').options[0].textContent=s.fixed?'随机换袋':'随机 · '+names[q.pocket];
+      $('pocket').value=s.fixed?String(q.pocket):'';
+      $('pocket').disabled=lens.disabled=s.done;
+      for(const btn of $('rotate').children)btn.disabled=!s.pick;
+    }
     root.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===data.mode)));
     $('first').textContent=b?'碰'+sides[q.rail]:'AB 与 CD';
     $('second').textContent=b?'进'+names[q.pocket]:'找交点';
@@ -444,23 +620,25 @@ const BankMath=(()=>{
     $('go').disabled=!s.pick;
     $('go').textContent=s.done?'下一题':s.assisted?'看参考分':'提交评分';
     $('key').hidden=!s.done;
-    $('ans').textContent=b?'标准 K 点':'实际交点';
-    $('guide-label').hidden=b||s.done;
+    $('yours').textContent=hit?'你的击球点':'你的落点';
+    $('ans').textContent=hit?'正确击球点':b?'标准 K 点':'实际交点';
+    $('guide-label').hidden=b||hit||s.done;
     $('guide').checked=s.guide;
     $('x-label').hidden=$('route-label').hidden=!b||!s.done;
     $('x').checked=data.x;$('route').checked=data.route;
-    $('note').textContent=s.done?'':b?'金环为目标袋':'圆点 A、B　菱形 C、D';
-    $('tune').hidden=s.done;
+    $('note').textContent=s.done?'':hit?'点袋口固定目标，点台面摆球':b?'金环为目标袋':'圆点 A、B　菱形 C、D';
+    $('tune').hidden=hit||s.done;
     for(const btn of $('tune').querySelectorAll('button')){
       const v=btn.dataset.delta.split(',').map(Number);
       btn.hidden=b&&v[rails[q.rail][0]]!==0;
       btn.disabled=!s.pick||s.done;
     }
     if(s.done)report(s);
+    else if(hit)$('tip').textContent=s.pick?'可拖动，每次微调 0.5°':'点放大球边缘作答';
     else if(s.pick)$('tip').textContent='可拖动，微调每次 0.1 个球径';
     else $('tip').textContent=b?'点选金色库边上的 K 点':'点选两条假想连线的交点';
     if(s.assisted&&!s.done)$('tip').textContent+=' · 本题不计入均分';
-    board.setAttribute('aria-label',$('first').textContent+'，'+$('second').textContent+'。'+$('tip').textContent);
+    board.setAttribute('aria-label',hit?'目标袋为'+names[q.pocket]+'，点台面摆球，方向键移动目标球':$('first').textContent+'，'+$('second').textContent+'。'+$('tip').textContent);
     board.style.cursor=s.done?'default':'crosshair';
     draw();
   }
@@ -469,11 +647,11 @@ const BankMath=(()=>{
     const s=current();
     if(!s.pick||drag!==null)return;
     if(s.done){
-      Object.assign(s,newQuestion(data.mode));
+      Object.assign(s,newQuestion(data.mode,s.fixed?s.q.pocket:null));
     }else{
       s.done=true;
       if(!s.assisted){
-        const n=score(distance(s.pick,answerFor(s,data.mode)));
+        const n=grade(s);
         s.count++;s.sum+=n;
         s.recent=s.recent.concat(n).slice(-10);
       }
@@ -481,7 +659,7 @@ const BankMath=(()=>{
     update();
   }
   function choose(p,byKeys=false){
-    const s=current();if(s.done)return false;
+    const s=current();if(s.done||isContact())return false;
     if(isBank()){
       const rail=s.q.rail,[axis,edge]=rails[rail];
       if(Math.abs(p[axis]-edge)>ui(95,24)){
@@ -503,17 +681,95 @@ const BankMath=(()=>{
     const box=cv.getBoundingClientRect();
     return [(e.clientX-box.left)/box.width*fullW-pad,(e.clientY-box.top)/box.height*fullH-pad];
   }
+  let offset=[0,0];
+  function placeBall(p){
+    const s=current();
+    if(!isContact()||s.done)return false;
+    const next=[clamp(p[0],R,W-R),clamp(p[1],R,H-R)];
+    if(!usable(next,R)){
+      $('tip').textContent='请把目标球放在袋口以外的台面上';
+      return false;
+    }
+    if(distance(s.q.ball,next)>.01){s.q.ball=next;s.pick=null}
+    render();return true;
+  }
+  function setPocket(index){
+    const s=current();if(!isContact()||s.done||drag!==null)return;
+    s.fixed=index!==null;
+    const next=index??Math.floor(Math.random()*6);
+    if(s.q.pocket!==next){s.q.pocket=next;s.pick=null}
+    update();
+  }
+  $('pocket').addEventListener('change',e=>setPocket(e.target.value===''?null:Number(e.target.value)));
+  function aim(angle){
+    const s=current();if(!isContact()||s.done)return;
+    s.pick=onBall(s.q.ball,angle);
+    render();
+  }
+  function turn(delta){
+    const s=current();if(!isContact()||s.done||drag!==null)return;
+    aim((s.pick?angleFrom(s.q.ball,s.pick):-Math.PI/2)+delta*Math.PI/180);
+    save();
+  }
+  for(const btn of $('rotate').children)btn.addEventListener('click',()=>turn(Number(btn.dataset.turn)));
+  function aimFrom(e){
+    const r=lens.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    if(Math.hypot(x,y)<r.width*.09)return false;
+    aim(Math.atan2(y,x));return true;
+  }
+  lens.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||drag!==null||current().done)return;
+    if(!aimFrom(e)){$('tip').textContent='请点放大球的边缘';return}
+    drag=e.pointerId;lens.setPointerCapture(drag);
+  });
+  lens.addEventListener('pointermove',e=>{if(drag===e.pointerId)aimFrom(e)});
+  lens.addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+      e.preventDefault();turn((e.shiftKey?5:.5)*(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1));
+    }else if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();if(!e.repeat){if(current().pick)submit();else turn(0)}
+    }
+  });
   board.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0||current().done||drag!==null)return;
-    if(choose(fromEvent(e))){drag=e.pointerId;board.setPointerCapture(e.pointerId)}
+    const p=fromEvent(e);
+    if(isContact()){
+      const ball=current().q.ball,d=distance(ball,p);
+      const i=pockets.findIndex(pt=>distance(pt,p)<=ui(76,18)&&distance(pt,p)<d);
+      if(i>=0){setPocket(i);return}
+      if(d<=ui(R,13))offset=[ball[0]-p[0],ball[1]-p[1]];
+      else{
+        if(p[0]<0||p[0]>W||p[1]<0||p[1]>H||!placeBall(p))return;
+        offset=[0,0];
+      }
+    }else if(!choose(p))return;
+    drag=e.pointerId;board.setPointerCapture(e.pointerId);
   });
-  board.addEventListener('pointermove',e=>{if(drag===e.pointerId)choose(fromEvent(e))});
+  board.addEventListener('pointermove',e=>{
+    if(drag!==e.pointerId)return;
+    const p=fromEvent(e);
+    if(isContact())placeBall([p[0]+offset[0],p[1]+offset[1]]);
+    else choose(p);
+  });
   function stopDrag(e){
     if(drag===e.pointerId){drag=null;save()}
   }
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(type,stopDrag);
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    board.addEventListener(type,stopDrag);lens.addEventListener(type,stopDrag);
+  }
   board.addEventListener('keydown',e=>{
     const s=current();
+    if(isContact()){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat){if(s.done)submit();else lens.focus()}}
+      else if(e.key.startsWith('Arrow')&&!s.done){
+        e.preventDefault();
+        const p=s.q.ball.slice(),i=['ArrowLeft','ArrowRight'].includes(e.key)?0:1;
+        p[i]+=(e.shiftKey?45:4.5)*(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1);
+        if(placeBall(p))save();
+      }
+      return;
+    }
     if(e.key==='Enter'||e.key===' '){
       e.preventDefault();if(e.repeat)return;
       if(s.pick)submit();
@@ -539,10 +795,16 @@ const BankMath=(()=>{
   }
   $('go').addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
   root.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
-    if(drag===null&&data.mode!==btn.dataset.mode){data.mode=btn.dataset.mode;update()}
+    if(drag!==null||data.mode===btn.dataset.mode)return;
+    data.mode=btn.dataset.mode;
+    if(!isContact()&&location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);
+    update();
   }));
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#contact'&&drag===null){data.mode='contact';update()}
+  });
   $('guide').addEventListener('change',()=>{
-    const s=current();if(isBank()||s.done)return;
+    const s=current();if(data.mode!=='cross'||s.done)return;
     s.guide=$('guide').checked;s.assisted||=s.guide;update();
   });
   for(const id of ['x','route'])$(id).addEventListener('change',()=>{
