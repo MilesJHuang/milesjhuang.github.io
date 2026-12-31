@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12584e">
+<meta name="apple-mobile-web-app-title" content="翻袋练习">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2312584e'/%3E%3Cpath d='M7 10H33M9 27 20 11 32 29' stroke='%23fff9e8' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='9' cy='27' r='4' fill='%23ffcf62'/%3E%3C/svg%3E">
+<title>翻袋 K 点 · 目测练习</title>
+<style>
+body { margin:0; background:#f5f5ef; padding:clamp(8px,2.5vw,28px); padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+#bank-lab { width:100%; max-width:min(1120px, max(760px, 142vh)); margin:0 auto; color:#172f2c;
+  font:1rem/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;
+  --pine:#12584e;--dim:#526863;--gold:#e7af43;--edge:#d4dfd9;--paper:#fff; }
+#bank-lab * { box-sizing:border-box }
+#bank-lab [hidden] { display:none!important }
+#bank-lab button { border:none; font:inherit;cursor:pointer;color:inherit;background:transparent;touch-action:manipulation }
+#bank-lab button:focus-visible,#bank-lab summary:focus-visible { outline:3px solid #db891d; outline-offset:3px }
+#bank-lab button:disabled {cursor:default}
+#bank-lab h1 {margin:0; font-size:clamp(19px,3.4vw,25px);line-height:1.3;letter-spacing:.02em;font-weight:680}
+#bank-lab .bl-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#bank-lab .bl-spread { justify-content:space-between }
+#bank-lab .bl-heading { margin:0 0 16px;gap:14px }
+#bank-lab .bl-logo { width:36px; height:36px; flex:none }
+#bank-lab .bl-tabs {display:flex;gap:3px;background:#e3e9e4;border-radius:12px;padding:4px}
+#bank-lab .bl-tabs button {padding:8px 18px;border-radius:9px;font-size:14px;font-weight:550;flex:1;white-space:nowrap}
+#bank-lab .bl-tabs button[aria-pressed=true] {background:var(--pine);color:#fff;box-shadow:0 2px 5px #10332e21}
+#bank-lab .bl-panel {background:var(--paper);border:1px solid var(--edge);border-radius:19px;padding:clamp(8px,1.5vw,18px);box-shadow:0 5px 22px #14392f08}
+#bank-lab .bl-meta {padding:0 4px 12px;gap:6px 14px}
+#bank-lab .bl-task {font-size:clamp(15px,2vw,18px);font-weight:640;gap:9px}
+#bank-lab .bl-task svg {width:21px;color:var(--dim)}
+#bank-lab .bl-stats {color:var(--dim);gap:15px;font-size:13px}
+#bank-lab .bl-stats b {margin-left:5px;font-size:17px;font-weight:600;color:var(--pine)}
+#bank-lab .bl-board {display:block;padding:0;width:100%;border-radius:12px;cursor:crosshair;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
+#bank-lab canvas {display:block;width:100%;aspect-ratio:2210 / 1210}
+#bank-lab .bl-status {font-size:14px;color:var(--dim)}
+#bank-lab .bl-status strong {color:#113e36;font-size:22px;font-weight:700}
+#bank-lab .bl-status strong small {font-size:14px;font-weight:500}
+#bank-lab .bl-submit {padding:11px 28px;min-width:120px;border-radius:10px;color:white;background:var(--pine);font-weight:600}
+#bank-lab .bl-submit:disabled {background:#e5ebe8;color:#657770}
+#bank-lab .bl-submit:not(:disabled):hover {background:#0b443b}
+#bank-lab .bl-controls {padding:12px 3px 0}
+#bank-lab .bl-controls > div:first-child {flex:1;min-width:170px}
+#bank-lab .bl-aside {margin:12px 3px 0;border-top:1px solid var(--edge);padding:10px 0 0;font-size:13px;gap:8px 20px;color:var(--dim)}
+#bank-lab .bl-key {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#bank-lab .bl-ring {display:block;width:13px;height:13px;border:3px solid #e67558;border-radius:50%}
+#bank-lab .bl-answer {display:block;width:11px;height:11px;border:2px solid #8f6618;background:#ffda71;transform:rotate(45deg);margin:0 2px}
+#bank-lab .bl-aside label {display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:28px}
+#bank-lab input {margin:0;accent-color:var(--pine);width:16px;height:16px}
+#bank-lab .bl-aid {margin-left:auto}
+#bank-lab .bl-foot {display:flex;align-items:baseline;justify-content:space-between;gap:6px 18px;margin:13px 4px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+#bank-lab details {flex:1;min-width:175px}
+#bank-lab summary {cursor:pointer;color:var(--pine);font-weight:550;min-height:30px}
+#bank-lab details p {margin:6px 0;max-width:65em;line-height:1.8}
+#bank-lab .bl-tune {display:flex;gap:7px}
+#bank-lab .bl-tune button {color:var(--pine);background:#e9f2ef;border-radius:9px;flex:1;font-size:14px;white-space:nowrap;min-height:44px;padding:0 12px;font-weight:600}
+#bank-lab .bl-tune button:disabled {color:#6b7b77;background:#f0f3f2}
+#bank-lab .bl-tune button:active:not(:disabled) {color:white;background:var(--pine)}
+#bank-lab .bl-submit {min-height:46px}
+#bank-lab .bl-aside {font-size:14px}
+#bank-lab .bl-aside label {min-height:44px}
+#bank-lab .bl-status {overflow-wrap:anywhere}
+@media(max-width:900px) {
+  #bank-lab .bl-controls {display:grid;grid-template-columns:1fr auto}
+  #bank-lab .bl-status {grid-column:1/-1;min-height:26px}
+  #bank-lab .bl-tune {min-width:0;gap:4px}
+  #bank-lab .bl-tune button {padding:0 4px}
+  #bank-lab .bl-tune[hidden]+.bl-submit {grid-column:1/-1}
+}
+@media(max-width:640px) {
+  #bank-lab .bl-heading {gap:11px;margin:6px 3px 12px}
+  #bank-lab .bl-logo {width:29px;height:29px}
+  #bank-lab .bl-tabs {width:100%}
+  #bank-lab .bl-tabs button {min-height:44px}
+  #bank-lab .bl-submit {min-width:100px;padding:11px 17px}
+  #bank-lab .bl-controls {gap:8px}
+  #bank-lab .bl-aside {gap:6px 14px}
+  #bank-lab .bl-aside label {min-height:44px}
+  #bank-lab .bl-aid {margin-left:0}
+  #bank-lab .bl-status {font-size:14px;gap:3px 8px}
+  #bank-lab .bl-meta {padding:3px 3px 9px}
+  #bank-lab .bl-footer {font-size:14px}
+  #bank-lab .bl-submit {padding:10px 12px;min-width:94px}
+  #bank-lab .bl-foot {font-size:14px}
+  #bank-lab .bl-board {border-radius:8px}
+}
+@media(max-width:350px) {
+  #bank-lab .bl-tune,#bank-lab .bl-submit {grid-column:1/-1}
+}
+@media(min-aspect-ratio:13/10) and (max-height:550px) {
+  body {padding:6px max(7px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));-webkit-text-size-adjust:100%}
+  #bank-lab {display:grid;max-width:1240px;grid-template-columns:minmax(0,1fr) 204px;grid-template-rows:auto auto auto auto auto 1fr auto auto;column-gap:10px;row-gap:5px}
+  #bank-lab .bl-heading,#bank-lab .bl-panel,#bank-lab .bl-meta,#bank-lab .bl-controls {display:contents}
+  #bank-lab .bl-heading>.bl-row {display:none}
+  #bank-lab .bl-board {grid-column:1;grid-row:1/7;align-self:start;justify-self:center;max-width:calc((100vh - 14px) * 1.8264);max-width:calc((100dvh - 14px - env(safe-area-inset-bottom)) * 1.8264)}
+  #bank-lab .bl-tabs {grid-column:2;grid-row:1;padding:2px;width:100%}
+  #bank-lab .bl-tabs button {padding:5px 4px;min-height:44px}
+  #bank-lab .bl-task {grid-column:2;grid-row:2;justify-content:center;font-size:15px;gap:5px}
+  #bank-lab .bl-status {grid-column:2;grid-row:3;min-height:34px;justify-content:center;text-align:center;gap:1px 5px;font-size:14px}
+  #bank-lab .bl-status strong {font-size:18px}
+  #bank-lab .bl-tune {grid-column:2;grid-row:4;gap:4px}
+  #bank-lab .bl-tune button {padding:0 2px}
+  #bank-lab .bl-controls .bl-submit {grid-column:2;grid-row:5;padding:7px 5px;min-height:44px}
+  #bank-lab .bl-aside {grid-column:2;grid-row:6;align-content:start;justify-content:center;margin:0;padding:4px 0 0;gap:4px 10px;font-size:13px}
+  #bank-lab .bl-aid {margin:0;justify-content:center;gap:10px}
+  #bank-lab .bl-stats {grid-column:1/-1;grid-row:7;justify-content:center}
+  #bank-lab .bl-foot {grid-column:1/-1;grid-row:8;margin:0 3px}
+}
+</style>
+<main id="bank-lab">
+  <header class="bl-heading bl-row bl-spread">
+    <div class="bl-row">
+      <svg class="bl-logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#12584e"/>
+        <path d="M7 10H33" stroke="#98cdc0" stroke-width="2" stroke-linecap="round"/>
+        <path d="M9 27 20 11 32 29" fill="none" stroke="#f7f3d9" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="9" cy="27" r="4" fill="#ffcf62"/><circle cx="20" cy="11" r="3" fill="#ffcf62"/>
+      </svg>
+      <h1>翻袋 K 点练习</h1>
+    </div>
+    <div class="bl-tabs" role="group" aria-label="练习模式">
+      <button type="button" data-mode="bank" aria-pressed="true">翻袋 K 点</button>
+      <button type="button" data-mode="cross" aria-pressed="false">四点交叉</button>
+    </div>
+  </header>
+  <section class="bl-panel" aria-label="练习区">
+    <div class="bl-meta bl-row bl-spread">
+      <div class="bl-task bl-row" aria-live="polite">
+        <span id="bl-first"></span>
+        <svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 9H21M14 2L21 9 14 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="bl-second"></span>
+      </div>
+      <div class="bl-stats bl-row"><span>已练<b id="bl-total">0</b></span><span>平均分<b id="bl-average">—</b></span><span>近 10 题<b id="bl-recent">—</b></span></div>
+    </div>
+    <button type="button" class="bl-board" id="bl-board" aria-label="选择答案，方向键微调，回车提交">
+      <canvas id="bl-canvas" width="2210" height="1210">台球翻袋和两线交点练习区</canvas>
+    </button>
+    <div class="bl-controls bl-row bl-spread">
+      <div class="bl-status bl-row" aria-live="polite" aria-atomic="true">
+        <strong id="bl-grade" hidden></strong><span id="bl-tip"></span>
+      </div>
+      <div id="bl-tune" class="bl-tune" role="group" aria-label="微调落点，每次移动十分之一个球径">
+        <button type="button" data-delta="-1,0">向左</button>
+        <button type="button" data-delta="1,0">向右</button>
+        <button type="button" data-delta="0,-1">向上</button>
+        <button type="button" data-delta="0,1">向下</button>
+      </div>
+      <button id="bl-go" class="bl-submit" type="button" disabled>提交评分</button>
+    </div>
+    <div class="bl-aside bl-row">
+      <span class="bl-key"><i class="bl-ring"></i>你的落点</span>
+      <span class="bl-key" id="bl-key"><i class="bl-answer"></i><span id="bl-ans">标准 K 点</span></span>
+      <span id="bl-note"></span>
+      <div class="bl-row bl-aid">
+        <label id="bl-guide-label" hidden><input id="bl-guide" type="checkbox">显示 AB 辅助线</label>
+        <label id="bl-x-label" hidden><input id="bl-x" type="checkbox" checked>交叉作图</label>
+        <label id="bl-route-label" hidden><input id="bl-route" type="checkbox" checked>理想球路</label>
+      </div>
+    </div>
+  </section>
+  <footer class="bl-foot">
+    <details>
+      <summary>怎么看交叉线和分数</summary>
+      <p><b>翻袋 K 点</b>　金环标出目标袋，亮边是本题指定的第一库。沿亮边选点，提交后可以分别查看交叉作图和理想球路。</p>
+      <p>球心碰库时离库边一个半径。以这条内缩线为准，分别找出目标球心和袋口中心的垂足，再把每个中心连到对方的垂足。从两线的交点向库边作垂线，就得到 K 点。白色实线表示球心路线。这里按理想等角反弹计算，实战还受力度、旋转和库性影响。</p>
+      <p><b>四点交叉</b>　目测 AB 与 CD 的交点。打开过 AB 辅助线的题目仍显示参考分，但不计入统计。</p>
+      <p><b>评分</b>　满分 100。每偏半个球径扣 25 分，最低 0 分，取最接近的整数。翻袋只看沿库边的距离，四点题看直线距离，使用相同比例的球径。两种模式分别统计，近期均分最多取最近 10 题。</p>
+    </details>
+    <span id="bl-storage">成绩保存在当前浏览器</span>
+  </footer>
+</main>
+<script id="geometry">
+const BankMath=(()=>{
+  const W=2000,H=1000,R=22.5;
+  const pockets=[[0,0],[W/2,0],[W,0],[0,H],[W/2,H],[W,H]];
+  const rails={top:[1,0,1],bottom:[1,H,-1],left:[0,0,1],right:[0,W,-1]};
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  function crossing([a,b,c,d]){
+    const u=b[0]-a[0],v=b[1]-a[1],s=d[0]-c[0],t=d[1]-c[1];
+    const det=u*t-v*s;
+    if(Math.abs(det)<1e-9)return null;
+    const f=((c[0]-a[0])*t-(c[1]-a[1])*s)/det;
+    return [a[0]+u*f,a[1]+v*f];
+  }
+  function project(point,rail,offset=0){
+    const [axis,edge,sign]=rails[rail],p=point.slice();
+    p[axis]=edge+sign*offset;
+    return p;
+  }
+  function bank(ball,pocket,rail){
+    const target=pockets[pocket], footBall=project(ball,rail,R),footPocket=project(target,rail,R);
+    // The X is over the cushion groove. Only its perpendicular foot is the K point.
+    const cross=crossing([ball,footPocket,target,footBall]);
+    if(!cross)return null;
+    return {k:project(cross,rail),bounce:project(cross,rail,R),cross,footBall,footPocket};
+  }
+  function usable(p,margin=0){
+    return pockets.every((q,i)=>distance(p,q)>(i%3===1?65:76)+margin);
+  }
+  function createBank(rng=Math.random){
+    const pocket=Math.floor(rng()*6),[tx,ty]=pockets[pocket];
+    const short=tx!==W/2 && rng()<.24;
+    const rail=short?(tx===0?'right':'left'):(ty===0?'bottom':'top');
+    for(let i=0;i<80;i++){
+      const x=short?80+210*rng():95+(W-190)*rng();
+      const y=short?70+105*rng():105+(H-210)*rng();
+      const ball=[short&&tx===0?W-x:x,short&&ty===0?H-y:y];
+      const sol=bank(ball,pocket,rail);
+      if(!sol||!usable(sol.k,36))continue;
+      const dx=Math.abs(sol.bounce[0]-tx),dy=Math.abs(sol.bounce[1]-ty);
+      // Avoid the jaws and near-straight returns, even though scoring is geometric.
+      if(tx===W/2 ? dx<135||dx>dy*.78 : Math.min(dx,dy)<.38*Math.max(dx,dy))continue;
+      return {ball,pocket,rail};
+    }
+    return {ball:[tx===0?1150:tx===W?850:1500,ty===0?420:580],pocket,rail:ty===0?'bottom':'top'};
+  }
+  function createCross(rng=Math.random){
+    const range=(a,b)=>a+(b-a)*rng();
+    for(let i=0;i<40;i++){
+      const pts=[[range(84,740),range(55,390)],[range(1180,1916),range(610,945)],
+                 [range(1100,1916),range(55,430)],[range(84,810),range(570,945)]];
+      const p=crossing(pts);
+      if(!p||p[0]<480||p[0]>1520||p[1]<185||p[1]>815||pts.some(a=>distance(a,p)<215))continue;
+      if(p[0]<=Math.max(pts[0][0],pts[3][0])||p[0]>=Math.min(pts[1][0],pts[2][0]))continue;
+      return rng()<.5?pts:pts.slice(2).concat(pts.slice(0,2));
+    }
+    return [[215,154],[1770,752],[1280,124],[360,897]];
+  }
+  const score=d=>Math.max(0,Math.round(100-50*d/(2*R)));
+  return {W,H,R,pockets,rails,distance,crossing,project,bank,usable,createBank,createCross,score};
+})();
+</script>
+<script>
+(()=>{
+  'use strict';
+  const root=document.getElementById('bank-lab');
+  const $=key=>root.querySelector('#bl-'+key);
+  const {W,H,R,pockets,rails,crossing,bank,project,usable,distance,createBank,createCross,score}=BankMath;
+  const pad=105,fullW=W+2*pad,fullH=H+2*pad,diam=2*R;
+  const names=['左上角袋','上中袋','右上角袋','左下角袋','下中袋','右下角袋'];
+  const sides={top:'上库',bottom:'下库',left:'左库',right:'右库'};
+  const board=$('board'),cv=$('canvas'),c=cv.getContext('2d');
+  const key='pool-sight-v1', clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+  const mean=list=>list.length?(list.reduce((a,b)=>a+b,0)/list.length).toFixed(1):'—';
+  const iv='#fff9e8',gold='#ffdb6b',pink='#ff886f',ink='#0d2827',mint='#a9f6eb';
+  const newQuestion=m=>({q:m==='bank'?createBank():createCross(),pick:null,done:false,guide:false,assisted:false});
+  const fresh=m=>({count:0,sum:0,recent:[],...newQuestion(m)});
+  const initial=()=>({v:1,mode:'bank',bank:fresh('bank'),cross:fresh('cross'),x:true,route:true});
+  const answerFor=(s,m)=>m==='bank'?bank(s.q.ball,s.q.pocket,s.q.rail).k:crossing(s.q);
+  function valid(data){
+    if(!data||data.v!==1||!['bank','cross'].includes(data.mode))return false;
+    for(const m of ['bank','cross']){
+      const s=data[m],q=s?.q;
+      if(!q||!Number.isSafeInteger(s.count)||s.count<0||!Number.isFinite(s.sum)||
+         !Array.isArray(s.recent)||s.recent.length>10||!s.recent.every(Number.isFinite)||
+         ((s.done||s.pick!==null)&&!point(s.pick)))return false;
+      if(m==='bank'){
+        if(!Object.hasOwn(rails,q.rail)||!Number.isInteger(q.pocket)||!pockets[q.pocket]||
+           !point(q.ball)||!bank(q.ball,q.pocket,q.rail))return false;
+      }else if(!Array.isArray(q)||q.length!==4||!q.every(point)||!crossing(q))return false;
+    }
+    return true;
+  }
+  function load(){
+    try{
+      const old=JSON.parse(localStorage.getItem(key));
+      if(valid(old))return old;
+    }catch{}
+    return initial();
+  }
+  let data=load(),drag=null,scale=1;
+  const current=()=>data[data.mode],isBank=()=>data.mode==='bank';
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify(data))}
+    catch{$('storage').textContent='当前浏览器仅在本次页面内保留分数'}
+  }
+
+  // Logical table units stay constant across window sizes and pixel densities.
+  const ui=(units,minPixels)=>Math.max(units,minPixels/scale);
+  function path(pts,fill,stroke,w=1,dash=[],close=false){
+    c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);
+    if(close)c.closePath();
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.setLineDash(dash);c.strokeStyle=stroke;c.lineWidth=w;c.stroke();c.setLineDash([])}
+  }
+  const line=(a,b,color,w=3,dash=[])=>path([a,b],null,color,w,dash);
+  function circle(p,r,fill,stroke,w=1){
+    c.beginPath();c.arc(...p,r,0,Math.PI*2);
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}
+  }
+  function rect(x,y,w,h,r,fill){
+    c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();
+  }
+  function diamond([x,y],r,color,stroke,width){
+    path([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],color,stroke,width,[],true);
+  }
+  function label(txt,x,y,size,color=iv){
+    c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.font='bold '+size+'px system-ui, sans-serif';
+    c.fillText(txt,x,y);
+  }
+  function gradient(g,colors){
+    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+  }
+  function cloth(x,y,w,h,r){
+    const g=gradient(c.createRadialGradient(W*.47,H*.43,30,W*.5,H*.5,1260),['#147663','#106554','#0b5146','#083e38']);
+    rect(x,y,w,h,r,g);
+  }
+  function railPart(a,b,active){
+    const g=gradient(c.createLinearGradient(0,-38,0,0),['#083731','#217865','#1d6c5e','#105144','#092e2b']);
+    path([[a,0],[a-22,-37],[b+22,-37],[b,0]],g,'#052c28',2,[],true);
+    line([a-17,-33],[b+17,-33],'#a0dcc05c',2);
+    if(active){
+      c.save();c.shadowColor='#ffcf3b';c.shadowBlur=11;
+      line([a,-1],[b,-1],gold,ui(6,2.4));c.restore();
+    }else line([a,0],[b,0],'#7fcbb262',2);
+  }
+  function table(q){
+    const wood=gradient(c.createLinearGradient(0,-pad,0,H+pad),['#2c211e','#674636','#483228','#33231f','#583829','#251d1c']);
+    rect(-105,-105,fullW,fullH,63,'#251f1e');
+    rect(-99,-99,fullW-12,fullH-12,59,wood);
+    rect(-92,-92,fullW-26,fullH-26,53,'#c996644f');
+    rect(-89,-89,fullW-32,fullH-32,51,wood);
+    rect(-43,-43,W+86,H+86,28,'#261e19');
+    cloth(-36,-36,W+72,H+72,22);
+    c.save();
+    for(const [rail,x,y,degrees] of [['top',0,0,0],['bottom',W,H,2],['left',0,H,-1],['right',W,0,1]]){
+      c.save();c.translate(x,y);c.rotate(degrees*Math.PI/2);
+      const long=degrees===0||degrees===2,active=q.rail===rail;
+      if(long){railPart(76,W/2-65,active);railPart(W/2+65,W-76,active)}
+      else railPart(76,H-76,active);
+      for(let j=1;j<(long?8:4);j++){
+        if(j===4)continue;
+        diamond([250*j,-65],ui(8,1.5),'#f2ebd5');
+      }
+      c.restore();
+    }
+    c.restore();
+    pockets.forEach((p,i)=>{
+      const corner=i%3!==1,rad=corner?63:54;
+      const rim=gradient(c.createLinearGradient(p[0],p[1]-rad,p[0],p[1]+rad),['#191714','#373129','#110f10','#665444']);
+      circle(p,rad+10,rim,'#160f0b',3);
+      circle(p,rad,'#080e0e','#433e33',3);
+      circle(p,rad*.84,'#060908');
+      if(i===q.pocket){
+        circle(p,rad+7,null,gold,ui(7,2.5));
+        circle(p,rad-8,null,'#ffe59880',ui(2,1));
+        diamond(p,ui(18,3),gold);
+      }
+    });
+  }
+  function ball([x,y]){
+    c.save();
+    c.shadowBlur=9;c.shadowColor='#071e1ddd';c.shadowOffsetY=6;
+    const paint=gradient(c.createRadialGradient(x-8,y-10,1,x,y,R),['#ffffef','#ffe8ac','#fac347','#ffb92b','#ce721b']);
+    circle([x,y],R,paint,'#ffe095',1.8);c.restore();
+    if(scale>.28){
+      circle([x+2,y+1],11,'#fffae5');label('1',x+2,y+1,16,'#422d18');
+    }else circle([x-6,y-7],R*.32,'#fff9c4');
+    circle([x-9,y-12],2.8,'#ffffffce');
+  }
+  function crossBoard(pts,show,guide){
+    cloth(-pad,-pad,fullW,fullH,46);
+    if(show||guide)line(pts[0],pts[1],iv,ui(4,1.4));
+    if(show)line(pts[2],pts[3],mint,ui(4,1.4),[21,14]);
+    pts.forEach(([x,y],i)=>{
+      const r=ui(16,4.3),color=i<2?iv:mint;
+      if(i<2)circle([x,y],r,color);else diamond([x,y],r*1.22,color);
+      label('ABCD'[i],x+(x<W/2?-1:1)*ui(53,16),y,ui(40,14),color);
+    });
+  }
+  function solution(q,b){
+    const dest=pockets[q.pocket],w=ui(3,1.25);
+    if(data.x){
+      const pos=rails[q.rail][0];
+      const start=project([0,0],q.rail,R),end=project([W,H],q.rail,R);
+      line(start,end,'#c9f4db88',ui(2,1),[6,13]);
+      for(const [from,to] of [[q.ball,b.footPocket],[dest,b.footBall]]){
+        line(from,to,mint,w,[19,12]);
+        circle(to,ui(7,2.2),mint);
+      }
+      line(b.cross,b.k,gold,w*1.25,[11,10]);
+      circle(b.cross,ui(9,3),gold,ink,2);
+      const offset=ui(34,10);
+      if(scale>.28)label('X',b.cross[0]+(pos?offset:0),b.cross[1]+(pos?0:offset),ui(27,11),gold);
+    }
+    if(data.route){
+      path([q.ball,b.bounce,dest],null,'#143f39aa',w*2.7);
+      path([q.ball,b.bounce,dest],null,iv,w*1.3);
+      circle(b.bounce,R,'#ffffff20',iv,w*.75);
+      const dx=dest[0]-b.bounce[0],dy=dest[1]-b.bounce[1];
+      c.save();c.translate(b.bounce[0]+.6*dx,b.bounce[1]+.6*dy);c.rotate(Math.atan2(dy,dx));
+      const r=ui(14,3.6);path([[-r,-r*.7],[r,0],[-r,r*.7]],iv,null,0,[],true);c.restore();
+    }
+  }
+  function draw(){
+    const s=current(),q=s.q;
+    const width=cv.getBoundingClientRect().width;
+    if(!width)return;
+    scale=width/fullW;
+    const ratio=clamp(Math.ceil(width*window.devicePixelRatio/fullW),1,2);
+    if(cv.width!==fullW*ratio){cv.width=fullW*ratio;cv.height=fullH*ratio}
+    c.setTransform(ratio,0,0,ratio,pad*ratio,pad*ratio);
+    c.clearRect(-pad,-pad,fullW,fullH);c.lineCap='round';c.lineJoin='round';
+    if(isBank()){
+      table(q);
+      if(s.done)solution(q,bank(q.ball,q.pocket,q.rail));
+      ball(q.ball);
+    }else crossBoard(q,s.done,s.guide);
+    if(s.pick){
+      const p=s.pick,a=s.done?answerFor(s,data.mode):null;
+      if(a&&distance(a,p)>ui(41,12))line(p,a,pink,ui(3,1.1),[7,9]);
+      const rr=ui(22,6.3);
+      circle(p,rr,null,'#4c2724',ui(9,3.2));
+      circle(p,rr,null,pink,ui(6,2.1));
+      if(!a)circle(p,ui(4,1.4),'#fff3e4');
+      if(a){
+        diamond(a,ui(14,4.3),gold,ink,ui(2.6,1));
+        if(isBank()&&scale>.24){
+          const k=project(a,q.rail,-63);
+          circle(k,ui(24,7),'#211e19');label('K',k[0],k[1],ui(32,11),gold);
+        }
+      }
+    }
+  }
+  function report(s){
+    const a=answerFor(s,data.mode),d=distance(s.pick,a);
+    const angle=Math.atan2(s.pick[1]-a[1],s.pick[0]-a[0]);
+    const side=['右','右下','下','左下','左','左上','上','右上'][(Math.round(angle*4/Math.PI)+8)%8];
+    const bias=d<diam*.005?'正中目标':'偏'+side+' '+(d/diam).toFixed(2)+' 个球径';
+    $('grade').textContent=score(d)+' 分';
+    $('tip').textContent=bias+(s.assisted?' · 辅助题，不计入均分':'');
+  }
+  function render(){
+    const s=current(),q=s.q,b=isBank();
+    root.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===data.mode)));
+    $('first').textContent=b?'碰'+sides[q.rail]:'AB 与 CD';
+    $('second').textContent=b?'进'+names[q.pocket]:'找交点';
+    $('total').textContent=s.count;
+    $('average').textContent=s.count?(s.sum/s.count).toFixed(1):'—';
+    $('recent').textContent=mean(s.recent);
+    $('grade').hidden=!s.done;
+    $('go').disabled=!s.pick;
+    $('go').textContent=s.done?'下一题':s.assisted?'看参考分':'提交评分';
+    $('key').hidden=!s.done;
+    $('ans').textContent=b?'标准 K 点':'实际交点';
+    $('guide-label').hidden=b||s.done;
+    $('guide').checked=s.guide;
+    $('x-label').hidden=$('route-label').hidden=!b||!s.done;
+    $('x').checked=data.x;$('route').checked=data.route;
+    $('note').textContent=s.done?'':b?'金环为目标袋':'圆点 A、B　菱形 C、D';
+    $('tune').hidden=s.done;
+    for(const btn of $('tune').querySelectorAll('button')){
+      const v=btn.dataset.delta.split(',').map(Number);
+      btn.hidden=b&&v[rails[q.rail][0]]!==0;
+      btn.disabled=!s.pick||s.done;
+    }
+    if(s.done)report(s);
+    else if(s.pick)$('tip').textContent='可拖动，微调每次 0.1 个球径';
+    else $('tip').textContent=b?'点选金色库边上的 K 点':'点选两条假想连线的交点';
+    if(s.assisted&&!s.done)$('tip').textContent+=' · 本题不计入均分';
+    board.setAttribute('aria-label',$('first').textContent+'，'+$('second').textContent+'。'+$('tip').textContent);
+    board.style.cursor=s.done?'default':'crosshair';
+    draw();
+  }
+  function update(){render();save()}
+  function submit(){
+    const s=current();
+    if(!s.pick||drag!==null)return;
+    if(s.done){
+      Object.assign(s,newQuestion(data.mode));
+    }else{
+      s.done=true;
+      if(!s.assisted){
+        const n=score(distance(s.pick,answerFor(s,data.mode)));
+        s.count++;s.sum+=n;
+        s.recent=s.recent.concat(n).slice(-10);
+      }
+    }
+    update();
+  }
+  function choose(p,byKeys=false){
+    const s=current();if(s.done)return false;
+    if(isBank()){
+      const rail=s.q.rail,[axis,edge]=rails[rail];
+      if(Math.abs(p[axis]-edge)>ui(95,24)){
+        $('tip').textContent='本题请点'+sides[rail]+'的亮边';return false;
+      }
+      p=project(p,rail);
+      const i=1-axis;
+      if(byKeys&&!usable(p)){
+        const dir=Math.sign(p[i]-s.pick[i]);
+        if(dir&&i===0&&Math.abs(p[i]-W/2)<=65)p[i]=W/2+dir*66;
+      }
+      if(p[i]<0||p[i]>[W,H][i]||!usable(p)){
+        $('tip').textContent='袋口处没有库边，请在亮线内选点';return false;
+      }
+    }else p=[clamp(p[0],-40,W+40),clamp(p[1],-40,H+40)];
+    s.pick=p;render();return true;
+  }
+  function fromEvent(e){
+    const box=cv.getBoundingClientRect();
+    return [(e.clientX-box.left)/box.width*fullW-pad,(e.clientY-box.top)/box.height*fullH-pad];
+  }
+  board.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||current().done||drag!==null)return;
+    if(choose(fromEvent(e))){drag=e.pointerId;board.setPointerCapture(e.pointerId)}
+  });
+  board.addEventListener('pointermove',e=>{if(drag===e.pointerId)choose(fromEvent(e))});
+  function stopDrag(e){
+    if(drag===e.pointerId){drag=null;save()}
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(type,stopDrag);
+  board.addEventListener('keydown',e=>{
+    const s=current();
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();if(e.repeat)return;
+      if(s.pick)submit();
+      else choose(isBank()?project([W/4,H/2],s.q.rail):[W/2,H/2]);
+      save();return;
+    }
+    if(!['ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(e.key)||s.done)return;
+    e.preventDefault();
+    const p=s.pick?.slice()??(isBank()?project([W/4,H/2],s.q.rail):[W/2,H/2]);
+    const step=(e.shiftKey?diam/2:diam/40)*(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1);
+    const axis=isBank()?1-rails[s.q.rail][0]:(e.key==='ArrowLeft'||e.key==='ArrowRight'?0:1);
+    p[axis]+=step;
+    if(choose(p,true))save();
+  });
+  $('go').addEventListener('click',submit);
+  for(const btn of $('tune').querySelectorAll('button')){
+    btn.addEventListener('click',()=>{
+      const s=current();if(!s.pick||s.done||drag!==null)return;
+      const v=btn.dataset.delta.split(',').map(Number);
+      const p=s.pick.map((x,i)=>x+v[i]*diam/10);
+      if(choose(p,true))save();
+    });
+  }
+  $('go').addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
+  root.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(drag===null&&data.mode!==btn.dataset.mode){data.mode=btn.dataset.mode;update()}
+  }));
+  $('guide').addEventListener('change',()=>{
+    const s=current();if(isBank()||s.done)return;
+    s.guide=$('guide').checked;s.assisted||=s.guide;update();
+  });
+  for(const id of ['x','route'])$(id).addEventListener('change',()=>{
+    data[id]=$(id).checked;update();
+  });
+  new ResizeObserver(draw).observe(cv);
+  render();
+})();
+</script>
+</html>
